@@ -22,7 +22,7 @@ cd "$SITE/nieuw"; git init -q -b gh-pages; git -c core.autocrlf=false add -A
 git -c user.name="$(git -C "$WORTEL" config user.name)" -c user.email="$(git -C "$WORTEL" config user.email)" commit -q -m "Uitgave van $VERSIE"
 git push -q -f "$ADRES" gh-pages
 PLEK="repos/$(echo "$ADRES" | sed -E 's#.*github.com[:/]##; s#\.git$##')/pages"      # de eerste keer moet GitHub nog weten dat hier een site staat
-gh api "$PLEK" >/dev/null 2>&1 || gh api -X POST "$PLEK" -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null
+gh api "$PLEK" >/dev/null 2>&1 || gh api -X POST "$PLEK" -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null 2>&1 || true      # soms zette GitHub hem al aan toen de tak binnenkwam
 echo "online gezet: versie $VERSIE, $(du -sh --exclude=.git . | cut -f1). Wachten tot $WEB/ hem geeft."
 anders() { find . -type f -not -path './.git/*' -not -name '.*' -printf '%P\n' | while read -r f; do curl -s "$WEB/$f?x=$RANDOM$RANDOM" | cmp -s - "$f" || echo "$f"; done; }
 for i in $(seq 1 30); do MIS=$(anders); [ -z "$MIS" ] && break; sleep 15; done

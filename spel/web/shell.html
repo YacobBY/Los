@@ -173,6 +173,7 @@ document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 <script type="module" onerror="losSchil.fout()">
 import { waker, grootUitKas } from './waker.js';
 import './brug.js';                        // zet window.LosBrug neer; moet er zijn voor Godot start
+import './toestel.js';
 
 const schil = window.losSchil, wachtvel = document.getElementById('wacht'), lichtjes = [...document.querySelectorAll('#blokjes b')];
 /** Hoe ver het laden is, van 0 tot 1. */

@@ -5,7 +5,7 @@ set -euo pipefail
 WORTEL="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; SPEL="$WORTEL/spel"; UIT="$(cd "${1:?geef de map met de export}" && pwd)"
 grep -q los-schil "$UIT/index.html" || { echo "PAGINA FOUT: index.html is niet onze schil (spel/web/shell.html)"; exit 1; }
 rm -f "$UIT/index.png"
-cp "$SPEL"/web/{brug,nep-oor,waker}.js "$SPEL/web/manifest.json" "$SPEL"/web/icoon-*.png "$UIT/"
+cp "$SPEL"/web/{brug,nep-oor,waker,toestel}.js "$SPEL/web/manifest.json" "$SPEL"/web/icoon-*.png "$UIT/"
 cp "$SPEL/letters/Nunito-Bold.ttf" "$UIT/Knopletter.ttf"; cp "$SPEL/letters/Leesletter-Regular.ttf" "$UIT/Leesletter.ttf"
 mkdir -p "$UIT/licenties"; cp "$WORTEL/LICENSE" "$UIT/licenties/Los-GPL-3.0.txt"; cp "$WORTEL/gereedschap/godot/LICENTIE-Godot.txt" "$UIT/licenties/Godot-MIT.txt"; cp "$WORTEL/gereedschap/godot/LICENTIES-in-Godot.txt" "$UIT/licenties/in-Godot.txt"
 cp "$SPEL"/letters/OFL-*.txt "$UIT/licenties/"

@@ -132,6 +132,9 @@ func naar_titel() -> void:
 
 func _op_bericht(soort: String, b: Dictionary) -> void:
 	match soort:
+		"terug":                                         # de terugknop van de telefoon
+			if blad() != null: blad().terug()
+			elif naam != "titel": naar_titel()
 		"randen":
 			var schaal := _onder.size.x / maxf(1.0, float(b.get("breed", _onder.size.x)))
 			randen = [float(b.get("links", 0)) * schaal, float(b.get("boven", 0)) * schaal, float(b.get("rechts", 0)) * schaal, float(b.get("onder", 0)) * schaal]

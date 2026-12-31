@@ -15,6 +15,7 @@ let naarGodot = null, geefStand = null, standTekst = '{}', beurt = 0, ooitOpen =
 const wachtrij = [];
 function meld(soort, gegevens = {}) {
   const tekst = JSON.stringify({ soort, ...gegevens });
+  if (soort === 'mic') dispatchEvent(new CustomEvent('oor.mic', { detail: gegevens }));      // voor toestel.js
   if (naarGodot) naarGodot(tekst); else wachtrij.push(tekst);
 }
 const tekstVan = (e) => (e?.message ? `${e.name}: ${e.message}` : String(e));
