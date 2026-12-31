@@ -54,7 +54,7 @@ def ogg(w, sr, pad):
 def cijfer(q, midden):
     """Hoe goed is een poging: eerst elk woord goed en niet afgekapt, dan hoe zeker Whisper is en hoe Nederlands het klinkt (vooral de r), dan hoeveel de stem beweegt, en blijft het dezelfde stem."""
     ver = abs(12 * np.log2(q["f0"] / midden)) if q["f0"] else 12
-    return -4 * min(1, q["wer"]) - .35 * q.get("uitspraak", 0) + q["lp"] - (1.5 if q["afgekapt"] else 0) - (.5 if not q["klaar"] else 0) + .06 * min(q["spreiding"], 7) - .12 * max(0, ver - 5)
+    return (-6 - 4 * min(1, q["wer"]) if q["wer"] else 0) - .35 * q.get("uitspraak", 0) + q["lp"] - (1.5 if q["afgekapt"] else 0) - (.5 if not q["klaar"] else 0) + .06 * min(q["spreiding"], 7) - .12 * max(0, ver - 5)
 def kies(U):
     import soundfile as sf
     H = {}; [H.setdefault(q["naam"], []).append(q) for p in glob.glob(RUW + "/*/luister.json") for q in lees(p)]; K = lees(HIER + "/keus.json", {}); L = lees(LOG, {}); mis = []
