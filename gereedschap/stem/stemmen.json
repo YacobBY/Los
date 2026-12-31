@@ -1,0 +1,442 @@
+{
+ "uitleg": "De stemmen van de dieren (zie gereedschap/stem/LEESMIJ.md). gekozen = de stem die in het spel zit.",
+ "samen": {},
+ "wie": {
+  "punt": {
+   "gekozen": "punt-1",
+   "snel": [
+    3.4,
+    5.0
+   ],
+   "top": 340,
+   "anker": "Hallo! Voeten vegen, graag. Zo, dat is schoon. En dit is ook schoon. Ik was alles, van boven tot onder: de borden, de potten, zelfs de knikkers. Wat mag het zijn? Kies maar iets lekkers.",
+   "proef": [],
+   "luister": [
+    "hoi",
+    "letters_los",
+    "boom_wordt_boot"
+   ],
+   "zoek": [
+    "A brisk tidy shopkeeper in a children's audiobook, woman with a bright clear voice, quick, crisp, cheerful, every word polished, natural, clear recording",
+    "A busy little raccoon who washes everything, in a children's audiobook, woman, nimble light voice, precise, funny, natural, clear recording",
+    "A neat lively woman in her forties narrating a children's audiobook, clear medium voice, quick, matter-of-fact, dry humour, natural, clear recording",
+    "A fussy friendly shop lady in a children's audiobook, woman with a crisp medium-low voice, fast, proud, articulate, natural, clear recording",
+    "A cheerful market woman in a children's audiobook, bright energetic voice, quick and clear, warm, natural, clear recording",
+    "A young woman with a sparkling clear voice narrating a children's audiobook, brisk, tidy, playful, very precise, natural, clear recording",
+    "A no-nonsense housekeeper in a children's audiobook, woman, firm warm voice, quick, articulate, amused, natural, clear recording",
+    "A clever quick raccoon in a children's audiobook, female, slightly husky bright voice, snappy, kind, natural, clear recording",
+    "A chirpy woman with a high clear voice narrating a children's audiobook, busy, quick, neat, friendly, natural, clear recording",
+    "A witty woman with a clear alto voice narrating a children's audiobook, brisk, exact, smiling, natural, clear recording"
+   ],
+   "stemmen": {
+    "punt-1": {
+     "wat": "de hoogste en de helderste: jong en speels",
+     "hz": 278,
+     "mos": 3.5,
+     "toonhoogte": [
+      250,
+      295
+     ],
+     "omschrijving": "A young woman with a sparkling clear voice narrating a children's audiobook, brisk, tidy, playful, very precise, natural, clear recording",
+     "zaad": 1003,
+     "tempo": 0.86
+    }
+   }
+  },
+  "vos": {
+   "gekozen": "vos-1",
+   "snel": [
+    2.8,
+    4.3
+   ],
+   "top": 260,
+   "anker": "Zo, daar ben je. Ga zitten, ga maar rustig zitten. Ik schilder borden, de hele dag door. Maar eerst een glas thee. Kijk, dat bord voor het huis is nog nat. Dat ruik je goed.",
+   "proef": [],
+   "luister": [
+    "boot_weg",
+    "mijn_boot"
+   ],
+   "zoek": [
+    "A wise dry-witted craftsman in his fifties narrating a children's audiobook, man, warm baritone voice, calm, amused, slow and clear, natural, clear recording",
+    "A relaxed old ginger cat who paints signs, in a children's audiobook, male, warm slightly husky voice, dry humour, patient, slow and clear, clear recording",
+    "A proud gentle father in a children's audiobook, man in his fifties, warm rounded voice, unhurried, deadpan humour, kind, natural, clear recording",
+    "A cosy tea-loving shopkeeper in a children's audiobook, older man, warm grainy medium voice, wry, smiling, slow, precise, clear recording",
+    "A kind uncle telling a story to a small child, man in his fifties, mellow warm voice, dry wit, takes his time, natural, clear recording",
+    "A calm master craftsman, older man with a soft warm voice and a smile in it, dry humour, few words, slow and clear, children's audiobook, clear recording",
+    "A wise old tomcat in a children's audiobook, man with a low warm voice, dry humour, calm, precise, slow and clear, clear recording"
+   ],
+   "stemmen": {
+    "vos-1": {
+     "wat": "iets jonger en opgewekter: een verteller",
+     "hz": 124,
+     "mos": 3.8,
+     "toonhoogte": [
+      112,
+      138
+     ],
+     "omschrijving": "A wise dry-witted craftsman in his fifties narrating a children's audiobook, man, warm baritone voice, calm, amused, slow and clear, natural, clear recording",
+     "zaad": 1004,
+     "tempo": 0.81
+    }
+   }
+  }
+ },
+ "klank": [
+  "Bij, huis, deur, weg, meel.",
+  "Mij, kuiken, neus, goed, schip.",
+  "Tijd, uil, vuur, dag, boot.",
+  "Klein, muis, sleutel, gieter, zee."
+ ],
+ "zin": {
+  "Stip!": "Stip.",
+  "Tik op Rana.": "Tik op, Rana.",
+  "Bij Baba.": "Bij, Baba.",
+  "Ik ben Baba. Van de borden.": "Ik ben, Baba. Van de borden.",
+  "Knijpers. Voor Rana.": "Knijpers. Voor, Rana.",
+  "Bij Yara's hand.": "Bij, Yara's hand.",
+  "Die zoeken we nog. Rana heeft er al een.": "Die zoeken we nog. Rana heeft er al één.",
+  "Het werkt! Nog een.": "Het werkt! Nog één.",
+  "Wa. Dat is: en.": "Wa. Dat is: 'En'.",
+  "Sst…": "Sssssst…",
+  "Rana! Ik ben het. Baba.": "Rana, ik ben het. Baba."
+ },
+ "spreek": {
+  "meeuw": "mee-uw",
+  "roetsj": "roetch",
+  "Roetsj": "Roetch",
+  "Moerbeien": "Moerbijen",
+  "Zayn": "Zajn",
+  "Chaira": "Chajra",
+  "Djing": "Dzjing",
+  "zoemen": "zoe-men",
+  "Qamar": "Kamar",
+  "jongenspoes": "jongens-poes"
+ },
+ "gelijk": [
+  [
+   "hoi",
+   "hoy",
+   "hoei"
+  ],
+  [
+   "yasmin",
+   "jasmin",
+   "jasmien",
+   "yasmien"
+  ],
+  [
+   "koel",
+   "cool"
+  ],
+  [
+   "moenier",
+   "mounier",
+   "mounir",
+   "munir",
+   "munier",
+   "monier",
+   "moeniër",
+   "moniër"
+  ],
+  [
+   "mmm",
+   "mm",
+   "hm",
+   "hmm"
+  ],
+  [
+   "hij",
+   "hi"
+  ],
+  [
+   "he",
+   "hé",
+   "hè",
+   "heh",
+   "hee",
+   "hey"
+  ],
+  [
+   "baa",
+   "ba",
+   "bah"
+  ],
+  [
+   "alif",
+   "allif",
+   "alief",
+   "aliff",
+   "allief",
+   "aliv"
+  ],
+  [
+   "baba",
+   "baaba",
+   "baabaa",
+   "babá"
+  ],
+  [
+   "nabil",
+   "nabiel",
+   "nabiël"
+  ],
+  [
+   "thee",
+   "tee",
+   "t"
+  ],
+  [
+   "je",
+   "ye",
+   "juh"
+  ],
+  [
+   "zeilbootje",
+   "zijlbootje"
+  ],
+  [
+   "o",
+   "oh",
+   "ooh"
+  ],
+  [
+   "slagtand",
+   "slachtand",
+   "slag tand",
+   "slacht tand",
+   "slachttand",
+   "slachthand"
+  ],
+  [
+   "roetsj",
+   "roetch",
+   "roetje",
+   "roets",
+   "roetsch",
+   "roetsh",
+   "rutsch",
+   "rutsj",
+   "rooch"
+  ],
+  [
+   "tjonge",
+   "chonge",
+   "djonge"
+  ],
+  [
+   "landde",
+   "landen",
+   "lande",
+   "land de"
+  ],
+  [
+   "ei",
+   "ij"
+  ],
+  [
+   "en",
+   "n",
+   "end"
+  ],
+  [
+   "sjouw",
+   "sjou"
+  ],
+  [
+   "voor",
+   "for"
+  ],
+  [
+   "rana",
+   "ranna",
+   "raana"
+  ],
+  [
+   "noera",
+   "noura",
+   "nura",
+   "nuura",
+   "noora",
+   "noerra",
+   "noeraa"
+  ],
+  [
+   "yara",
+   "jara",
+   "iara",
+   "yarra",
+   "jarra",
+   "yaara",
+   "jaara",
+   "yaraa"
+  ],
+  [
+   "yara s",
+   "yaras",
+   "jaras"
+  ],
+  [
+   "jojo",
+   "yoyo",
+   "joyo",
+   "joio",
+   "jo jo",
+   "yo yo",
+   "jo yo",
+   "jojoo"
+  ],
+  [
+   "jojo s",
+   "jojos",
+   "yoyos",
+   "joyos",
+   "joios",
+   "jo jos",
+   "yo yos",
+   "jo yos",
+   "jojoos",
+   "yoyoos",
+   "joyoos",
+   "jo joos",
+   "yo yoos"
+  ],
+  [
+   "kukelekuuu",
+   "kukeleku",
+   "kukelekuu",
+   "kukelekuuuu",
+   "kukelekuuuuu",
+   "kukelekoe",
+   "kukeluku",
+   "kukuleku",
+   "kuku leku",
+   "kukele ku",
+   "koekelekoe",
+   "kukelekuh",
+   "kukelekoo"
+  ],
+  [
+   "welteru",
+   "welteruh",
+   "welterue",
+   "wel te ru",
+   "welterug",
+   "welteruu"
+  ],
+  [
+   "aw",
+   "au",
+   "auw",
+   "ouw"
+  ],
+  [
+   "arnab",
+   "arnap",
+   "arnaab"
+  ],
+  [
+   "qamar",
+   "kamar",
+   "kammar",
+   "camar",
+   "gamar",
+   "khamar",
+   "kamaar",
+   "qamaar"
+  ],
+  [
+   "ooievaar",
+   "oyevaar",
+   "oievaar",
+   "ooyevaar"
+  ],
+  [
+   "chaira",
+   "chajra",
+   "gaira",
+   "gajra",
+   "chayra",
+   "gayra",
+   "ghaira",
+   "kheira",
+   "khaira",
+   "cheira",
+   "geira",
+   "gijra",
+   "ghayra",
+   "hayra",
+   "haira"
+  ],
+  [
+   "zoemen",
+   "zoomen"
+  ],
+  [
+   "djing",
+   "dzjing",
+   "tsjing",
+   "dzing",
+   "ding",
+   "jing",
+   "zjing",
+   "tjing",
+   "ging",
+   "ching"
+  ],
+  [
+   "ach",
+   "ag",
+   "agh",
+   "ah"
+  ],
+  [
+   "driehonderd",
+   "300",
+   "drie honderd"
+  ],
+  [
+   "sabir",
+   "saabir",
+   "sabier",
+   "saber",
+   "sabeer",
+   "zabir"
+  ],
+  [
+   "zafir",
+   "zaafir",
+   "zafier",
+   "zaphir"
+  ],
+  [
+   "tok",
+   "tock"
+  ],
+  [
+   "tik",
+   "tick"
+  ],
+  [
+   "zayn",
+   "zain",
+   "zajn",
+   "zein",
+   "zijn",
+   "sein",
+   "zine",
+   "sain",
+   "zaijn",
+   "zeijn"
+  ],
+  [
+   "maak het",
+   "maakt het"
+  ],
+  [
+   "pan die sist",
+   "pandicist",
+   "pandisist",
+   "pandiesist"
+  ]
+ ]
+}

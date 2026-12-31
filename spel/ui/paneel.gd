@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+class_name Paneel
+extends Control
+## Wat er onder de plek staat: wie er praat met een ballon, en op dezelfde plek wat het kind leest. Twee knoppen: terug, en het oor.
+##   p.zeg("punt", "blij", "Hoi! Ik ben Punt.")     p.stil()      p.leg(maat_van_het_scherm)
+##   p.toon_kaarten(["vos eet kaas.", "kat eet kaas."]) -> [LeesKaart, ...]        p.weg_met_kaarten()
+##   p.luistert = true                              Punt spitst zijn oren, en golfjes laten zien hoe hard het klinkt (p.sterkte)
+signal getikt(wat: String)              ## "ballon", "terug" of "oor"
+const HOOG := 164.0
+const LANG := 214.0
+var hoofd := PratendPortret.new()
+var kaarten: Array[LeesKaart] = []
+var luistert := false:
+	set(w):
+		luistert = w
+		hoofd.luistert = w
+		queue_redraw()
+var sterkte := 0.0
+var nacht := false:                     ## de film: alleen een donkere balk
+	set(w):
+		nacht = w
+		for c: Control in [hoofd, _terug, _oor]: c.visible = not w
+		_ballon.hide()
+		queue_redraw()
+var _ballon := PanelContainer.new()
+var _tekst := Label.new()
+var _terug := Button.new()
+var _oor := Button.new()
+var _t := 0.0
+
+func _init() -> void:
+	name = "paneel"
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(hoofd)
+	hoofd.size = Vector2(PratendPortret.BREED, PratendPortret.HOOG)
+	_tekst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tekst.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tekst.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ballon.add_child(_tekst)
+	_ballon.gui_input.connect(func(e: InputEvent) -> void: if Scherm.is_tik(e): getikt.emit("ballon"))
+	add_child(_ballon)
+	for q: Array in [[_terug, "terug"], [_oor, "oor"]]:
+		q[0].name = q[1]
+		q[0].theme_type_variation = "Rond"
+		q[0].custom_minimum_size = Vector2(48, 48)
+		q[0].focus_mode = Control.FOCUS_NONE
+		q[0].pressed.connect(func() -> void: getikt.emit(q[1]))
+		q[0].draw.connect(_teken_knop.bind(q[0], q[1]))
+		add_child(q[0])
+	_ballon.hide()
+	Staat.veranderd.connect(queue_redraw)
+
+## Onderaan het scherm: HOOG tot LANG hoog. Wat er op een lange telefoon dan nog over is wordt lucht boven de plek: hij geeft hoeveel kunstpixels (hoogstens `lucht`).
+func leg(maat: Vector2, lucht := 0.0) -> float:
+	var r := Hoofd.randen
+	var px := maat.x / 270.0
+	var over := maxf(0.0, maat.y - maat.x * 4.0 / 3.0 - HOOG - r[3])
+	var meer := floorf(minf(lucht, maxf(0.0, over - (LANG - HOOG)) / px))
+	var hoog := HOOG + r[3] + over - meer * px
+	position = Vector2(0, maat.y - hoog)
+	size = Vector2(maat.x, hoog)
+	var binnen := hoog - r[3]
+	hoofd.position = Vector2(6, binnen - PratendPortret.HOOG + 4.0)
+	_terug.position = Vector2(size.x - 54, binnen - 54)
+	_terug.size = Vector2(48, 48)
+	_oor.position = Vector2(size.x - 108, binnen - 54)
+	_oor.size = Vector2(48, 48)
+	_ballon.position = Vector2(98, 10)
+	_ballon.size = Vector2(size.x - 108, minf(binnen - 72.0, 104.0))
+	_leg_kaarten()
+	queue_redraw()
+	return meer
+
+func _breed() -> float: return size.x - 20.0
+
+func zeg(wie: String, gevoel: String, tekst: String) -> void:
+	hoofd.zet(wie, gevoel)
+	_tekst.text = tekst
+	_tekst.add_theme_font_size_override("font_size", 21)
+	_tekst.add_theme_color_override("font_color", Color(Stijl.INKT, 0.78))      # dit hoor je; wat je leest is groter en zwarter
+	_ballon.visible = kaarten.is_empty()
+	queue_redraw()
+
+func stil() -> void:
+	_ballon.hide()
+	queue_redraw()
+
+func toon_kaarten(zinnen: Array) -> Array[LeesKaart]:
+	weg_met_kaarten()
+	stil()
+	for z: String in zinnen:
+		var k := LeesKaart.maak(z, _breed(), 40 if zinnen.size() == 1 else 34)
+		add_child(k)
+		kaarten.append(k)
+	_leg_kaarten()
+	return kaarten
+
+func _leg_kaarten() -> void:
+	var y := 8.0
+	for k in kaarten:
+		k.position = Vector2(10, y)
+		k.size = Vector2(_breed(), k.hoogte())
+		y += k.hoogte() + 6.0
+	hoofd.modulate.a = 1.0 if y < hoofd.position.y + 22.0 or kaarten.is_empty() else 0.0      # op een korte telefoon gaat lezen voor
+
+func weg_met_kaarten() -> void:
+	for k in kaarten: k.queue_free()
+	kaarten.clear()
+	hoofd.modulate.a = 1.0
+
+func _process(delta: float) -> void:
+	_t += delta
+	if luistert:
+		queue_redraw()
+		_oor.queue_redraw()
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Stijl.ROOM if not nacht else Color("2f3a5e"))
+	draw_rect(Rect2(0, 0, size.x, PixelVak.PX * 2.0), Stijl.RAND)
+	if _ballon.visible:                                          # het puntje van de ballon, naar wie er praat
+		var q := _ballon.position + Vector2(0, _ballon.size.y - 3.0)
+		draw_colored_polygon(PackedVector2Array([q + Vector2(12, 0), q + Vector2(38, 0), q + Vector2(2, 17)]), Stijl.RAND)
+		draw_colored_polygon(PackedVector2Array([q + Vector2(16, -1), q + Vector2(32, -1), q + Vector2(8, 11)]), Stijl.PAPIER)
+	_teken_letters()
+	if luistert and hoofd.modulate.a > 0.5:                     # golfjes naast zijn kop: hoe harder je leest, hoe meer
+		var c := hoofd.position + Vector2(86, 44)
+		for i in 3:
+			var a := clampf(sterkte * 4.0 - i * 0.6, 0.15, 1.0)
+			draw_arc(c, 10.0 + i * 9.0 + sin(_t * 6.0 + i) * 1.5, -0.8, 0.8, 10, Color(Stijl.GELEZEN, a), 3.0)
+
+## De letters die het kind al bij zich heeft, als kleine blokjes naast Punt.
+func _teken_letters() -> void:
+	if nacht or hoofd.modulate.a < 0.5: return
+	var x := 104.0
+	for d: String in Staat.gegevens["tas"]:
+		if not d.begins_with("letter/") or x > _oor.position.x - 34.0: continue
+		var r := Rect2(x, _oor.position.y + 10.0, 28, 32)
+		draw_rect(r.grow(2.0), Color("9a7450"))
+		draw_rect(r, Color("fffaf0"))
+		var b := Stijl.LEES.get_string_size(d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		draw_string(Stijl.LEES, Vector2(r.get_center().x - b * 0.5, r.position.y + 23.0), d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Stijl.INKT)
+		x += 34.0
+
+func _teken_knop(b: Button, wat: String) -> void:
+	var c := b.size * 0.5
+	if wat == "terug":
+		b.draw_polyline(PackedVector2Array([c + Vector2(10, -9), c + Vector2(10, 5), c + Vector2(-9, 5)]), Stijl.RAND, 4.0)
+		b.draw_polyline(PackedVector2Array([c + Vector2(-2, -3), c + Vector2(-10, 5), c + Vector2(-2, 13)]), Stijl.RAND, 4.0)
+		return
+	var kan := Oor.kan()
+	var kleur := Stijl.GELEZEN if luistert else Stijl.RAND if kan else Color(Stijl.RAND, 0.45)
+	b.draw_arc(c + Vector2(-2, -3), 10.0, -3.6, 0.9, 16, kleur, 4.0)          # een oor
+	b.draw_polyline(PackedVector2Array([c + Vector2(4, 5), c + Vector2(-1, 12), c + Vector2(-7, 11)]), kleur, 4.0)
+	b.draw_arc(c + Vector2(-2, -3), 4.0, -3.4, 1.2, 10, kleur, 3.0)
+	if not kan: b.draw_line(c + Vector2(-13, 13), c + Vector2(13, -13), Color("b3245f", 0.8), 3.5)
