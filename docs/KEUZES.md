@@ -8,12 +8,13 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **Het maatje: Punt, een egel** | hij zit op de punt aan het eind van de zin. Komma en Stip zijn al van de andere spellen | een ander dier: `los/stipje.gd` en `ui/portret.gd` |
 | **Je speelt Kat** | *kat* is het eerste woord dat je zelf leest | zelf een dier kiezen, zoals in Leesspel. Dan moet elk dier een klankzuivere naam hebben |
 | **Schrijven in hoofdletters, lezen in kleine letters** | de eigenaar vroeg op 31 december 2026 om het schrijven in "hoofd-blokletters"; dat het lezen klein blijft koos de bouwer, want zo doet AVI-Start het | ook de borden in hoofdletters: `ui/woordbord.gd` |
-| **De stemmen** | twee stemmen die in Leesspel en Baab nergens gebruikt zijn. Punt is licht en speels, Vos is een opgewekte man | `gereedschap/stem/stemmen.json` |
+| **De stemmen** | Humaneness Voice Large 1.7 van LAION, een vrij programma dat gemaakt is om te acteren. De eigenaar koos zelf Punt (stem H1) en Vos (een lieve opa met een krakende stem), 31 december 2026; VoxCPM2 en Canora vond hij robotisch. Elke zin heeft een eigen regie | `gereedschap/stem/regie.json` (hoe een zin gespeeld wordt), `wie.json` (welke stem), `keus.json` (welke poging), dan `spreek.py` |
 | **Hoe streng het oor is** | een woord telt als het oor het hoort, en anders bij de tweede keer lezen. Leest een kind *boom* waar *boot* staat, dan kan het zijn dat het oor dat goed vindt | `kern/regie.gd`, `lees_bord` |
-| **De dieren** | Kat, Vos en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
+| **Kat wordt een mat** (eind van hoofdstukje 2) | het is een grapje dat alleen werkt als je leest, en het maakt nieuwsgierig. Kat slaapt niet en heeft geen pijn; Punt stelt gerust | vindt een kind het eng, dan wordt Das de mat: `hoofdstuk2.gd`, `_mat` |
+| **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 
 ## Wat er nog niet zeker is
 
-- **Er luisterde nog geen mens naar de stemmen en de klanken.** Programma's keurden ze: elke zin en bijna elk woord werd goed verstaan. De losse klanken zijn het belangrijkst: hoor ze na met een tik op een blokje. Van de **r** en de **p** is het letteroor niet zeker; die zitten nog niet in het spel.
+- **De losse klanken.** De eigenaar vond "mmm, aa, nnn" goed (31 december 2026). De andere koos de bouwer met twee luisterprogramma's, niet met oren. De v (soms een f) en de p (een heel klein plofje) zijn het minst zeker. Een andere: `gereedschap/stem/klank.py zet`.
 - **Er speelde nog geen kind mee.**
 - **Het oor is gemeten met opnames van kinderen die zinnen lezen (Leesspel), niet met losse woorden van kinderen uit groep 3.** Los verstaat hij een computerstem goed. Hoe het gaat met een kind dat hakkelt weten we pas als er een speelt.

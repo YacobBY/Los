@@ -1,0 +1,18 @@
+{
+ "uitleg": "Wie met welke stem praat. wie = zo beschreven aan Humaneness (Engels), voorbeeld = de stem die het zelf uit een beschrijving bedacht (geen mens), cfg = hoe sterk het de regie volgt. Na een verandering: spreek.py.",
+ "punt": {
+  "voorbeeld": "ankers/punt.flac",
+  "cfg": 2.0,
+  "wie": "A small curious hedgehog in an audio drama for young children, talking to a six-year-old friend. Bright, warm, playful, full of wonder; lively natural melody and an audible smile. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "vos": {
+  "voorbeeld": "ankers/vos.flac",
+  "cfg": 1.7,
+  "wie": "An old grandfather with a creaky, raspy but very kind voice, an old fox in an audio drama for young children. He keeps his own voice from the reference the whole time, also when he is sad or excited; never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "das": {
+  "voorbeeld": "ankers/das-diep.flac",
+  "cfg": 1.7,
+  "wie": "A big, slow, sleepy man with a very deep, soft, rumbling bass voice, a gentle badger in an audio drama for young children. He keeps his own voice from the reference the whole time, also when he is sad or excited; never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ }
+}

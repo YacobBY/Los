@@ -1,278 +1,131 @@
 {
- "i": {
-  "marge": 5.28,
-  "naast": "k",
-  "bron": "v_i.3.flac",
-  "duur": 0.26
- },
- "e": {
-  "marge": 2.25,
-  "naast": "t",
-  "bron": "v_e.5.flac",
-  "duur": 0.26
- },
- "o": {
-  "marge": 3.84,
-  "naast": "l",
-  "bron": "v_o.4.flac",
-  "duur": 0.26
- },
  "a": {
-  "marge": 5.91,
-  "naast": "h",
-  "bron": "v_a.2.flac",
-  "duur": 0.26
- },
- "u": {
-  "marge": 3.44,
-  "naast": "d",
-  "bron": "v_u.0.flac",
+  "gezegd": "Ak.",
+  "opname": "a.k120",
   "duur": 0.26
  },
  "aa": {
-  "marge": 6.39,
-  "naast": "n",
-  "bron": "v_aa.0.flac",
-  "duur": 0.42
- },
- "ee": {
-  "marge": 4.17,
-  "naast": "w",
-  "bron": "v_ee.0.flac",
-  "duur": 0.42
- },
- "oo": {
-  "marge": 8.89,
-  "naast": "m",
-  "bron": "v_oo.5.flac",
-  "duur": 0.34
- },
- "oe": {
-  "marge": 7.29,
-  "naast": "n",
-  "bron": "v_oe.3.flac",
-  "duur": 0.42
- },
- "ij": {
-  "marge": 3.38,
-  "naast": "h",
-  "bron": "v_ij.5.flac",
-  "duur": 0.42
- },
- "m": {
-  "marge": 7.85,
-  "naast": "a",
-  "bron": "z_m.0.flac",
-  "duur": 0.33
- },
- "n": {
-  "marge": 4.84,
-  "naast": "e",
-  "bron": "z_n.3.flac",
-  "duur": 0.5
- },
- "s": {
-  "marge": 3.9,
-  "naast": "i",
-  "bron": "b_s.4.flac",
-  "duur": 0.29
- },
- "z": {
-  "marge": 5.46,
-  "naast": "u",
-  "bron": "b_z.0.flac",
-  "duur": 0.25
- },
- "v": {
-  "marge": 4.01,
-  "naast": "e",
-  "bron": "z_v.2.flac",
-  "duur": 0.37
- },
- "r": {
-  "marge": -0.87,
-  "naast": "e",
-  "bron": "z_r.3.flac",
-  "duur": 0.43
- },
- "l": {
-  "marge": 3.67,
-  "naast": "e",
-  "bron": "b_l.2.flac",
-  "duur": 0.25
- },
- "t": {
-  "marge": 6.27,
-  "naast": "d",
-  "bron": "e_t.0.flac",
-  "duur": 0.2
- },
- "k": {
-  "marge": 9.03,
-  "naast": "e",
-  "bron": "e_k.1.flac",
-  "duur": 0.15
- },
- "p": {
-  "marge": -0.84,
-  "naast": "i",
-  "bron": "e_p.4.flac",
-  "duur": 0.18
+  "gezegd": "aa...",
+  "opname": "aa.a120",
+  "duur": 0.96
  },
  "b": {
-  "marge": 0.38,
-  "naast": "i",
-  "bron": "u_b.2.flac",
-  "duur": 0.16
+  "gezegd": "Begin.",
+  "opname": "b.begin11",
+  "duur": 0.14,
+  "mens": "gekozen door de eigenaar, 1 januari 2027"
  },
  "d": {
-  "marge": 3.61,
-  "naast": "e",
-  "bron": "u_d.2.flac",
-  "duur": 0.22
+  "gezegd": "De.",
+  "opname": "d.c231",
+  "duur": 0.53
  },
- "j": {
-  "marge": 5.98,
-  "naast": "e",
-  "bron": "u_j.2.flac",
-  "duur": 0.24
+ "e": {
+  "gezegd": "Ek.",
+  "opname": "e.k150",
+  "duur": 0.38
  },
- "w": {
-  "marge": 1.99,
-  "naast": "e",
-  "bron": "u_w.5.flac",
-  "duur": 0.18
+ "ee": {
+  "gezegd": "Ee!",
+  "opname": "ee.d120",
+  "duur": 0.87
  },
  "h": {
-  "marge": 2.04,
-  "naast": "e",
-  "bron": "u_h.5.flac",
-  "duur": 0.18
+  "gezegd": "Huh!",
+  "opname": "h.c010",
+  "duur": 0.34
  },
- "woord/kat": {
-  "oren": 2,
-  "whisper": "Kat",
-  "tiny": "Kat",
-  "bron": "w_kat.4.flac",
-  "duur": 0.42
+ "i": {
+  "gezegd": "Ik.",
+  "opname": "i.k110",
+  "duur": 0.37
  },
- "woord/boom": {
-  "oren": 2,
-  "whisper": "Boom!",
-  "tiny": "Boom",
-  "bron": "w_boom.1.flac",
-  "duur": 0.55
+ "ij": {
+  "gezegd": "IJ!",
+  "opname": "ij.d140",
+  "duur": 0.61
  },
- "woord/boot": {
-  "oren": 1,
-  "whisper": "Boot",
-  "tiny": "Boat",
-  "bron": "w_boot.2.flac",
-  "duur": 0.57
+ "j": {
+  "gezegd": "Je.",
+  "opname": "j.c241",
+  "duur": 0.48
  },
- "woord/tak": {
-  "oren": 2,
-  "whisper": "Tak!",
-  "tiny": "Tak",
-  "bron": "w_tak.5.flac",
-  "duur": 0.42
+ "k": {
+  "gezegd": "Uk!",
+  "opname": "k.uk031",
+  "duur": 0.14
  },
- "woord/zak": {
-  "oren": 2,
-  "whisper": "Zak",
-  "tiny": "Zak",
-  "bron": "w_zak.0.flac",
-  "duur": 0.47
+ "l": {
+  "gezegd": "Lll...",
+  "opname": "l.a030",
+  "duur": 0.87
  },
- "woord/haan": {
-  "oren": 1,
-  "whisper": "Han?",
-  "tiny": "Haan",
-  "bron": "w_haan.4.flac",
-  "duur": 0.46
+ "m": {
+  "gezegd": "Mmm...",
+  "opname": "m.b020",
+  "duur": 1.07
  },
- "woord/ik": {
-  "oren": 2,
-  "whisper": "Ik.",
-  "tiny": "Ik",
-  "bron": "w_ik.4.flac",
-  "duur": 0.38
+ "n": {
+  "gezegd": "Nnnnn...",
+  "opname": "n.d010",
+  "duur": 0.82
  },
- "woord/ben": {
-  "oren": 2,
-  "whisper": "Ben",
-  "tiny": "Ben",
-  "bron": "w_ben.3.flac",
-  "duur": 0.45
+ "o": {
+  "gezegd": "Pot.",
+  "opname": "o.pot50",
+  "duur": 0.2,
+  "mens": "gekozen door de eigenaar, 1 januari 2027"
  },
- "woord/vos": {
-  "oren": 2,
-  "whisper": "Vos",
-  "tiny": "Vos",
-  "bron": "w_vos.5.flac",
+ "oe": {
+  "gezegd": "Oeoe...",
+  "opname": "oe.a120",
+  "duur": 0.99
+ },
+ "oo": {
+  "gezegd": "oo...",
+  "opname": "oo.a120",
+  "duur": 0.92
+ },
+ "p": {
+  "gezegd": "Up!",
+  "opname": "p.up041",
+  "duur": 0.1
+ },
+ "r": {
+  "gezegd": "Rrrraam.",
+  "opname": "r.e210",
   "duur": 0.62
  },
- "woord/eet": {
-  "oren": 1,
-  "whisper": "Eet!",
-  "tiny": "Eight",
-  "bron": "w_eet.5.flac",
-  "duur": 0.49
+ "s": {
+  "gezegd": "Sss...",
+  "opname": "s.a040",
+  "duur": 0.89
  },
- "woord/kaas": {
-  "oren": 2,
-  "whisper": "Kaas.",
-  "tiny": "Kaas",
-  "bron": "w_kaas.5.flac",
-  "duur": 0.58
+ "t": {
+  "gezegd": "Ut!",
+  "opname": "t.ut031",
+  "duur": 0.13
  },
- "woord/zit": {
-  "oren": 2,
-  "whisper": "Zit.",
-  "tiny": "Zit",
-  "bron": "w_zit.1.flac",
-  "duur": 0.52
+ "u": {
+  "gezegd": "Us!",
+  "opname": "u.us20",
+  "duur": 0.29,
+  "mens": "gekozen door de eigenaar, 1 januari 2027"
  },
- "woord/in": {
-  "oren": 2,
-  "whisper": "In.",
-  "tiny": "In",
-  "bron": "w_in.1.flac",
-  "duur": 0.39
+ "v": {
+  "gezegd": "Vvv, vvv.",
+  "opname": "v.a64d36",
+  "duur": 0.36,
+  "mens": "gekozen door de eigenaar, 1 januari 2027"
  },
- "woord/de": {
-  "oren": 2,
-  "whisper": "De.",
-  "tiny": "De",
-  "bron": "w_de.4.flac",
-  "duur": 0.38
+ "w": {
+  "gezegd": "ʋə",
+  "opname": "Canora Dutch (Apache-2.0), met Chatterbox (MIT) omgezet naar de stem van Punt",
+  "duur": 0.27
  },
- "woord/een": {
-  "oren": 2,
-  "whisper": "1.",
-  "tiny": "Eén.",
-  "bron": "w_een.5.flac",
-  "duur": 0.44
- },
- "woord/het": {
-  "oren": 2,
-  "whisper": "Het.",
-  "tiny": "Het",
-  "bron": "w_het.4.flac",
-  "duur": 0.4
- },
- "woord/is": {
-  "oren": 2,
-  "whisper": "Is.",
-  "tiny": "Is",
-  "bron": "w_is.3.flac",
-  "duur": 0.46
- },
- "woord/los": {
-  "oren": 2,
-  "whisper": "Los!",
-  "tiny": "Los",
-  "bron": "w_los.4.flac",
-  "duur": 0.55
+ "z": {
+  "gezegd": "Zzzzz...",
+  "opname": "z.d010",
+  "duur": 0.99
  }
 }

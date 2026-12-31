@@ -16,6 +16,7 @@ static var figuren := {
 	"punt": {"naam": "Punt", "portret": "egel@punt", "plaat": "egel@punt"},
 	"kat": {"naam": "Kat", "portret": "poes@speler", "plaat": "poes@speler"},
 	"vos": {"naam": "Vos", "portret": "vos", "plaat": "vos"},
+	"das": {"naam": "Das", "portret": "das", "plaat": "das"},
 	"haan": {"naam": "Haan", "portret": "", "plaat": "haan"},
 }
 const INVAL := "egel@punt"         ## wie nog geen eigen plaat heeft

@@ -12,7 +12,7 @@ Zo is lezen nooit een oefening die naast het spel staat: een letter anders is ee
 
 1. **Lezen wat er staat:** *boom*. Dus is het een boom.
 2. **Horen wat er moet staan:** b - oo - t. Een letter zit los en waait weg.
-3. **Vangen:** de letters waaien rond. Welke klank hoorde je? Tik je een andere aan, dan zegt die zijn eigen klank en waait verder.
+3. **Vangen:** de letters waaien rond, of ze hebben zich verstopt en je ziet alleen hun ogen. Welke klank hoorde je? Tik je een andere aan, dan zegt die zijn eigen klank.
 4. **Vastschrijven:** met je vinger, als hoofdletter in blokschrift. De kleine letter kijkt toe.
 5. **Lezen wat er nu staat:** *boot*. En dan wordt de boom een boot.
 
@@ -35,6 +35,16 @@ De oude AVI-1 heet nu AVI-Start, met een beetje M3. De regels staan als code in 
 - Een tik op een woord: elk blokje zegt zijn klank, en dan klinkt het hele woord (hakken en plakken).
 - Wat Punt en Vos zeggen hoor je. Het staat klein en grijs in de ballon, want het is te moeilijk om zelf te lezen. Wat het kind leest is groot en zwart.
 
+## Vanuit het kind
+
+De eigenaar (31 december 2026): kijk bij alles vanuit wie er speelt. Een kind van zes kan alleen doen wat het zelf ziet, of duidelijk hoort.
+
+- **Eerst zien of horen, dan praten.** Een dier zegt alleen iets over wat er op dat moment echt te zien of goed te horen is. Niet "hoor je dat?" bij iets zachts, niet "kijk, de maan" voor hij er staat.
+- **Een zin wijst aan waar hij over gaat.** In `zinnen.json` staat dat bij `kijk`: er gaat een ring omheen, zijn bordje wiebelt, en Kat en Punt kijken erheen.
+- **Je ziet wie er praat:** zijn hoofd in de balk, en een wolkje boven hem op de plek.
+- **Op een knop staat wat het kind zegt of doet,** niet wat het spel doet. Vraagt Punt "Mag ik naar je luisteren?", dan staat er "Ja, luister naar mij!" en "Nee, ik lees met mijn vinger", en niet "Luister mee". (De eigenaar, 31 december 2026.)
+- **Doe voor wat je vraagt.** Bij "veeg met je vinger" glijdt er een vinger over het woord; bij "tik op het oor" staat er een oor.
+
 ## Regels van het spel
 
 - **Verder kom je door te lezen, te vangen en te schrijven. Nooit door het goede antwoord aan te tikken.**
@@ -50,9 +60,9 @@ De oude AVI-1 heet nu AVI-Start, met een beetje M3. De regels staan als code in 
 | | plek | wissel | wat er nog gebeurt |
 |---|---|---|---|
 | 1 | de plas | boom - boot, tak - zak | **gebouwd.** Aan het eind hangt er een haan in de lucht |
-| 2 | de weg | bos - bus, mus - bus | op de bushalte staat een bos |
-| 3 | het huis | pan - pen, kat - mat | jouw eigen bordje raakt los: nu ben jij een mat |
+| 2 | de weg | bos - bus, tas - jas | **gebouwd.** De letters verstoppen zich; *in* de bus of *op* de bus; aan het eind is Kat een mat (`VERHAAL-2.md`) |
+| 3 | het huis | mat - kat, pan - pen | je schrijft je eigen eerste letter |
 | 4 | de tuin | roos - doos, vos - vis | Vos ligt in de vijver te spartelen |
 | 5 | het dak | haan - maan | de m uit hoofdstukje 1 zat al die tijd in je zak |
 
-Hoofdstukje 2 tot en met 5 zijn een plan.
+Hoofdstukje 3 tot en met 5 zijn een plan.

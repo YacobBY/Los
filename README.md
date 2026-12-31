@@ -8,7 +8,7 @@ In dit dorp is alles wat er op zijn bordje staat. Vannacht waaiden de letters lo
 
 **[Speel Los](https://yacobby.github.io/Los/)** op een telefoon, tablet of computer.
 
-**Stand (31 december 2026):** hoofdstukje 1 is te spelen, naar schatting vier tot vijf minuten. Een probeerversie: er heeft nog geen kind mee gespeeld, en de stemmen zijn nog door niemand nagehoord.
+**Stand (31 december 2026):** hoofdstukje 1 en 2 zijn te spelen, naar schatting vier tot vijf minuten per stuk. Een probeerversie: er heeft nog geen kind mee gespeeld.
 
 ```
 gereedschap/spel/test.sh              # alle proeven, tien tellen
@@ -24,4 +24,4 @@ node gereedschap/spel/serveer.js      # en die op http://localhost:8655/ (met --
 | `docs/ONTWERP.md` | wat een kind leert, en alle regels |
 | `docs/KEUZES.md` | wat er zonder de eigenaar gekozen is, en wat nog niet zeker is |
 
-Licentie: GPL-3.0-or-later, net als Leesspel en Baab. De stemmen: VoxCPM2 (OpenBMB, Apache-2.0), uit de computer. Het luisteren: tinyasr (GPL-3.0).
+Licentie: GPL-3.0-or-later, net als Leesspel en Baab. De stemmen komen uit de computer: [Humaneness Voice Large 1.7](https://huggingface.co/laion/Humaneness-Voice-Large-1.7) van LAION ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); zie `spel/stem/HERKOMST.md`. Het luisteren: tinyasr (GPL-3.0).

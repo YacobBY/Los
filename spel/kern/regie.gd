@@ -202,10 +202,37 @@ func _zeg_een(id: String) -> void:
 	paneel.zeg(z["wie"], str(z.get("gevoel", "neutraal")), z["tekst"])
 	var d: Node2D = wereld.dier("maatje" if z["wie"] == "punt" else z["wie"])
 	if d != null: d.doe("praat", 600)
+	if d != null and z["wie"] != "punt": d.zet_wolk(true)      # zo zie je wie er praat
+	if z.has("kijk"): wijs(z["kijk"])
 	await _klink("nl/" + id, func() -> bool: return b != _beurt)
+	if is_instance_valid(d) and z["wie"] != "punt": d.zet_wolk(_wacht["soort"] == "tik" and _wacht["wat"] == z["wie"])
 	if gestopt or b != _beurt: return
 	await pauze(ADEM_S)
 	if b == _beurt: _spreekt = ""
+
+## Hier gaat het over: een ring om het ding of het dier, zijn bordje wiebelt, en Kat en Punt kijken erheen. Een kind dat "kijk" hoort moet meteen zien wat er bedoeld wordt.
+func wijs(wat: String) -> void:
+	if not op_plek(): return
+	if wat == "borden":
+		for n: NaamBord in borden.values(): if is_instance_valid(n) and n.visible: n.schud()
+		return
+	var waar := Vector2.INF
+	var straal := 24.0
+	var dier: Node2D = wereld.dier("speler" if wat == "kat" else wat)
+	if dier != null:
+		var g: Rect2 = dier.gezicht()
+		waar = g.get_center()
+		if wat != "kat": dier.doe("wuif", 1100)
+	elif not wereld.ding(wat).is_empty():
+		var v: Rect2 = wereld.vlak_van(wat)
+		waar = v.get_center()
+		straal = clampf(maxf(v.size.x, v.size.y) * 0.62, 20.0, 52.0)
+	for q: String in borden: if is_instance_valid(borden[q]) and (q == wat or borden[q].woord == wat):
+		borden[q].schud()
+		if waar == Vector2.INF: waar = borden[q].position - Vector2(0, 30)
+	if waar == Vector2.INF: return
+	KijkRing.op(wereld, waar, straal)
+	for wie: String in ["maatje", "speler"]: if wereld.dier(wie) != null and wie != wat and not wereld.dier(wie).loopt(): wereld.dier(wie).kijk_naar(waar)
 
 ## Een opname, met de mond die erbij hoort; klaar als hij uit is.
 func _klink(id: String, weg := Callable()) -> void:
@@ -319,16 +346,17 @@ func _luister(zinnen: Array, kleur: Callable) -> Dictionary:
 # ------------------------------------------------------------------ lezen
 
 ## Een zin voorlezen. Geeft hoe het ging: "goed", "stem", "vinger" of "samen".
-func lees(zin: String, vraag := "") -> String:
+## `blijft` = het kaartje blijft liggen, met Punt op de punt, tot paneel.weg_met_kaarten(): dan kan hij er iets over zeggen terwijl je het ziet.
+func lees(zin: String, vraag := "", blijft := false) -> String:
 	if gestopt: return ""
-	return (await _lees_kaarten([zin], vraag))[1]
+	return (await _lees_kaarten([zin], vraag, blijft))[1]
 
 ## Een van deze zinnen voorlezen; geeft welke.
 func kies(zinnen: Array, vraag := "") -> int:
 	if gestopt: return 0
 	return (await _lees_kaarten(zinnen, vraag))[0]
 
-func _lees_kaarten(zinnen: Array, vraag: String) -> Array:
+func _lees_kaarten(zinnen: Array, vraag: String, blijft := false) -> Array:
 	if vraag != "":
 		_laatste = vraag
 		await zeg(vraag)
@@ -373,13 +401,13 @@ func _lees_kaarten(zinnen: Array, vraag: String) -> Array:
 	await k.zin.veeg()
 	for w in k.zin.zin.split(" "): Staat.las(Klanken.kaal(w))
 	gelezen.append("%s:%s" % [k.zin.zin, hoe])
-	await _punt_erop(k)
+	await _punt_erop(k, blijft)
 	if gestopt: return [0, ""]
-	paneel.weg_met_kaarten()
+	if not blijft: paneel.weg_met_kaarten()
 	return [nr, hoe]
 
 ## Punt springt op de punt: de zin is uit. Zo zie je waar een zin ophoudt.
-func _punt_erop(k: LeesKaart) -> void:
+func _punt_erop(k: LeesKaart, blijft := false) -> void:
 	hoor("gelukt" if k.zin.get_child_count() > 1 else "goed")
 	doe("maatje", "juich", 900)
 	doe("speler", "juich", 700)
@@ -399,9 +427,10 @@ func _punt_erop(k: LeesKaart) -> void:
 	var t := create_tween()
 	t.tween_method(func(g: float) -> void: s.position = van.lerp(naar, g) - Vector2(0, sin(g * PI) * 60.0), 0.0, 1.0, 0.42)
 	t.tween_callback(func() -> void: hoor("tik"))
-	t.tween_interval(0.55)
+	if not blijft: t.tween_interval(0.55)
 	await t.finished
-	s.queue_free()
+	if blijft: s.reparent(k)                                 # gaat straks met het kaartje mee weg
+	else: s.queue_free()
 
 func _zeg_bij_lezen(id: String) -> void:
 	var z := Zinnen.van(id)
@@ -416,6 +445,7 @@ func _met_de_vinger(kaarten: Array[LeesKaart]) -> int:
 	for i in kaarten.size():
 		kaarten[i].veegt = true
 		kaarten[i].uitgeveegd.connect(func() -> void: if af[0] < 0: af[0] = i)
+	VeegWijzer.op(_boven, kaarten[0].get_global_rect())
 	await _zeg_bij_lezen("veeg_met_je_vinger")
 	while not gestopt and af[0] < 0:
 		if not await tot(func() -> bool: return af[0] >= 0, HINT_S * 1.4) and not gestopt and not _helpt: await _zeg_bij_lezen("veeg_met_je_vinger")
@@ -547,6 +577,7 @@ func _bord_met_de_vinger(b: WoordBord) -> String:
 	var af := [false]
 	b.veegt = true
 	b.uitgeveegd.connect(func() -> void: af[0] = true, CONNECT_ONE_SHOT)
+	VeegWijzer.op(_boven, b.get_global_rect())
 	await _zeg_bij_lezen("veeg_met_je_vinger")
 	while not gestopt and not af[0]:
 		if not await tot(func() -> bool: return af[0], HINT_S * 1.4) and not gestopt and not _helpt: await _zeg_bij_lezen("veeg_met_je_vinger")
@@ -556,7 +587,7 @@ func _bord_met_de_vinger(b: WoordBord) -> String:
 # ------------------------------------------------------------------ een letter ruilen
 
 ## Het hart van het spel. Het bord hangt er al. Blokje `i` zit los en gaat eraf; het kind hoort het woord dat er moet staan, vangt de goede letter in de wind, schrijft hem vast, en leest
-## wat er nu staat. zinnen: "los" (de letter hoort hier niet), "vraag" (welke klank hoor je?), "vang", "vast" (na het vangen), "nu" (wat staat er nu?).
+## wat er nu staat. "bordje" = het kleine bordje in de plek dat meedoet, "schuil" = de letters verstoppen zich op deze punten. zinnen: "los" (de letter hoort hier niet), "vraag" (welke klank hoor je?), "vang", "vast" (na het vangen), "nu" (wat staat er nu?).
 func wissel_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 	if gestopt or bord == null: return
 	var b := bord
@@ -569,7 +600,7 @@ func wissel_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 	hoor("zwiep")
 	if zinnen.has("bordje") and borden.has(zinnen["bordje"]):      # het kleine bordje in de plek doet mee: nu staat er "boo"
 		var rest := b.klanken.duplicate()
-		rest[i] = ""
+		rest[i] = "  " if i > 0 and i < rest.size() - 1 else ""      # midden in het woord zie je een gaatje: "b  s"
 		borden[zinnen["bordje"]].zet("".join(rest))
 	await _waai_van_het_bord(oud, b.vak(i).get_center())
 	if gestopt: return
@@ -582,7 +613,7 @@ func wissel_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 	await _hoor_het_woord(b, moet, i, goed)
 	await zeg(zinnen.get("vraag", "welke_eind"))
 	if gestopt: return
-	await vang(goed, anderen, zinnen.get("vang", "vang_hem"), func() -> void: await _hoor_het_woord(b, moet, i, goed))
+	await vang(goed, anderen, zinnen.get("vang", "vang_hem"), func() -> void: await _hoor_het_woord(b, moet, i, goed), zinnen.get("schuil", []), zinnen.get("ander", "hoort_ergens_anders"))
 	if gestopt: return
 	await schrijf(goed, i, zinnen.get("vast", ["gevangen", "waait_niet_weg"]))
 	if gestopt: return
@@ -618,15 +649,17 @@ func _waai_van_het_bord(k: String, van: Vector2) -> void:
 	l.queue_free()
 
 ## Letters vangen in de wind. Een andere letter zegt zijn klank en waait door; blijft het stil, dan klinkt het woord nog eens, en daarna gloeit de goede.
-func vang(goed: String, anderen: Array, zin: String, nog_eens := Callable()) -> void:
+## Met `schuil` (punten van de plek) waaien ze niet, maar hebben ze zich verstopt (ui/letterzoek.gd).
+func vang(goed: String, anderen: Array, zin: Variant, nog_eens := Callable(), schuil: Array = [], ander_zin := "hoort_ergens_anders") -> void:
 	if gestopt: return
-	wind = LetterWind.maak(goed, anderen)
+	wind = LetterWind.maak(goed, anderen) if schuil.is_empty() else LetterZoek.verstop(goed, anderen, schuil, wereld)
 	_boven.add_child(wind)
 	_leg_bord()
 	_leg_wind()
-	hoor("windvlaag")
-	wereld.waai(1.0)
-	_laatste = zin
+	if schuil.is_empty():
+		hoor("windvlaag")
+		wereld.waai(1.0)
+	_laatste = zin if zin is String else zin[-1]
 	zeg(zin)
 	_wacht = {"soort": "vang", "wat": goed}
 	var gevangen: Array = [null]
@@ -641,7 +674,7 @@ func vang(goed: String, anderen: Array, zin: String, nog_eens := Callable()) -> 
 		if gestopt or gevangen[0] != null: break
 		await tot(func() -> bool: return not wind.stil)
 		keer += 1
-		if ander[0] != "" and keer == 1: await zeg("hoort_ergens_anders")
+		if ander[0] != "" and keer == 1: await zeg(ander_zin)
 		ander[0] = ""
 		if gevangen[0] != null: break
 		if nog_eens.is_valid():

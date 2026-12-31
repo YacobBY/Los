@@ -89,14 +89,16 @@ func toon_kaarten(zinnen: Array) -> Array[LeesKaart]:
 	weg_met_kaarten()
 	stil()
 	for z: String in zinnen:
-		var k := LeesKaart.maak(z, _breed(), 40 if zinnen.size() == 1 else 34)
+		var k := LeesKaart.maak(z, _breed(), 40 if zinnen.size() == 1 else 34 if size.y >= 200.0 else 28)      # op een kort scherm mogen de kaartjes niet over de knoppen liggen
 		add_child(k)
 		kaarten.append(k)
 	_leg_kaarten()
 	return kaarten
 
 func _leg_kaarten() -> void:
-	var y := 8.0
+	var som := 0.0
+	for k in kaarten: som += k.hoogte() + 6.0
+	var y := minf(8.0, _terug.position.y - 4.0 - som)      # op een kort scherm steken twee kaartjes boven de balk uit: zo blijven de knoppen vrij
 	for k in kaarten:
 		k.position = Vector2(10, y)
 		k.size = Vector2(_breed(), k.hoogte())

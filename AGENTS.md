@@ -4,6 +4,7 @@ Lees eerst `docs/ONTWERP.md` (wat een kind leert, en alle regels) en `docs/KEUZE
 
 ## Wat vaststaat
 - Voor kinderen van groep 3 (6 en 7 jaar), op AVI-1. Een kind kan nog geen uitleg lezen: die wordt gezegd of getoond.
+- **Kijk vanuit het kind** (de eigenaar, 31 december 2026): een dier zegt alleen iets over wat er op dat moment echt te zien of duidelijk te horen is, en wijst het aan (`docs/ONTWERP.md`, "Vanuit het kind").
 - Alles wat een kind leest past door `Klanken.mis` (`spel/kern/klanken.gd`). Klanken, nooit letternamen.
 - **Schrijven gaat alleen in hoofdletters, in blokschrift** (de eigenaar, 31 december 2026). Lezen in kleine letters.
 - Verder komen door te lezen, te vangen en te schrijven, nooit door het goede antwoord aan te tikken. Niets is fout, en niemand zit vast.
@@ -13,6 +14,6 @@ Lees eerst `docs/ONTWERP.md` (wat een kind leert, en alle regels) en `docs/KEUZE
 
 ## Hoe het werkt
 - Een hoofdstukje is `spel/verhaal/hoofdstuk<nr>.gd` met `func speel(r: Regie)`. Alles wat een kind doet gaat via `r` (`spel/kern/regie.gd`): `r.zeg`, `r.tik`, `r.lees`, `r.lees_bord`, `r.kies`, `r.wissel_letter`.
-- Een nieuwe zin: zet hem in `spel/verhaal/zinnen.json` en draai `gereedschap/stem/maak.py`. Een nieuw leeswoord: bij `WOORDEN` in `gereedschap/stem/klanken.py`.
+- Een nieuwe zin: zet hem in `spel/verhaal/zinnen.json`, met bij `kijk` waar hij over gaat, en in `gereedschap/stem/regie.json` hoe hij gespeeld wordt (Engels, per stukje). Draai dan `gereedschap/stem/spreek.py` (videokaart, een paar tellen per zin; bovenin `acteur.py` staat wat het nodig heeft). Een nieuw leeswoord: bij `WOORDEN` in `spreek.py`. De stemmen van Punt, Vos en Das koos de eigenaar met zijn oren: verander ze niet zonder te vragen. De stem slikt een r na een klinker in ("botje" voor bordje): draai voor zo'n zin ook `spreek.py r`, en laat `klankoor.py` meeluisteren. `maak.py`, `stem.py` en `klanken.py` zijn van de eerste stem (VoxCPM2).
 - Een nieuwe plek: `gereedschap/kunst/plekken/<naam>/plek.gd`, dan `gereedschap/kunst/bak.sh <naam>`. Kijk hoe `plas` het doet.
 - Voor je iets af noemt: `gereedschap/spel/test.sh`, en bekijk foto's met `node gereedschap/spel/speel.mjs --foto tmp/foto/x` (`--vanaf 3` begint bij de kaas, `--oor geen` speelt zonder microfoon). `gereedschap/spel/oorproef.mjs` laat het echte oor naar een geluidsbestand luisteren.

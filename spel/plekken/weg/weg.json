@@ -1,0 +1,6 @@
+{
+ "uitleg": "Punten die hoofdstukje 2 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. raam, raam2 en dak = waar iemand in of op de bus zit. schuil = midden op de bovenrand van de dingen waar een letter zich achter verstopt. helling = zoveel omlaag per kunstpixel opzij, als de bus rijdt. raam_hoog = zoveel kunstpixels van een dier je voor het raam ziet.",
+ "bord_bos": [137, 93], "bord_bus": [137, 116], "bord_tas": [62, 147], "bord_jas": [62, 147], "bord_das": [107, 190], "bord_mat": [151, 236],
+ "raam": [126, 181], "raam2": [172, 186], "dak": [135, 152], "raam_hoog": 27, "helling": 0.5,
+ "schuil": [[200, 130], [237, 182], [239, 285], [37, 308], [31, 231]]
+}

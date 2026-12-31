@@ -1,0 +1,39 @@
+{
+ "id":"weg",
+ "naam":"De bushalte",
+ "gebied":"heuvels",
+ "binnen":false,
+ "maat":[270,360],
+ "oorsprong":[135,96],
+ "geluid":"wind",
+ "vloer":[[11,71],[26,72],[54,72],[83,71],[116,71],[135,71],[156,92],[94,154]],
+ "staan":{"speler":[95,121,0],"maatje":[117,115,3],"das":[65,79,0],"midden":[122,92,3],"bij_bus":[81,72,1],"kat_mat":[97,89,0]},
+ "uitgangen":[],
+ "blok":[[139,87,142,90],[89,138,103,152],[53,105,64,116],[28,69,50,78]],
+ "dingen":[
+  {"id":"molen","plaat":"molen#0","x":-17.0,"z":29.0,"y":0,"d":0,"ver":true,"beeld":["molen#0","molen#1","molen#2","molen#3","molen#4","molen#5"],"ms":210,"lus":true},
+  {"id":"stroman","plaat":"stroman#0","x":39.0,"z":-14.0,"y":0,"d":0,"ver":false,"beeld":["stroman#0"],"ms":120,"lus":false},
+  {"id":"vogel","plaat":"vogel#0","x":29.0,"z":-12.0,"y":13,"d":4,"ver":false,"beeld":["vogel#0"],"ms":120,"lus":false},
+  {"id":"kip","plaat":"kip#0","x":67.0,"z":29.0,"y":0,"d":-20,"ver":false,"beeld":["kip#0"],"ms":120,"lus":false},
+  {"id":"schuil1","plaat":"schuil1#0","x":45.0,"z":12.0,"y":0,"d":0,"ver":false,"beeld":["schuil1#0"],"ms":120,"lus":false},
+  {"id":"schuil2","plaat":"schuil2#0","x":83.0,"z":32.0,"y":0,"d":-20,"ver":false,"beeld":["schuil2#0"],"ms":120,"lus":false},
+  {"id":"schuil3","plaat":"schuil3#0","x":140.0,"z":88.0,"y":0,"d":0,"ver":false,"beeld":["schuil3#0"],"ms":120,"lus":false},
+  {"id":"schuil4","plaat":"schuil4#0","x":95.0,"z":144.0,"y":0,"d":0,"ver":false,"beeld":["schuil4#0"],"ms":120,"lus":false},
+  {"id":"schuil5","plaat":"schuil5#0","x":58.0,"z":110.0,"y":0,"d":0,"ver":false,"beeld":["schuil5#0"],"ms":120,"lus":false},
+  {"id":"bos","plaat":"bos#0","x":51.0,"z":51.0,"y":-1,"d":0,"ver":false,"beeld":["bos#0"],"ms":120,"lus":false},
+  {"id":"bus","plaat":"bus#0","x":51.0,"z":51.0,"y":-1,"d":0,"ver":false,"beeld":["bus#0","bus#1","bus#2","bus#3"],"ms":110,"lus":true},
+  {"id":"tas","plaat":"tas#0","x":39.0,"z":73.0,"y":7,"d":4,"ver":false,"beeld":["tas#0"],"ms":120,"lus":false},
+  {"id":"jas","plaat":"jas#0","x":39.0,"z":73.0,"y":7,"d":4,"ver":false,"beeld":["jas#0"],"ms":120,"lus":false},
+  {"id":"paal","plaat":"paal#0","x":14.0,"z":68.0,"y":0,"d":0,"ver":false,"beeld":["paal#0"],"ms":120,"lus":false},
+  {"id":"mat","plaat":"mat#0","x":97.0,"z":89.0,"y":0,"d":-30,"ver":false,"beeld":["mat#0"],"ms":120,"lus":false},
+  {"id":"blad","plaat":"blad#0","x":117.0,"z":133.0,"y":0,"d":0,"ver":false,"beeld":["blad#0"],"ms":120,"lus":false}
+ ],
+ "grapjes":[
+  {"id":"stroman","ding":"stroman","geluid":"wapper","doet":[{"beeld":"stroman#1","ms":420},{"beeld":"stroman#0","ms":200},{"beeld":"stroman#1","ms":420},{"beeld":"stroman#0","ms":100},{"deeltjes":"blad"}]},
+  {"id":"kip","ding":"kip","geluid":"klik","doet":[{"beeld":"kip#1","ms":200},{"beeld":"kip#0","ms":160},{"beeld":"kip#1","ms":200},{"beeld":"kip#0","ms":300},{"geluid":"vleugels"},{"beeld":"kip#2","ms":260},{"beeld":"kip#3","ms":200},{"schud":2},{"geluid":"plop"},{"beeld":"kip#4","ms":1600},{"beeld":"kip#0","ms":100}]},
+  {"id":"vogel","ding":"vogel","geluid":"vleugels","doet":[{"beeld":"vogel#2","ms":130},{"beeld":"vogel#3","ms":130},{"beeld":"vogel#2","ms":130},{"beeld":"vogel#3","ms":130},{"beeld":"vogel#2","ms":130},{"beeld":"vogel#0","ms":260},{"geluid":"noot"},{"beeld":"vogel#1","ms":300},{"beeld":"vogel#0","ms":160},{"beeld":"vogel#1","ms":400},{"beeld":"vogel#0","ms":100}]},
+  {"id":"blad","ding":"blad","geluid":"blaadjes","doet":[{"schud":3},{"deeltjes":"blad"},{"wacht":200},{"schud":2}]}
+ ],
+ "verstop":[],
+ "avond":{"tint":[0.5,0.59,0.86],"lichtjes":[[27,124,46],[27,178,56]]}
+}

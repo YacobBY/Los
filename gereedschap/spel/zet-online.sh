@@ -25,6 +25,6 @@ PLEK="repos/$(echo "$ADRES" | sed -E 's#.*github.com[:/]##; s#\.git$##')/pages" 
 gh api "$PLEK" >/dev/null 2>&1 || gh api -X POST "$PLEK" -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null 2>&1 || true      # soms zette GitHub hem al aan toen de tak binnenkwam
 echo "online gezet: versie $VERSIE, $(du -sh --exclude=.git . | cut -f1). Wachten tot $WEB/ hem geeft."
 anders() { find . -type f -not -path './.git/*' -not -name '.*' -printf '%P\n' | while read -r f; do curl -s "$WEB/$f?x=$RANDOM$RANDOM" | cmp -s - "$f" || echo "$f"; done; }
-for i in $(seq 1 30); do MIS=$(anders); [ -z "$MIS" ] && break; sleep 15; done
+"$WORTEL/gereedschap/spel/klopt-online.sh" "$SITE/nieuw" "$WEB"; exit $?
 [ -z "$MIS" ] || { echo "ONLINE FOUT: de site geeft nog iets anders voor:" $MIS >&2; exit 1; }
 echo "ONLINE GOED: $WEB/"

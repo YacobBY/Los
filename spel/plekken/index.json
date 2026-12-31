@@ -1,3 +1,4 @@
 {"plekken":{
- "plas":{"naam":"De plas","gebied":"water","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true}
+ "plas":{"naam":"De plas","gebied":"water","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
+ "weg":{"naam":"De bushalte","gebied":"heuvels","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true}
 }}

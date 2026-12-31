@@ -42,7 +42,7 @@ func begin(_g: Dictionary) -> void:
 		Staat.begin_opnieuw()
 		klaar.emit({})
 		Hoofd.nu.ga("titel"))
-	_tekst(k, "Een probeerversie. De stemmen komen uit de computer (VoxCPM2, OpenBMB, Apache-2.0). Het luisteren doet tinyasr (GPL-3.0). Gemaakt met Godot, met stukken van Leesspel en Baab. Licentie: GPL-3.0-or-later.", 14)
+	_tekst(k, "Een probeerversie. De stemmen komen uit de computer: Humaneness Voice van LAION (CC BY 4.0), door ons geregisseerd en geknipt. Het luisteren doet tinyasr (GPL-3.0). Gemaakt met Godot, met stukken van Leesspel en Baab. Licentie: GPL-3.0-or-later.", 14)
 	_knop(k, "dicht", "Terug", func(_b: Button) -> void: klaar.emit({}))
 
 func _achtergrond(b: Button) -> void: b.text = "Achtergrondgeluid: " + ("aan" if Staat.instelling("achtergrond", true) else "uit")

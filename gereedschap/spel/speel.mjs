@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--vanaf 1] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map]
+//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map]
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -19,6 +19,7 @@ const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)
 const tik = async (v) => { await p.mouse.click(v[0] + v[2] / 2, v[1] + v[3] / 2); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
 if (vlag('stappen')) console.log('kaart:', await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'geen'; }));
+await p.evaluate((n) => { window._lees = n; }, +opt('lees', 1));
 let nr = 0, was = '', uit = false, bezigMet = '', speelt = false;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 6000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 async function schrijf(vak, streken) {            // de streken van de letter, waar het spel zegt dat ze liggen
@@ -32,14 +33,14 @@ while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
   const hier = `${s.scherm}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}`;
   if (hier !== was && s.scherm) { was = hier; await slaap(vlag('rust') ? 60 : 550); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
-  if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } if (s.oor === 'luistert' || s.oor === 'opent') await p.evaluate(() => window.nepOor?.lees(1).catch(() => {})); else if (k.mag) await tik(k.mag); else if (k.speel) { await tik(k.speel); } await slaap(400); continue; }
+  if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } if (s.oor === 'luistert' || s.oor === 'opent') await p.evaluate(() => window.nepOor?.lees(1).catch(() => {})); else if (k.mag) await tik(k.mag); else if (k["hoofdstuk" + opt("hoofdstuk", "1")]) { await tik(k["hoofdstuk" + opt("hoofdstuk", "1")]); } await slaap(400); continue; }
   if (r) speelt = true;
   if (r?.stap === opt('stop', '-')) break;
   if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
   else if (w.soort === 'vang' && k['letter_' + w.wat]) await tik(k['letter_' + w.wat]);
   else if (w.soort === 'schrijf' && k.vlak && bezigMet !== r.stap + w.wat) { bezigMet = r.stap + w.wat; await schrijf(k.vlak, r.pen); await slaap(900); }
   else if (['lees', 'kies'].includes(w.soort)) {
-    if (oor === 'nep') await p.evaluate(() => window.nepOor.lees(1).catch(() => {}));
+    if (oor === 'nep') await p.evaluate((kies) => window.nepOor.lees(kies ? window._lees : 1).catch(() => {}), w.soort === 'kies');
     else { const v = Object.entries(k).filter(([n]) => n.startsWith('blok:') || n.startsWith('woord:0:')).map(([, q]) => q); if (v.length) { await p.mouse.move(v[0][0] + 4, v[0][1] + v[0][3] / 2); await p.mouse.down(); for (const q of v) { await p.mouse.move(q[0] + q[2] / 2, q[1] + q[3] / 2, { steps: 6 }); await slaap(320); } await p.mouse.up(); } }
   }
   await slaap(vlag('rust') ? 30 : 120);

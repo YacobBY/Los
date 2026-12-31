@@ -121,16 +121,16 @@ func _wie_ben_jij() -> void:
 	await r.zeg("dag_kat")
 	r.stap("zin")
 	await r.zeg("nu_een_zin")
-	await r.lees("ik ben kat.")
-	await r.zeg(["mooi_gelezen", "ik_zit_op_de_punt"])
+	await r.lees("ik ben kat.", "", true)
+	await r.zeg(["mooi_gelezen", "ik_zit_op_de_punt"])      # het kaartje ligt er nog, en Punt zit op de punt
+	if r.op_plek(): r.paneel.weg_met_kaarten()
 
 # ------------------------------------------------------------------ boom -> boot
 
 func _boom_en_boot() -> void:
 	r.stap("vos")
 	if r.borden.has("kat"): r.borden["kat"].hide()
-	r.hoor("gaap")
-	await r.zeg("wie_roept_daar")
+	await r.zeg(["vos_roept", "wie_roept_daar"])            # hij roept zelf, en zwaait: dan pas heeft Punt het over hem
 	await r.tik("vos", ["hint_steiger", "tik_op_vos"], "tik_op_vos")
 	r.doe("vos", "schrik")
 	await r.zeg(["boot_weg", "lag_hier_nog", "nu_een_boom", "boom_in_water"])
@@ -175,13 +175,14 @@ func _tak_en_zak() -> void:
 func _kaas() -> void:
 	r.stap("kaas")
 	r.loop("vos", "steiger_punt")
-	await r.zeg("een_stuk_kaas")
+	await r.pauze(0.9)
 	if not r.op_plek(): return
 	r.borden["tak"].hide()
 	r.wereld.toon_ding("zak", false)
 	r.wereld.toon_ding("kaas", true)
 	r.hoor("plop")
-	await r.zeg(["wie_eet_het_op", "wat_je_leest_gebeurt"])
+	await r.pauze(0.5)
+	await r.zeg(["een_stuk_kaas", "wie_eet_het_op", "wat_je_leest_gebeurt"])
 	var wie := await r.kies(["vos eet kaas.", "kat eet kaas."])
 	if not r.op_plek(): return
 	if wie == 1: await r.loop("speler", "steiger_punt")
@@ -256,6 +257,7 @@ func _haan() -> void:
 	Geluid.sfeer("nacht")
 	await r.zeg("het_wordt_donker")
 	if not r.op_plek(): return
+	# eerst alleen een licht achter de wolken: daar wijst Punt naar. Dan pas zie en hoor je wat het is.
 	var h := Node2D.new()
 	h.position = HEMEL
 	h.z_index = 5
@@ -266,13 +268,20 @@ func _haan() -> void:
 	s.texture = Platen.plaat("dieren", "haan/rust/0").tex
 	s.scale = Vector2(0.8, 0.8)
 	h.add_child(s)
-	r.hang_bordje("haan", "haan", BORD["haan"])
-	r.hoor("haan_kraait")
+	r.hang_bordje("haan", "haan", BORD["haan"]).hide()
 	if not Hoofd.rust:
+		s.modulate.a = 0.0
 		h.modulate.a = 0.0
 		h.create_tween().tween_property(h, "modulate:a", 1.0, 0.8)
+		await r.pauze(0.6)
+		KijkRing.op(r.wereld, HEMEL, 30.0)
+	await r.zeg("kijk_de_maan")
+	if not r.op_plek(): return
+	r.borden["haan"].show()
+	r.hoor("haan_kraait", 3.0)
+	if not Hoofd.rust: s.create_tween().tween_property(s, "modulate:a", 1.0, 0.5)
 	r.doe("maatje", "schrik")
-	await r.pauze(1.2)
+	await r.pauze(1.8)                                       # laat hem uitkraaien
 	r.stap("haan")
 	await r.zeg(["geen_maan", "wat_hangt_daar"])
 	await r.lees_bord("haan")

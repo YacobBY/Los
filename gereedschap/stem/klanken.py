@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """De klanken ("mmm", niet "em") en de losse leeswoorden, met de stem van Punt.
   klanken.py zeg      spreekt alles een paar keer in: WERK/klanken/ruw/<bron>.<poging>.flac      (videokaart, een paar minuten)
-  klanken.py knip     knipt er de klanken en de woorden uit, laat ze keuren, en zet de beste in spel/stem/klank/ en spel/stem/woord/
+  klanken.py knip [r p]   (met namen: die opnieuw) knipt er de klanken en de woorden uit, laat ze keuren, en zet de beste in spel/stem/klank/ en spel/stem/woord/
 Hoe: een klinker komt uit een woord tussen twee ploffers (p-oo-t), een zoemer wordt aangehouden gezegd (Mmmm), een ploffer aan het eind komt van het eind van een woord (boo-t), en b d j w h
 met het korte uh erachter dat een juf ook zegt. Keuring: het Nederlandse letteroor (wav2vec2) moet in het geknipte stukje de goede letter het sterkst horen; bij een woord moeten Whisper of tinyasr
 het hele woord horen. Er luisterde nog geen mens naar: laat ze horen voor je ze vertrouwt."""
@@ -14,11 +14,12 @@ KLINKERS = {"i": "pit", "e": "pet", "o": "pot", "a": "pat", "u": "put", "aa": "p
 ZOEMERS = {"m": "Mmmm.", "n": "Nnnn.", "s": "Sssss.", "z": "Zzzzz.", "v": "Vvvv.", "r": "Rrrr.", "l": "Llll."}
 UIT_WOORD = {"m": "maan", "n": "naam", "s": "soep", "z": "zoen", "v": "vaas", "r": "raap", "l": "laat"}      # lukt aanhouden niet: het begin van dit woord, uitgerekt
 EIND = {"t": "poot", "k": "pook", "p": "loop"}
+ANDERS = {"b2_r": "raam", "b3_r": "roos", "e2_p": "kop", "e3_p": "soep", "e4_p": "stap"}       # waar het eerste woord geen goede klank gaf: nog een paar bronnen
 UH = {"b": "begin", "d": "de deur", "j": "je jas", "w": "we weten", "h": "het huis"}
-WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los".split()
+WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op".split()
 def bronnen():
     B = {f"v_{k}": f"Daar staat: {w}." for k, w in KLINKERS.items()} | {f"z_{k}": t for k, t in ZOEMERS.items()} | {f"b_{k}": f"Daar staat: {w}." for k, w in UIT_WOORD.items()}
-    return B | {f"e_{k}": f"Daar staat: {w}." for k, w in EIND.items()} | {f"u_{k}": w[0].upper() + w[1:] + "." for k, w in UH.items()} | {f"w_{w}": f"Daar staat: {w}." for w in WOORDEN}
+    return B | {f"e_{k}": f"Daar staat: {w}." for k, w in EIND.items()} | {f"u_{k}": w[0].upper() + w[1:] + "." for k, w in UH.items()} | {n: f"Daar staat: {w}." for n, w in ANDERS.items()} | {f"w_{w}": f"Daar staat: {w}." for w in WOORDEN}
 def zeg():
     import soundfile as sf; from stem import Spreker, SR; from tekst import STEM
     os.makedirs(RUW, exist_ok=True); S = Spreker(); anker = f"{WERK}/klad/punt_klank.wav"; w, sr = sf.read(f"{HIER}/ankers/punt-1.flac", dtype="float32"); sf.write(anker, w, SR)
@@ -53,7 +54,7 @@ def rek(w, sr, naar):
     r = len(w) / sr / naar; return librosa.effects.time_stretch(np.asarray(w, np.float32), rate=max(.4, r)) if r < .95 else w
 def knip():
     import soundfile as sf; from stem import Meter, naar16, volume, ogg, SR, sterkte
-    M = Meter(); L = M.lijn; K = {}; W = {}
+    M = Meter(); L = M.lijn; K = {}; W = {}; er = lambda n: os.path.exists(f"{WORTEL}/spel/stem/{n}.ogg") and "--alles" not in sys.argv and n.split("/")[1] not in sys.argv[2:]
     def lees(n):                                                                      # het stemprogramma geeft soms een kapotte poging: die telt niet
         for p in sorted(glob.glob(f"{RUW}/{n}.*.flac")):
             w = sf.read(p, dtype="float32")[0]
@@ -80,14 +81,14 @@ def knip():
             w = r[int(aan[0] * .01 * SR):int((aan[-1] + 1) * .01 * SR)]
             if len(w) / SR < .9: kandidaat(k, w, os.path.basename(p), {k})
             else: mid = len(w) // 2; kandidaat(k, w[mid - int(.25 * SR):mid + int(.25 * SR)], os.path.basename(p), {k})
-        for p, r in lees(f"b_{k}"):
+        for woord, (p, r) in [(UIT_WOORD[k], q) for q in lees(f"b_{k}")] + [(w, q) for n, w in ANDERS.items() if n[0] == "b" and n.endswith("_" + k) for q in lees(n)]:
             w = laatste(r)
             if w is None: continue
-            t, _ = letters_op_tijd(L, naar16(w), UIT_WOORD[k])
+            t, _ = letters_op_tijd(L, naar16(w), woord)
             if t[0] is None or t[1] is None: continue
             kandidaat(k, rek(w[int(max(0, t[0] - .07) * SR):int(max(t[0] + .03, t[1] - .035) * SR)], SR, .4), os.path.basename(p), {k})
-    for k, woord in EIND.items():
-        for p, r in lees(f"e_{k}"):
+    for k, eerste in EIND.items():
+        for woord, (p, r) in [(eerste, q) for q in lees(f"e_{k}")] + [(w, q) for n, w in ANDERS.items() if n[0] == "e" and n.endswith("_" + k) for q in lees(n)]:
             w = laatste(r)
             if w is None: continue
             t, _ = letters_op_tijd(L, naar16(w), woord)
@@ -97,13 +98,13 @@ def knip():
             aan = np.flatnonzero(sterkte(r) > -38); r = r[int(max(0, aan[0] * .01 - .02) * SR):]
             t, _ = letters_op_tijd(L, naar16(r), "".join(zin.split()))
             if t[1] is not None and t[2] is not None: kandidaat(k, r[:int(min(t[1] + .05, t[2] - .03) * SR)], os.path.basename(p), {k})
-    os.makedirs(WORTEL + "/spel/stem/klank", exist_ok=True); os.makedirs(WORTEL + "/spel/stem/woord", exist_ok=True); verslag = {}
-    for k in [*KLINKERS, *ZOEMERS, *EIND, *UH]:
+    os.makedirs(WORTEL + "/spel/stem/klank", exist_ok=True); os.makedirs(WORTEL + "/spel/stem/woord", exist_ok=True); verslag = json.load(open(WORTEL + "/spel/stem/klanken.json"))
+    for k in [x for x in [*KLINKERS, *ZOEMERS, *EIND, *UH] if not er("klank/" + x)]:
         C = sorted(K.get(k, []), key=lambda q: -q[0])
         if not C: print("MIST ", k); continue
         m, bron, w, ander = C[0]; ogg(w, f"{WORTEL}/spel/stem/klank/{k}.ogg"); verslag[k] = dict(marge=m, naast=ander, bron=bron, duur=round(len(w) / SR, 2)); print("goed " if m > 0 else "KIJK ", k, verslag[k], flush=True)
     from tekst import fouten
-    for woord in WOORDEN:
+    for woord in [w for w in WOORDEN if not er("woord/" + w)]:
         C = []
         for p, r in lees(f"w_{woord}"):
             w = laatste(r)

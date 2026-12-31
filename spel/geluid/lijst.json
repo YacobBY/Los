@@ -187,11 +187,16 @@
   "stap_steen": [
    "stap",
    2
+  ],
+  "toeter": [
+   "ding",
+   1
   ]
  },
  "sfeer": {
   "water": 15.0,
-  "nacht": 16.0
+  "nacht": 16.0,
+  "wind": 13.0
  },
  "sfeer_db": -13.0
 }

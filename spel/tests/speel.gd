@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends SceneTree
 ## Speelt een hoofdstukje van begin tot eind, zonder beeld en zonder wachten, met een nagedaan kind.
-##   godot --headless --path spel --script res://tests/speel.gd -- goed      het oor verstaat alles
+##   godot --headless --path spel --script res://tests/speel.gd -- goed 1    het oor verstaat alles; hoofdstukje 1
 ##   ... -- stem     het oor hoort een stem en verstaat niets        ... -- stil    het kind zegt niets
 ##   ... -- vinger   er is geen microfoon: het kind leest met zijn vinger
 ## Eindigt met UIT en code 0, of met VAST en code 1.
 var hoe := "goed"
+var nr := 1
 var t := 0.0
 var oor_bezig := false
 var last := ""
@@ -13,10 +14,11 @@ var last := ""
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	if not a.is_empty(): hoe = a[0]
+	if a.size() > 1: nr = int(a[1])
 	root.size = Vector2i(360, 780)
 	await process_frame
 	var staat: Node = root.get_node("Staat")
-	staat.pad = "user://proef_%s.json" % hoe
+	staat.pad = "user://proef_%s_%d.json" % [hoe, nr]
 	staat.begin_opnieuw()
 	var oor: Node = root.get_node("Oor")
 	oor.nu = "klaar" if hoe != "vinger" else "geen"
@@ -27,7 +29,7 @@ func _initialize() -> void:
 	current_scene = h
 	for i in 5: await process_frame
 	oor.nu = "klaar" if hoe != "vinger" else "geen"
-	h.speel(1)
+	h.speel(nr)
 	var begin := Time.get_ticks_msec()
 	var zover := ["", begin]                              # [waar het is, sinds wanneer]: tien tellen niets nieuws = vast
 	while Time.get_ticks_msec() - zover[1] < 10000:
@@ -36,16 +38,16 @@ func _initialize() -> void:
 		if nu_ != zover[0]: zover = [nu_, Time.get_ticks_msec()]
 		var r: Node = h.regie
 		if r == null or not is_instance_valid(r):
-			if staat.is_uit(1): break
+			if staat.is_uit(nr): break
 			continue
 		_speel(r, oor)
-		if staat.is_uit(1) and h.naam == "titel": break
+		if staat.is_uit(nr) and h.naam == "titel": break
 	var r2: Node = h.regie
 	print("GELEZEN ", gelezen)
 	print("LETTERS ", staat.gegevens["tas"], " GESCHREVEN ", staat.gegevens["geschreven"])
-	if staat.is_uit(1): print("UIT in %d ms" % (Time.get_ticks_msec() - begin))
+	if staat.is_uit(nr): print("UIT in %d ms" % (Time.get_ticks_msec() - begin))
 	else: print("VAST bij ", r2.stand() if is_instance_valid(r2) else "niets")
-	quit(0 if staat.is_uit(1) else 1)
+	quit(0 if staat.is_uit(nr) else 1)
 
 var gelezen := []
 func _speel(r: Node, oor: Node) -> void:
@@ -57,7 +59,9 @@ func _speel(r: Node, oor: Node) -> void:
 		"vang":
 			if r.wind == null: return
 			for l in r.wind.letters:
-				if l.klank == w["wat"] and not r.wind.stil: l.getikt.emit(l)
+				if l.klank == w["wat"] and not r.wind.stil:
+					if r.wind.has_method("_kom_op"): r.wind._kom_op(l)
+					else: l.getikt.emit(l)
 		"schrijf": if r.vlak != null and is_instance_valid(r.vlak) and r.vlak._fase == "schrijft": _schrijf(r.vlak)
 		"lees", "kies":
 			for k in r.paneel.kaarten: if k.veegt: k.uitgeveegd.emit()
@@ -78,13 +82,13 @@ func _lijnen(v: Control) -> Array:
 
 func _lees_voor(oor: Node) -> void:
 	oor_bezig = true
-	var nr: int = oor._nr
+	var beurt: int = oor._nr
 	var zinnen: Array = root.get_node("Brug").verstuurd[-1]["zinnen"]
 	await process_frame
-	oor._op_bericht("microfoon", {"nr": nr, "stand": "open"})
+	oor._op_bericht("microfoon", {"nr": beurt, "stand": "open"})
 	var maak := func(deel: bool) -> Array: return zinnen.map(func(z: String) -> Dictionary: return {"raak": Array(z.split(" ")).map(func(_w: String) -> bool: return deel and z == zinnen[0])})
 	await process_frame
-	if hoe != "stil": oor._op_bericht("tussen", {"nr": nr, "praat": true, "sterkte": 0.3, "zinnen": maak.call(false)})
+	if hoe != "stil": oor._op_bericht("tussen", {"nr": beurt, "praat": true, "sterkte": 0.3, "zinnen": maak.call(false)})
 	await process_frame
-	oor._op_bericht("uitslag", {"nr": nr, "praat": false, "zinnen": maak.call(hoe == "goed"), "keuze": 0 if hoe == "goed" else -1, "reden": "alles" if hoe == "goed" else "stilte"})
+	oor._op_bericht("uitslag", {"nr": beurt, "praat": false, "zinnen": maak.call(hoe == "goed"), "keuze": 0 if hoe == "goed" else -1, "reden": "alles" if hoe == "goed" else "stilte"})
 	oor_bezig = false

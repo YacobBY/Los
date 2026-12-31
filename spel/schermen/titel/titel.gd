@@ -70,8 +70,11 @@ func _leg() -> void:
 	_rij.position = Vector2(0, v.end.y - 126.0)
 	_ouder.reset_size()
 	_ouder.position = Vector2((size.x - _ouder.size.x) * 0.5, v.end.y - 50.0)
-	_vraag.size = Vector2(minf(v.size.x - 40.0, 380.0), 0)
-	_vraag.position = Vector2((size.x - _vraag.size.x) * 0.5, v.position.y + v.size.y * 0.42)
+	var breed := minf(v.size.x - 32.0, 380.0)
+	_uitleg.custom_minimum_size = Vector2(breed - 30.0, Stijl.LEES.get_multiline_string_size(_uitleg.text, HORIZONTAL_ALIGNMENT_LEFT, breed - 30.0, 14).y)      # een Label dat afbreekt weet zijn hoogte anders pas later, en dan is het vak veel te lang
+	_vraag.custom_minimum_size.x = breed
+	_vraag.size = Vector2(breed, 0)
+	_vraag.position = Vector2((size.x - breed) * 0.5, v.position.y + v.size.y * 0.4)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -92,24 +95,46 @@ func _draw() -> void:
 
 # ------------------------------------------------------------------ mag Punt luisteren?
 
+## Boven Punt met zijn vraag, dan wat het kind kan antwoorden, en onderaan klein wat een groot mens moet weten.
+var _punt := PratendPortret.new()
+var _uitleg := Label.new()
 func _maak_vraag() -> void:
 	_vraag.hide()
 	var k := VBoxContainer.new()
 	k.add_theme_constant_override("separation", 10)
+	var rij := HBoxContainer.new()
+	rij.add_theme_constant_override("separation", 10)
+	_punt.custom_minimum_size = Vector2(PratendPortret.BREED, 84)
+	_punt.zet("punt", "vraag")
+	rij.add_child(_punt)
 	var t := Label.new()
-	t.text = "Voor een groot mens: het spel luistert mee als je kind voorleest. Het geluid blijft op dit toestel. Tik op het oor, en kies in de browser Toestaan."
-	t.add_theme_font_size_override("font_size", 16)
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	k.add_child(t)
+	t.text = "Mag ik naar je\nluisteren?"
+	t.add_theme_font_size_override("font_size", 24)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rij.add_child(t)
+	k.add_child(rij)
 	_oorknop.name = "mag"
-	_oorknop.text = "Luister mee"
+	_oorknop.text = "      Ja, luister naar mij!"      # Punt vraagt "mag ik naar je luisteren?", en op de knop staat wat het kind antwoordt
+	_oorknop.draw.connect(func() -> void:                     # Punt zegt "tik op het oor": dan moet er een oor te zien zijn
+		var c := Vector2(38, _oorknop.size.y * 0.5)
+		_oorknop.draw_arc(c + Vector2(-2, -4), 13.0, -3.6, 0.9, 18, Stijl.INKT, 4.5)
+		_oorknop.draw_polyline(PackedVector2Array([c + Vector2(6, 6), c + Vector2(0, 15), c + Vector2(-7, 14)]), Stijl.INKT, 4.5)
+		_oorknop.draw_arc(c + Vector2(-2, -4), 5.5, -3.4, 1.2, 12, Stijl.INKT, 3.5))
+	_oorknop.custom_minimum_size.y = 64.0
 	_oorknop.pressed.connect(_vraag_mic)
 	k.add_child(_oorknop)
 	_zonder.name = "zonder"
-	_zonder.text = "Zonder microfoon"
+	_zonder.text = "Nee, ik lees met mijn vinger"
 	_zonder.theme_type_variation = "Zacht"
 	_zonder.pressed.connect(_zonder_mic)
 	k.add_child(_zonder)
+	_uitleg.text = "Voor een groot mens: tik op het oor en kies in de browser Toestaan. Het geluid blijft op dit toestel."
+	_uitleg.add_theme_font_size_override("font_size", 14)
+	_uitleg.add_theme_color_override("font_color", Color(Stijl.INKT, 0.75))
+	_uitleg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	k.add_child(_uitleg)
 	_vraag.add_child(k)
 	add_child(_vraag)
 
@@ -125,13 +150,16 @@ func _begin_met(nr: int) -> void:
 	_speel.hide()
 	_vraag.show()
 	_leg()
+	get_tree().process_frame.connect(_leg, CONNECT_ONE_SHOT)      # nu weet elke regel hoe hoog hij is
 	for z: String in ["hoi", "mag_ik_luisteren", "haal_een_groot_mens", "tik_op_het_oor"]:
 		_zin = z
 		Geluid.stem("nl/" + z)
+		_punt.praat = true
 		var id := "nl/" + z
 		while Geluid.praat() and _zin == z:
 			await get_tree().process_frame
 			if not is_inside_tree() or not _vraag.visible: return
+		_punt.praat = false
 		if _zin != z or not is_inside_tree(): return
 		await get_tree().create_timer(0.25).timeout
 		if not is_inside_tree() or not _vraag.visible or id == "": return
