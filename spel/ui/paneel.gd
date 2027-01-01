@@ -82,7 +82,7 @@ func _breed() -> float: return size.x - 20.0
 func zeg(wie: String, gevoel: String, tekst: String) -> void:
 	hoofd.zet(wie, gevoel)
 	_tekst.text = tekst
-	_tekst.add_theme_font_size_override("font_size", 21)
+	_tekst.add_theme_font_size_override("font_size", 21 if tekst.length() <= 42 or size.y >= 200.0 else 17)      # op een kort scherm ligt een lange zin anders over de knoppen
 	_tekst.add_theme_color_override("font_color", Color(Stijl.INKT, 0.78))      # dit hoor je; wat je leest is groter en zwarter
 	_ballon.visible = kaarten.is_empty()
 	_leg_ballon()

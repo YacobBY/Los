@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Winter
 ## Hoofdstukje 9. Aan de waslijn hangt een vent, boos en bang tegelijk. Een letter anders, en hij is een vest: zo groot dat er drie dieren onder passen. Voor wie is dat?
-## Wat het kind leest: vent · vest · ik pak het vest. · het vest is van kat. / het vest is van das. (en om te vinden: sok · muts)
+## Wat het kind leest: vent · ik pak de vent. · vest · ik pak het vest. · het vest is van kat. / het vest is van das. (en om te vinden: sok · muts)
 ## De punten van de plek staan in plekken/waslijntuin/waslijntuin.json.
 func speel(regie: Regie) -> void:
 	r = regie
@@ -101,35 +101,87 @@ func _haal_mij_eraf() -> void:
 	await r.pauze(0.5)
 	r.doe("maatje", "schrik", 800)
 	await _vent_zegt("haal_mij_eraf", true)
-	await r.tik("vent", ["hint_aan_de_lijn"], "tik_eens_op_hem")
-	await r.lees_bord("vent", "wat_staat_er")
-	await r.sluit_bord()
-	await _vent_zegt("een_sterke_vent", true)
-	r.hoor("piep", -6.0)
-	await _vent_zegt("dan_vang_ik_het_beest", true)
-	if not r.op_plek(): return
-	r.stap("wind")
-	r.hoor("windvlaag", 3.0)
-	r.wereld.waai(1.0)
-	var v: Dictionary = r.wereld.ding("vent")                # hij slaat een keer helemaal over de lijn
-	if not Hoofd.rust:
-		var t: Tween = v["s"].create_tween()
-		t.tween_property(v["s"], "rotation", -0.5, 0.35).set_trans(Tween.TRANS_SINE)
-		t.tween_property(v["s"], "rotation", TAU, 0.9).set_trans(Tween.TRANS_QUAD)
-		t.tween_property(v["s"], "rotation", TAU - 0.22, 0.3).set_trans(Tween.TRANS_SINE)
-		t.tween_property(v["s"], "rotation", TAU, 0.3).set_trans(Tween.TRANS_SINE)
-		await t.finished
-		if r.op_plek(): v["s"].rotation = 0.0
-	await _vent_zegt("niet_zo_hard")
 	r.stap("lijn")
 	_langs_de_lijn()
 	await r.zeg(["sok_rok_muts_vent", "iets_raars_bij"])
+	await r.tik("vent", ["hint_aan_de_lijn"], "tik_eens_op_hem")
+	await r.lees_bord("vent", "wat_staat_er")
+	await r.sluit_bord()
+	r.stap("sterk")
+	await _vent_zegt("een_sterke_vent", true)
+	r.hoor("piep", -6.0)
+	await _vent_zegt("dan_vang_ik_het_beest", true)
+	await r.zeg("lees_wat_je_doet")
+	await r.lees("ik pak de vent.")
 	if not r.op_plek(): return
+	r.stap("zwaai")
+	await _zwaai()
+	await _vent_zegt("niet_zo_hard")
+
+## Kat springt, en blijft aan een mouw hangen; en dan slaat de vent een keer helemaal over de lijn, met Kat eraan.
+func _zwaai() -> void:
+	var k := _dier("speler")
+	var v: Sprite2D = r.wereld.ding("vent")["s"]
+	if k == null or Hoofd.rust: return
+	var hand := Vector2(48, 22)                              # zijn hand, vanaf de lijn
+	r.borden["vent"].hide()
+	var z := k.z_index
+	var van := k.position
+	r.hoor("boing")
+	k.vast(true)
+	k.toon("juichA")
+	k.zet_schaduw(false)
+	k.z_index = v.z_index + 2
+	var af := Vector2(4, 44)                                 # zo hangt Kat: met zijn voorpoten aan de hand
+	var t := k.create_tween()
+	t.tween_method(func(g: float) -> void: k.position = van.lerp(v.position + hand + af, g) - Vector2(0, sin(g * PI) * 30.0), 0.0, 1.0, 0.5)
+	await t.finished
+	if not r.op_plek(): return
+	r.hoor("piep")
+	r.hoor("miauw", -4.0)
+	await r.pauze(0.35)
+	if not r.op_plek(): return
+	var mee := func(h: float) -> void:
+		v.rotation = h
+		if is_instance_valid(k):
+			k.position = v.position + (hand + af).rotated(h)
+			k.rotation = h
+	var s := v.create_tween()
+	s.tween_method(mee, 0.0, 0.45, 0.4).set_trans(Tween.TRANS_SINE)
+	s.tween_method(mee, 0.45, -TAU, 1.15).set_trans(Tween.TRANS_QUAD)
+	s.tween_method(mee, -TAU, -TAU + 0.25, 0.3).set_trans(Tween.TRANS_SINE)
+	s.tween_method(mee, -TAU + 0.25, -TAU, 0.3).set_trans(Tween.TRANS_SINE)
+	_later(0.5, func() -> void:
+		r.hoor("windvlaag", 2.0)
+		r.hoor("zwiep", 2.0))
+	await s.finished
+	if not r.op_plek(): return
+	v.rotation = 0.0
+	if not is_instance_valid(k): return
+	k.rotation = 0.0
+	van = k.position                                         # en dan laat hij los, en ploft in de sneeuw
+	var naar := _thuis("speler")
+	var q := k.create_tween()
+	q.tween_method(func(g: float) -> void: k.position = van.lerp(naar, g) - Vector2(0, sin(g * PI) * 12.0), 0.0, 1.0, 0.45).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await q.finished
+	if not r.op_plek() or not is_instance_valid(k): return
+	r.hoor("plof")
+	r.wereld.deeltjes().strooi("sneeuw", naar, 16, 24.0)
+	k.z_index = z
+	k.vast(false)
+	k.zet_schaduw(true)
+	k.zet_neer(r.wereld.staplek("speler"))
+	r.borden["vent"].show()
+	r.doe("speler", "schrik", 700)
+
+## Het bord zegt vest. De vent houdt op met zwaaien; hij heeft het koud, en Punt weet wat.
+func _koud() -> void:
 	_ril()
 	await _vent_zegt("koud_aan_de_lijn")
 	await r.zeg("vest_nooit_koud")
 	await _vent_zegt("nooit")
 	r.hoor("piep", -8.0)
+	await r.pauze(0.5)
 	await _vent_zegt("ik_vang_wel_het_beest")
 
 ## Elk ding aan de lijn licht even op, een voor een.
@@ -158,7 +210,7 @@ func _vest() -> void:
 	if not r.op_plek(): return
 	r.stap("ruil_s")
 	await r.toon_bord("vent")
-	await r.wissel_letter(2, "s", ["k", "p", "f", "m"], {"los": "letter_hoort_niet", "vraag": "welke_klank_hoort_daar", "vast": ["gevangen"], "bordje": "vent", "moet": "vest"})
+	await r.wissel_letter(2, "s", ["k", "p", "f", "m"], {"los": "letter_hoort_niet", "vraag": "welke_klank_hoort_daar", "vast": ["gevangen"], "bordje": "vent", "tussen": _koud, "moet": "vest"})
 	r.sluit_bord()
 	if r.gestopt: return
 	r.stap("vest")
@@ -227,6 +279,8 @@ func _eronder() -> void:
 	r.wereld.toon_ding("knijpers", false)
 	v["s"].scale = Vector2.ONE
 	r.zet_erbij("eronder", Eronder.new(), Vector2.ZERO, Rect2(0, 0, 270, 360), 3300)
+	for q: Array in [["speler", "speler"], ["maatje", "maatje"]]:      # je ziet toch niets: iedereen staat straks weer waar hij hoort
+		if _dier(q[0]) != null: _dier(q[0]).zet_neer(r.wereld.staplek(q[1]))
 	r.hoor("plof", 2.0)
 	await r.pauze(0.9)
 	await r.zeg("ben_jij_die_bult")

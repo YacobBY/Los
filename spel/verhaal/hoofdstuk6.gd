@@ -181,7 +181,7 @@ func _koe_staat_er() -> void:
 	_koks_bordje()
 
 func _koks_bordje() -> void:
-	r.hang_bordje("koe", "kok", _punt("bord_kok"))
+	r.hang_bordje("koe", "kok", _punt("bord_kok")).spat = 0
 	r.vondst("koksbordje", func() -> Rect2: return r.borden["koe"].vlak(), func() -> void:
 		await _bordje_draait()
 		await r.zeg("ja_ja"))
@@ -217,16 +217,18 @@ func _koe_komt() -> void:
 	r.doe("koe", "praat", 700)
 	await r.zeg("ik_merk_niks")
 
-## Het bordje van de kok draait helemaal rond: de letters rollen over elkaar, en er staat weer kok.
+## De letters van het bordje rollen langzaam over elkaar: de laatste komt vooraan. Er staat weer kok; alleen de spat soep zit nu aan de andere kant.
 func _bordje_draait() -> void:
 	if not r.op_plek(): return
 	var b: NaamBord = r.borden["koe"]
 	r.hoor("zwiep")
-	if Hoofd.rust: return
-	var t := b.create_tween()
-	t.tween_property(b, "draai", TAU, 1.5).from(0.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await t.finished
-	if is_instance_valid(b): b.draai = 0.0
+	if not Hoofd.rust:
+		var t := b.create_tween()
+		t.tween_property(b, "rol", 1.0, 2.2).from(0.0).set_trans(Tween.TRANS_SINE)
+		await t.finished
+	if not is_instance_valid(b): return
+	b.spat = 2 - b.spat
+	b.rol = 0.0
 	r.hoor("bord_neer")
 
 # ------------------------------------------------------------------ soep gooi je niet weg

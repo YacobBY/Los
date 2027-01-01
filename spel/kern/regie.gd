@@ -795,7 +795,7 @@ func schuif_open(i: int, zinnen: Variant = ["hier_zit_een_gat", "letter_uit_geva
 	await zeg(zinnen)
 
 ## De letter die in het gat hoort: het bord zegt het woord zoals het moet zijn, het kind vangt de klank die erbij kwam, schrijft hem in het gat, en leest wat er nu staat.
-## zinnen: net als bij wissel_letter, en "moet" = het hele woord, als er meer gaten zijn; "hoor": false = het bord zegt het niet voor; "nu": "" = er wordt niet meteen gelezen;
+## zinnen: net als bij wissel_letter, en "tussen": f() = wat er nog gebeurt tussen het horen en het vangen, "moet" = het hele woord, als er meer gaten zijn; "hoor": false = het bord zegt het niet voor; "nu": "" = er wordt niet meteen gelezen;
 func vul_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 	if gestopt or bord == null: return
 	if not "gat" in bord.stand: await schuif_open(i, zinnen.get("open", ["hier_zit_een_gat", "letter_uit_gevallen"]), zinnen.get("bordje", ""))
@@ -808,6 +808,10 @@ func _maak_af(b: WoordBord, i: int, goed: String, anderen: Array, zinnen: Dictio
 	var heel := b.klanken.duplicate()
 	heel[i] = goed
 	var moet: String = zinnen.get("moet", "".join(heel))
+	if zinnen.has("tussen"):                                 # er gebeurt eerst nog iets op de plek, en dan klinkt het woord nog eens
+		await _hoor_het_woord(b, moet, i)
+		await zinnen["tussen"].call()
+	if gestopt: return
 	if zinnen.get("hoor", true):
 		await _hoor_het_woord(b, moet, i)
 		await zeg(zinnen["vraag"])

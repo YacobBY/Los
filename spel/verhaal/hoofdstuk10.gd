@@ -19,6 +19,7 @@ func speel(regie: Regie) -> void:
 func _zet_klaar() -> void:
 	_plein(["soep", "staart", "klokken", "poten", "vlokken"])
 	_zet("beest", "beest", _punt("beest"), 2)
+	_verlicht()
 	_zet("vos", "vos", _punt("vos_avond"), 3)
 	_zet("das", "das", _punt("das_avond"), 3)
 	Draagt.op(_dier("das"), "bril", "oog", Vector2(0, 1), 2)
@@ -35,6 +36,12 @@ func _zet_klaar() -> void:
 		r.doe("vos", "juich", 800)
 		r.hoor("boing", -4.0)
 		await r.pauze(0.9))
+
+## Het beest is blauw en de avond ook: het krijgt zijn eigen licht, anders zie je het niet.
+func _verlicht() -> void:
+	if _dier("beest") == null: return
+	_dier("beest").zet_materiaal(null)
+	_dier("beest").lijf().self_modulate = Color(0.86, 0.86, 0.98)
 
 func _schuif_beest(af: Vector2) -> void:
 	var b := _dier("beest")
@@ -103,8 +110,8 @@ func _letter_wil() -> void:
 	r.zet_erbij("letter_f", f, _dier("speler").voet() - Vector2(0, 40), Rect2(-16, -19, 32, 36), 3150)
 	r.hoor("plop_los")
 	await r.klank("f")
-	var bij_b := _punt("bord1") + Vector2(-32, -15)
-	await _vlieg(f, bij_b - Vector2(-6, 30), 1.3, 46.0)
+	var bij_b := _punt("bij_de_b")
+	await _vlieg(f, bij_b - Vector2(-4, 26), 1.3, 46.0)
 	Staat.geef("letter/f")
 	await r.zeg(["letter_wil_naar_het_bord", "lees_het_bord_nog_eens"])
 	await r.lees("een beest op het plein.")
@@ -176,7 +183,7 @@ func _tweede_bord() -> void:
 	r.hoor("rommel", -6.0)
 	await r.vul_letter(0, "f", _in_de_zak("f"), {"moet": "feest", "hoor": false, "vang": ["letter_in_je_zak", "pak_hem_maar"], "zak": true, "ander": "luister_nog_eens", "vast": ["gevangen"], "nu": ""})
 	r.stap("schrijf_ee")
-	await r.vul_letter(1, "ee", ["oe", "aa", "ui", "o"], {"moet": "feest", "vraag": "welke_midden", "vast": ["schrijf_ze_allebei"], "nu": ""})
+	await r.vul_letter(1, "ee", ["oe", "aa", "eu", "o"], {"moet": "feest", "vraag": "welke_midden", "vast": ["schrijf_ze_allebei"], "nu": ""})
 	if not r.op_plek(): return
 	r.eigen["bord2"].zet(["een feest", "op het", "plein."])
 	await r.pauze(0.5)
@@ -279,7 +286,12 @@ func _vier_kaartjes() -> void:
 	r.hoor("doek")
 	r.wereld.deeltjes().strooi("ster", _punt("beest") - Vector2(0, 40), 20, 50.0)
 	await r.pauze(0.3)
+	if waar == 1:                                            # het nest: drie rondjes op het vest, en dan gaat het liggen
+		for k: int in [1, 2, 3, 0]:
+			_dier("beest").draai(k)
+			await r.pauze(0.28)
 	_zet("beest", "beest@vest", _punt("beest"), 0, "zit" if waar == 0 else "slaapt")
+	_verlicht()
 	for i in 2:
 		r.hoor("plop")
 		await r.pauze(0.3)

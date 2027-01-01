@@ -6,9 +6,9 @@
  "vos": [212, 215], "soep_van": [142, 184], "soep_tot": [234, 226],
  "koe": [98, 232], "kar": [140, 290], "kat_soep": [166, 230], "stoep_vos": [168, 196],
  "das": [214, 226], "das_midden": [236, 328], "das_bord": [128, 262], "vos_stoep": [166, 196],
- "klokje": [108, 272], "bord_klok": [108, 243], "staart": [126, 103, 52, 86], "bord_staart": [188, 176], "raam": [146, 104], "strik": [152, 214], "strik_weg": [146, 150], "trap": [148, 196],
+ "klokje": [108, 272], "bord_klok": [108, 243], "staart": [126, 103, 52, 86], "bord_staart": [188, 176], "raam": [146, 104], "strik": [152, 141], "trap": [148, 196],
  "bord_bil": [214, 168], "bord_poot": [66, 300], "kuil": [124, 346], "afdruk_punt": [196, 350], "bij_toren": [128, 222], "kat_toren": [96, 236], "punt_toren": [158, 240], "bril_toren": [126, 222],
  "kuilen": [[178, 290], [126, 262], [172, 238], [130, 218], [160, 204]],
- "beest": [136, 262], "vos_avond": [224, 330], "das_avond": [246, 306], "koe_feest": [66, 232], "kar_feest": [56, 292], "vlok_stoep": [196, 210], "vlok_soep": [56, 250],
+ "beest": [136, 262], "vos_avond": [214, 336], "das_avond": [248, 326], "bij_de_b": [38, 228], "koe_feest": [66, 232], "kar_feest": [56, 292], "vlok_stoep": [196, 210], "vlok_soep": [56, 250],
  "lantaarn": [228, 136, 36, 92], "toren": [84, 20, 78, 160], "plein": [95, 220, 80, 70], "slinger": [4, 96, 262, 70]
 }

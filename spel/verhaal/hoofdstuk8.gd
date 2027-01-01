@@ -289,43 +289,50 @@ func _klim() -> void:
 func _strik() -> void:
 	if not r.op_plek(): return
 	r.stap("strik")
-	if _dier("speler").position.distance_to(_punt("trap")) < 20.0: await _ga("speler", _thuis("speler"), 1)
-	if not r.op_plek(): return
-	var s: Dictionary = r.wereld.ding("staart")
 	r.hoor("zwiep")
-	var st := Regie.plaatje("winter", "strik")
-	st.z_index = s["s"].z_index + 1
-	if not Hoofd.rust:                                       # de staart gaat omhoog, het raam in; de strik schuift eraf
-		s["bezig"] = true
-		var t: Tween = s["s"].create_tween()
-		t.tween_method(func(g: float) -> void:
-			s["s"].scale = Vector2(1.0, 1.0 - g)
-			s["s"].modulate.a = 1.0 - g * g, 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE)
-		r.zet_erbij("strik", st, _punt("strik_weg"), Rect2(), 3100)
-		_vlieg(st, _punt("strik"), 1.2, 12.0)
-		await t.finished
-		s["bezig"] = false
-	else: r.zet_erbij("strik", st, _punt("strik"), Rect2(), 3100)
+	await _staart_omhoog(0, 16, 0.9)                          # hij gaat omhoog, en blijft halverwege hangen
 	if not r.op_plek(): return
-	r.wereld.toon_ding("staart", false)
-	s["s"].scale = Vector2.ONE
-	s["s"].modulate.a = 1.0
-	r.hoor("plof", -4.0)
-	r.wereld.deeltjes().strooi("sneeuw", _punt("strik"), 10, 18.0)
+	var waar := _punt("strik")
+	r.aanwijs["strik"] = Rect2(waar - Vector2(24, 16), Vector2(48, 32))
 	r.hoor("glinster")
-	r.wereld.deeltjes().strooi("ster", _punt("strik") - Vector2(0, 10), 10, 16.0)
+	r.wereld.deeltjes().strooi("ster", waar, 10, 20.0)
 	await r.zeg("letter_in_de_strik")
 	await r.tik("strik", [], "letter_in_de_strik")
 	if not r.op_plek(): return
-	await r.letter_mee("f", _punt("strik") - Vector2(0, 16))
+	await r.letter_mee("f", waar)
 	await r.zeg(["letter_gaat_mee", "waar_hij_hoort"])
+	if not r.op_plek(): return
+	r.hoor("zwiep", -3.0)
+	await _staart_omhoog(16, 84, 1.3)                         # en dan glijdt hij het raam in, met strik en al
+	if r.op_plek(): r.wereld.toon_ding("staart", false)
+
+## De staart gaat het raam in: van boven verdwijnen er zoveel rijen van het plaatje, en de rest schuift op.
+func _staart_omhoog(van: int, naar: int, s: float) -> void:
+	var d: Dictionary = r.wereld.ding("staart")
+	if d.is_empty(): return
+	var sp: Sprite2D = d["s"]
+	var heel := Platen.ding("dorpsplein", "staart#0")
+	d["bezig"] = true
+	var knip := func(g: float) -> void:
+		var n := roundi(lerpf(van, naar, g))
+		var a := AtlasTexture.new()
+		a.atlas = heel.tex.atlas
+		a.region = Rect2(heel.tex.region.position + Vector2(0, n), heel.tex.region.size - Vector2(0, n))
+		a.filter_clip = true
+		sp.texture = a
+		sp.offset = heel.schuif
+	if Hoofd.rust: knip.call(1.0)
+	else:
+		var t := sp.create_tween()
+		t.tween_method(knip, 0.0, 1.0, s).set_trans(Tween.TRANS_SINE)
+		await t.finished
 
 # ------------------------------------------------------------------ van ver roept iemand
 
 func _van_ver() -> void:
 	if not r.op_plek(): return
 	r.stap("ver")
-	r.haal_weg("strik")
+	if _dier("speler").position.distance_to(_thuis("speler")) > 30.0: _ga("speler", _thuis("speler"), 1)
 	r.doe("maatje", "schrik", 800)
 	r.doe("das", "schrik", 800)
 	await r.zeg(["haal_mij_eraf_ver", "dat_komt_van_de_wei"])

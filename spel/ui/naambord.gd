@@ -7,7 +7,11 @@ const MAAT := 14
 var woord := ""
 var _t := randf() * 6.0
 var _schud := 0.0
-var draai := 0.0                        ## het hele plankje draait rond om zijn midden (0 tot TAU): de letters rollen over elkaar
+var spat := -1                          ## op deze letter zit een spat soep: dan zie je dat de letters van plaats ruilen, ook al staat er weer hetzelfde
+var rol := 0.0:                         ## 0 tot 1: de letters rollen over elkaar heen, de laatste komt vooraan en de eerste achteraan
+	set(w):
+		rol = w
+		queue_redraw()
 
 static func maak(woord_: String) -> NaamBord:
 	var n := NaamBord.new()
@@ -24,7 +28,7 @@ func vlak() -> Rect2: return Rect2(position - Vector2(breed() * 0.5, 9), Vector2
 func _process(delta: float) -> void:
 	_t += delta
 	_schud = maxf(0.0, _schud - delta)
-	rotation = draai if Hoofd.rust else draai + sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud
+	rotation = 0.0 if Hoofd.rust else sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud
 func _draw() -> void:
 	var b := breed()
 	var r := Rect2(-b * 0.5, -9, b, 18)
@@ -32,4 +36,22 @@ func _draw() -> void:
 	draw_rect(r.grow(1.0), Color("7a5b45"))
 	draw_rect(r, Color("f1d6aa"))
 	draw_rect(Rect2(r.position + Vector2(0, 15), Vector2(b, 3)), Color("d0a87a"))
-	draw_string(Stijl.LEES_VET, Vector2(-b * 0.5 + 5, 5), woord, HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT, Stijl.INKT)
+	if spat < 0:
+		draw_string(Stijl.LEES_VET, Vector2(-b * 0.5 + 5, 5), woord, HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT, Stijl.INKT)
+		return
+	var breed_: Array[float] = []                                # letter voor letter: dan kunnen ze over elkaar rollen
+	var x := -b * 0.5 + 5.0
+	for i in woord.length():
+		breed_.append(x)
+		x += Stijl.LEES_VET.get_string_size(woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT).x
+	var n := woord.length()
+	for i in n:
+		var naar := n - 1 - i
+		var w := Stijl.LEES_VET.get_string_size(woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT).x
+		var q := Vector2(lerpf(breed_[i], breed_[naar], rol) + w * 0.5, sin(rol * PI) * (-15.0 if i < naar else 15.0 if i > naar else 0.0))
+		draw_set_transform(q, rol * TAU * (1.0 if i <= naar else -1.0))
+		if i == spat:
+			for s: Array in [[-1.0, -1.0, 6.5], [4.0, -5.0, 2.6], [-5.5, 4.0, 2.2]]: draw_circle(Vector2(s[0], s[1]), s[2], Color("f0a044"))
+			draw_circle(Vector2(-2.0, -2.5), 2.4, Color("fbd58a"))
+		draw_string(Stijl.LEES_VET, Vector2(-w * 0.5, 5), woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT, Stijl.INKT)
+	draw_set_transform(Vector2.ZERO)
