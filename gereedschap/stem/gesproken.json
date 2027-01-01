@@ -677,10 +677,10 @@
 "poging": 223,
 "gehoord": "Nu is het eind anders."
 },
-"nl/en_het_ruikt": {
-"merk": "c166425660a5",
+"nl/en_het_kriebelt": {
+"merk": "08b746a1fab5",
 "poging": 2,
-"gehoord": "En het ruikt!"
+"gehoord": "En het kriebelt!"
 },
 "nl/en_ik_wil_het_beest": {
 "merk": "49359ab70a9d",
@@ -4206,11 +4206,6 @@
 "merk": "fd3954379d87",
 "poging": 3,
 "gehoord": "Daar staat mes."
-},
-"woord/mest": {
-"merk": "711d5f5c80b7",
-"poging": 4,
-"gehoord": "Daar staat mest."
 },
 "woord/met": {
 "merk": "669a4e0c389c",

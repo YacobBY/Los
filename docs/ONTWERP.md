@@ -89,7 +89,7 @@ Hoe het gebouwd is staat in `VERHAAL-6-10.md`.
 
 | | plek | wissel | wat er nog gebeurt |
 |---|---|---|---|
-| 11 | het erf | mest - nest | **gebouwd.** Het kind schrijft zelf een heel woord: ei |
+| 11 | het erf | vest - nest | **gebouwd.** Het kind schrijft zelf een heel woord: ei |
 | 12 | de bloemenwei | boem - bloem | **gebouwd.** Achter een dikke letter zit er nog een |
 | 13 | de molen | kast - kwast | **gebouwd.** Het kind kiest de kleur van de deur, en die blijft |
 | 14 | het spoor | spook - spoor | **gebouwd.** Iemand giechelt op de laatste wagon |
