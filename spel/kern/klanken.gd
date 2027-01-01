@@ -21,6 +21,7 @@ const KERN_5_EN_6: Array[String] = ["l", "f", "g", "eu", "ie", "uu", "ui", "ou",
 ##   1   verhaal 1: AVI-Start met een beetje M3
 ##   6   verhaal 2, M3: een lettergreep, en hoogstens twee medeklinkers naast elkaar, vooraan OF achteraan (stoep, beest)
 ##   8   en vanaf hier ook allebei (staart)
+##   11  en een woord dat uit een klank bestaat (ei, au)
 ##   13  verhaal 3 is halverwege E3: drie medeklinkers naast elkaar (streep), ch (lacht), en eer, oor, eur (deur, spoor)
 const FASEN := [
 	{"vanaf": 1, "letters": TOT_KERN_4, "vormen": ["mk", "km", "mkm"], "woorden": 5, "achteraan": ["b", "d", "g", "v", "z", "w", "j"], "niet": []},
@@ -28,7 +29,9 @@ const FASEN := [
 		"niet": ["sch", "ng", "nk", "ch", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"]},
 	{"vanaf": 8, "letters": TOT_KERN_4 + KERN_5_EN_6, "vormen": ["mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm"], "woorden": 6, "achteraan": ["b", "d", "v", "z", "w", "j"],
 		"niet": ["sch", "ng", "nk", "ch", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"]},
-	{"vanaf": 13, "letters": TOT_KERN_4 + KERN_5_EN_6 + ["ch", "ng"], "vormen": ["mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm", "mmmk", "mmmkm", "mkmmm"], "woorden": 7, "achteraan": ["b", "d", "v", "z", "w", "j"],
+	{"vanaf": 11, "letters": TOT_KERN_4 + KERN_5_EN_6, "vormen": ["k", "mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm"], "woorden": 6, "achteraan": ["b", "d", "v", "z", "w", "j"],
+		"niet": ["sch", "ng", "nk", "ch", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"]},
+	{"vanaf": 13, "letters": TOT_KERN_4 + KERN_5_EN_6 + ["ch", "ng"], "vormen": ["k", "mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm", "mmmk", "mmmkm", "mkmmm"], "woorden": 7, "achteraan": ["b", "d", "v", "z", "w", "j"],
 		"niet": ["sch", "nk", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"], "oor": true},
 ]
 ## Deze eindigen op een d die als een t klinkt. Ze staan in het hart van verhaal 3: het bord zegt ze heel, hakt ze niet, en niemand rekt ze uit.
