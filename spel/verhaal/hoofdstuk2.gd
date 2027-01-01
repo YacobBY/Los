@@ -10,11 +10,11 @@ func speel(regie: Regie) -> void:
 	r = regie
 	p = Platen.punten("weg")
 	var delen: Array[Callable] = [_das, _bos_en_bus, _tas_en_jas, _instappen, _mat]
-	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=2 begint bij de tas
+	var van := r.vanaf()                                # voor proeven en foto's: ?vanaf=2 begint bij de tas
 	await r.begin("weg", {"staplek": "speler"}, _zet_klaar)
 	if van > 1: _al_gedaan("bos", "bus")
 	if van > 2: _al_gedaan("tas", "jas")
-	for d in delen.slice(van): await d.call()
+	await r.speel_delen(delen, van)
 	await r.klaar()
 
 func _punt(naam: String) -> Vector2: return Vector2(p[naam][0], p[naam][1])

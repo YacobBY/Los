@@ -74,8 +74,8 @@ func leg(maat: Vector2, lucht := 0.0) -> float:
 
 ## Een lange zin maakt de ballon hoger dan hij hoort te zijn; bij de volgende zin begint hij dus weer klein.
 func _leg_ballon() -> void:
-	_ballon.position = Vector2(98, 10)
 	_ballon.size = Vector2(size.x - 108, minf(size.y - Hoofd.randen[3] - 72.0, 104.0))
+	_ballon.position = Vector2(98, minf(10.0, _terug.position.y - 20.0 - _ballon.size.y))      # op een kort scherm steekt een lange zin liever boven de balk uit dan over de letters en de knoppen
 
 func _breed() -> float: return size.x - 20.0
 
@@ -153,8 +153,9 @@ func _teken_letters() -> void:
 func _teken_knop(b: Button, wat: String) -> void:
 	var c := b.size * 0.5
 	if wat == "terug":
-		b.draw_polyline(PackedVector2Array([c + Vector2(10, -9), c + Vector2(10, 5), c + Vector2(-9, 5)]), Stijl.RAND, 4.0)
-		b.draw_polyline(PackedVector2Array([c + Vector2(-2, -3), c + Vector2(-10, 5), c + Vector2(-2, 13)]), Stijl.RAND, 4.0)
+		b.draw_polyline(PackedVector2Array([c + Vector2(-9, 0), c + Vector2(-9, 11), c + Vector2(9, 11), c + Vector2(9, 0)]), Stijl.RAND, 4.0)      # een huisje: een pijl leek op "verder" (een proefspeler)
+		b.draw_polyline(PackedVector2Array([c + Vector2(-14, 1), c + Vector2(0, -12), c + Vector2(14, 1)]), Stijl.RAND, 4.0)
+		b.draw_rect(Rect2(c + Vector2(-2.5, 3), Vector2(5, 8)), Stijl.RAND)
 		return
 	var kan := Oor.kan()
 	var kleur := Stijl.GELEZEN if luistert else Stijl.RAND if kan else Color(Stijl.RAND, 0.45)

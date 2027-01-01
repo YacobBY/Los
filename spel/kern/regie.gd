@@ -528,7 +528,7 @@ func sluit_bord() -> void:
 		var t := create_tween()
 		t.tween_property(b, "position:y", -b.size.y - 40.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		await t.finished
-	b.queue_free()
+	if is_instance_valid(b): b.queue_free()                       # ging het kind intussen terug, dan is het bord al weg
 
 ## Een tik op een blokje: het zegt zijn klank. Naast de blokjes: het hele woord wordt voorgedaan.
 func _op_blokje(i: int) -> void:
@@ -819,9 +819,23 @@ func _dan(f: Callable) -> void: await f.call()
 
 # ------------------------------------------------------------------ het eind
 
+## Bij welk stuk van dit hoofdstukje het begint: vooraan, of waar het kind was toen het wegging (?vanaf=2 voor proeven en foto's).
+func vanaf() -> int:
+	if Brug.uit_adres("vanaf") != "": return int(Brug.uit_adres("vanaf"))
+	var w: Dictionary = Staat.gegevens["waar"]
+	return int(w.get("deel", 0)) if int(w.get("hoofdstuk", 0)) == nummer else 0
+
+func speel_delen(delen: Array[Callable], van: int) -> void:
+	for i in range(van, delen.size()):
+		if gestopt: return
+		Staat.gegevens["waar"] = {"hoofdstuk": nummer, "deel": i}
+		Staat.bewaar()
+		await delen[i].call()
+
 func klaar() -> void:
 	if gestopt: return
 	stap("klaar")
+	Staat.gegevens["waar"] = {}
 	Staat.uit(nummer)
 	hoor("einde")
 	await pauze(0.8)

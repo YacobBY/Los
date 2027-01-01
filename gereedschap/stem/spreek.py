@@ -6,7 +6,7 @@
   spreek.py r            alles met een r na een klinker 24 keer, in zes spellingen
   spreek.py kies         alleen opnieuw kiezen uit wat er al ingesproken is (na een verandering in keus.json, of met andere maten)
 keus.json: {"nl/hoi": 3} = een mens koos met zijn oren poging 3; dat gaat altijd voor.
-Nodig: HUMANENESS (zie acteur.py) en OOR = een python met faster-whisper en praat-parselmouth. SLOT = een bestand om de videokaart mee te delen (mag leeg)."""
+Nodig: HUMANENESS (zie acteur.py) en OOR = een python met faster-whisper en praat-parselmouth. SLOT = een bestand om de videokaart mee te delen (mag leeg). ACTEUR = een ander programma dat hetzelfde plan leest en dezelfde bestanden schrijft (motor.py van de Leesreeks doet er veel tegelijk)."""
 import sys, os, re, json, glob, hashlib, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); WORTEL = os.path.abspath(HIER + "/../.."); STEM = WORTEL + "/spel/stem"; LOG = HIER + "/gesproken.json"; RUW = os.environ.get("RUW", WORTEL + "/tmp/stem-ruw")
@@ -29,7 +29,10 @@ def alles():
         w = z["wie"]; st = R[w].get(i, [["friendly, natural", z["tekst"]]]); assert " ".join(s[1] for s in st) == z["tekst"], f"regie.json en zinnen.json zeggen iets anders bij {i}"
         if w in W: U["nl/" + i] = regel("nl-" + i, W[w]["wie"], st, W[w]["cfg"], f"{HIER}/{W[w]['voorbeeld']}")
         else: print("nog geen stem voor", w, ":", i)
-    for w in WOORDEN: U["woord/" + w] = regel("woord-" + w, LEES, [["calm, clear and warm, announcing", "Daar staat:"], .5, ["reading one short word aloud, natural and crisp, falling tone", w[0].upper() + w[1:] + ".", .8 if re.search("aa|ee|oo", w) else .65]], 1.4, f"{HIER}/{W['punt']['voorbeeld']}")
+    L = lees(WORTEL + "/spel/spelletjes/zinnen.json", {})              # de losse spelletjes: hun zinnen hebben een regie in een stuk
+    for i, z in L.get("zinnen", {}).items():
+        if z["wie"] in W: U["nl/" + i] = regel("nl-" + i, W[z["wie"]]["wie"], [[z["regie"], z["tekst"]]], W[z["wie"]]["cfg"], f"{HIER}/{W[z['wie']]['voorbeeld']}")
+    for w in dict.fromkeys(WOORDEN + L.get("woorden_eerst", []) + L.get("woorden", [])): U["woord/" + w] = regel("woord-" + w, LEES, [["calm, clear and warm, announcing", "Daar staat:"], .5, ["reading one short word aloud, natural and crisp, falling tone", w[0].upper() + w[1:] + ".", .8 if re.search("aa|ee|oo", w) else .65]], 1.4, f"{HIER}/{W['punt']['voorbeeld']}")
     return U
 def spellingen(u):
     """Hetzelfde, op een paar manieren geschreven: het stemprogramma slikt een r na een klinker in, en een van deze spellingen haalt hem meestal terug. Welke verschilt per zin; klankoor.py hoort welke het best is."""
@@ -74,13 +77,13 @@ def kies(U):
     json.dump({k: L[k] for k in sorted(L) if k in U}, open(LOG, "w"), ensure_ascii=False, indent=0); print(len(U) - len(mis), "goed gezet;", len(mis), "nog in te spreken")
 def main():
     U = alles(); L = lees(LOG, {}); werk = [u for n, u in U.items() if L.get(n, {}).get("merk") != merk(u) or not os.path.exists(f"{STEM}/{n}.ogg")]
-    werk = [v for u in werk for v in (spellingen(u) if u["naam"].startswith("nl-") and re.search("[aeiouéj]r(?![aeiouéj])", u["tekst"]) else [u])]      # een nieuwe zin met een r na een klinker: meteen in alle spellingen
+    werk = [v for u in werk for v in (spellingen(u) if re.search("[aeiouéj]r(?![aeiouéj])", u["tekst"].removeprefix("Daar staat:")) else [u])]      # een nieuwe zin met een r na een klinker: meteen in alle spellingen
     if sys.argv[1:2] == ["over"]:
         H = [q for p in glob.glob(RUW + "/*/luister.json") for q in lees(p)]; al = lambda u: max([q["zaad"] for q in H if q["naam"] == u["naam"] and q["merk"] == merk(u)] or [0])
         werk += [u | {"zaden": [al(u) + i for i in range(1, 9)]} for n, u in U.items() if u not in werk and L[n].get("wer") and not L[n].get("mens")]
     if sys.argv[1:2] == ["r"]: werk = [v for n, u in U.items() if n.startswith("nl/") and re.search("[aeiouéj]r(?![aeiouéj])", u["tekst"]) for v in spellingen(u)]
     if sys.argv[1:2] != ["kies"] and werk:
         m = f"{RUW}/{hashlib.sha256(json.dumps(werk).encode()).hexdigest()[:8]}"; os.makedirs(m, exist_ok=True); json.dump(werk, open(m + "/plan.json", "w"), ensure_ascii=False, indent=1); slot = ["flock", os.environ["SLOT"]] if os.environ.get("SLOT") else []
-        subprocess.run([*slot, os.environ["HUMANENESS"] + "/venv/bin/python", HIER + "/acteur.py", m + "/plan.json", m], check=True); subprocess.run([*slot, os.environ["OOR"], HIER + "/naluister.py", m], check=True); subprocess.run([*slot, os.environ.get("KLANKOOR", os.environ["HUMANENESS"] + "/venv/bin/python"), HIER + "/klankoor.py", m], check=True)
+        subprocess.run([*([] if os.environ.get("ACTEUR_ELDERS") else slot), os.environ["HUMANENESS"] + "/venv/bin/python", os.environ.get("ACTEUR", HIER + "/acteur.py"), m + "/plan.json", m], check=True); subprocess.run([*slot, os.environ["OOR"], HIER + "/naluister.py", m], check=True); subprocess.run([*slot, os.environ.get("KLANKOOR", os.environ["HUMANENESS"] + "/venv/bin/python"), HIER + "/klankoor.py", m], check=True)
     kies(U)
 if __name__ == "__main__": main()

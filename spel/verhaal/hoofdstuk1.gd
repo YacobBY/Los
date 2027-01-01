@@ -9,12 +9,12 @@ var r: Regie
 func speel(regie: Regie) -> void:
 	r = regie
 	var delen: Array[Callable] = [_wie_ben_jij, _boom_en_boot, _tak_en_zak, _kaas, _varen, _haan]
-	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=2 begint bij de tak
+	var van := r.vanaf()                                # voor proeven en foto's: ?vanaf=2 begint bij de tak
 	if van == 0: await _film()
 	await r.begin("plas", {"staplek": "speler"}, _zet_klaar)
 	if van > 1: _al_gedaan("boom", "boot")
 	if van > 2: _al_gedaan("tak", "zak")
-	for d in delen.slice(van): await d.call()
+	await r.speel_delen(delen, van)
 	await r.klaar()
 
 func _al_gedaan(oud: String, nieuw: String) -> void:

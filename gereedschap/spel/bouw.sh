@@ -11,7 +11,7 @@ V="$(godot --version | grep -oE '^[0-9.]+\.[a-z]+[0-9]*')"
 [ "$(cat "$G/sjabloon/versie.txt")" = "$V" ] || { echo "Godot is $V, het sjabloon is $(cat "$G/sjabloon/versie.txt")"; exit 1; }
 mkdir -p "$WERK/data/godot/export_templates/$V"; cp "$G"/sjabloon/web_nothreads_*.zip "$WERK/data/godot/export_templates/$V/"
 export XDG_CONFIG_HOME="$WERK/config" XDG_DATA_HOME="$WERK/data"
-cp -r "$WORTEL/spel" "$WERK/spel"; PROJ="$WERK/spel"; rm -rf "$PROJ/tests"
+cp -r "$WORTEL/spel" "$WERK/spel"; PROJ="$WERK/spel"; rm -rf "$PROJ/tests" "$PROJ/spelletjes/proef"
 stap() { timeout 300 godot --headless --path "$PROJ" "$@" > "$WERK/log" 2>&1 || { tail -20 "$WERK/log"; return 1; }
   if grep -qE '^(USER )?(SCRIPT )?ERROR:' "$WERK/log"; then grep -E -A4 '^(USER )?(SCRIPT )?ERROR:' "$WERK/log" | head -40; echo "BOUW FOUT"; exit 1; fi; }
 stap --import >/dev/null || stap --import >/dev/null || stap --import      # de allereerste import valt soms om; nog eens is genoeg

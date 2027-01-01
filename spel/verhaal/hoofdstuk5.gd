@@ -11,10 +11,10 @@ func speel(regie: Regie) -> void:
 	p = Platen.punten("nachtdak")
 	Staat.pak("letter/m")                                   # wie hoofdstukje 1 oversloeg heeft hem toch
 	var delen: Array[Callable] = [_haan_en_maan, _stil, _slapen]
-	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=2 begint bij het versje
+	var van := r.vanaf()                                # voor proeven en foto's: ?vanaf=2 begint bij het versje
 	await r.begin("nachtdak", {"staplek": "speler"}, _zet_klaar)
 	if van > 0 and r.op_plek(): _al_een_maan()
-	for d in delen.slice(van): await d.call()
+	await r.speel_delen(delen, van)
 	await r.klaar()
 
 func _punt(naam: String) -> Vector2: return Vector2(p[naam][0], p[naam][1])

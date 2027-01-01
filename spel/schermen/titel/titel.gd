@@ -5,6 +5,7 @@ var _bord := WoordBord.new()
 var _speel := Button.new()
 var _ouder := Button.new()
 var _rij := HBoxContainer.new()
+var _spelletjes := Button.new()
 var _vraag := PanelContainer.new()
 var _oorknop := Button.new()
 var _zonder := Button.new()
@@ -37,6 +38,14 @@ func begin(_g: Dictionary) -> void:
 		b.pressed.connect(func() -> void: _begin_met(nr))
 		_rij.add_child(b)
 	add_child(_rij)
+	_spelletjes.name = "spelletjes"
+	_spelletjes.theme_type_variation = "Zacht"
+	_spelletjes.draw.connect(func() -> void:                  # een vis en een wiek: geen woord, want een kind van zes kiest een plaatje
+		for q: Array in [["wiel/blauw#1", 0.7, 0.36, 0.44], ["vis/oranje#0", 0.38, 0.62, 0.95]]:
+			var p := Platen._plaat("res://spelletjes/gemeen/spullen", q[0])
+			if p != null: _spelletjes.draw_texture_rect(p.tex, Rect2(_spelletjes.size * Vector2(q[1], q[2]) - p.maat() * q[3] * 0.5, p.maat() * q[3]), false))
+	_spelletjes.pressed.connect(func() -> void: _begin_met(0))
+	add_child(_spelletjes)
 	_ouder.name = "ouder"
 	_ouder.text = "Voor grote mensen"
 	_ouder.theme_type_variation = "Zacht"
@@ -68,6 +77,9 @@ func _leg() -> void:
 	_speel.position = Vector2((size.x - 170.0) * 0.5, v.end.y - 212.0)
 	_rij.size = Vector2(size.x, 50)
 	_rij.position = Vector2(0, v.end.y - 126.0)
+	_spelletjes.size = Vector2(78, 66)                      # naast "speel": erboven staan Kat en Punt
+	_speel.position.x = (size.x - 170.0 - 10.0 - 78.0) * 0.5
+	_spelletjes.position = Vector2(_speel.position.x + 180.0, _speel.position.y)
 	_ouder.reset_size()
 	_ouder.position = Vector2((size.x - _ouder.size.x) * 0.5, v.end.y - 50.0)
 	var breed := minf(v.size.x - 32.0, 380.0)
@@ -138,6 +150,11 @@ func _maak_vraag() -> void:
 	_vraag.add_child(k)
 	add_child(_vraag)
 
+## Nummer 0 is het menuutje met de losse spelletjes.
+func _start(nr: int) -> void:
+	if nr == 0: Hoofd.nu.ga("spelletjes")
+	else: Hoofd.nu.speel(nr)
+
 var _nr := 1
 func _begin_met(nr: int) -> void:
 	if _bezig: return
@@ -145,9 +162,10 @@ func _begin_met(nr: int) -> void:
 	_nr = nr
 	Geluid.speel("kies")
 	if not Oor.moet_vragen():
-		Hoofd.nu.speel(nr)
+		_start(nr)
 		return
 	_speel.hide()
+	_spelletjes.hide()
 	_vraag.show()
 	_leg()
 	get_tree().process_frame.connect(_leg, CONNECT_ONE_SHOT)      # nu weet elke regel hoe hoog hij is
@@ -175,7 +193,7 @@ func _vraag_mic() -> void:
 	_vraag.hide()
 	if stand == "mag":
 		await _zeg_eens_hoi()
-		if is_inside_tree(): Hoofd.nu.speel(_nr)
+		if is_inside_tree(): _start(_nr)
 	else: _zonder_mic()
 
 ## Even proberen: het kind zegt hoi, en Punt zegt dat hij het hoort. Is het oor nog niet binnen, of blijft het stil, dan gaat het spel gewoon door.
@@ -205,6 +223,6 @@ func _zonder_mic() -> void:
 	if not Oor.mag: Oor.geef_op("geweigerd")
 	Geluid.stem("nl/geeft_niks")
 	while Geluid.praat() and is_inside_tree(): await get_tree().process_frame
-	if is_inside_tree(): Hoofd.nu.speel(_nr)
+	if is_inside_tree(): _start(_nr)
 
 func stand() -> Dictionary: return {"vraag": _vraag.visible}

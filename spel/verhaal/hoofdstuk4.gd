@@ -10,14 +10,14 @@ func speel(regie: Regie) -> void:
 	r = regie
 	p = Platen.punten("dorpstuin")
 	var delen: Array[Callable] = [_vis_en_vos, _doos_en_roos, _avond]
-	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=1 begint bij de doos
+	var van := r.vanaf()                                # voor proeven en foto's: ?vanaf=1 begint bij de doos
 	await r.begin("dorpstuin", {"staplek": "speler"}, _zet_klaar)
 	if van > 0 and r.op_plek():
 		r.wereld.toon_ding("vis", false)
 		r.borden["vis"].hide()
 		r.wereld.zet_dier({"id": "vos", "plaat": "vos", "staplek": "vos"})
 	if van > 1 and r.op_plek(): _al_een_roos()
-	for d in delen.slice(van): await d.call()
+	await r.speel_delen(delen, van)
 	await r.klaar()
 
 func _punt(naam: String) -> Vector2: return Vector2(p[naam][0], p[naam][1])

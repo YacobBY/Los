@@ -3,7 +3,7 @@ extends SceneTree
 ## Speelt een hoofdstukje van begin tot eind, zonder beeld en zonder wachten, met een nagedaan kind.
 ##   godot --headless --path spel --script res://tests/speel.gd -- goed 1    het oor verstaat alles; hoofdstukje 1
 ##   ... -- stem     het oor hoort een stem en verstaat niets        ... -- stil    het kind zegt niets
-##   ... -- vinger   er is geen microfoon: het kind leest met zijn vinger
+##   ... -- vinger   er is geen microfoon: het kind leest met zijn vinger        ... -- terug    gaat halverwege terug naar het beginscherm en komt weer
 ## Eindigt met UIT en code 0, of met VAST en code 1.
 var hoe := "goed"
 var nr := 1
@@ -14,6 +14,8 @@ var last := ""
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	if not a.is_empty(): hoe = a[0]
+	var terug := hoe == "terug"                            # het kind gaat halverwege een bord terug naar het beginscherm, en begint dan weer: het moet verder gaan waar het was
+	if terug: hoe = "goed"
 	if a.size() > 1: nr = int(a[1])
 	root.size = Vector2i(360, 780)
 	await process_frame
@@ -39,6 +41,17 @@ func _initialize() -> void:
 		var r: Node = h.regie
 		if r == null or not is_instance_valid(r):
 			if staat.is_uit(nr): break
+			continue
+		if terug and r.bord != null and int(staat.gegevens["waar"].get("deel", 0)) >= 1:
+			terug = false
+			var was: String = r.stappen[-1]
+			h.naar_titel()
+			for i in 30: await process_frame
+			h.speel(nr)
+			while h.regie == null or not is_instance_valid(h.regie) or h.regie.stappen.is_empty(): await process_frame
+			print("TERUG na ", was, ", en weer verder bij ", h.regie.stappen[0], " (deel ", staat.gegevens["waar"]["deel"], ")")
+			if int(staat.gegevens["waar"]["deel"]) < 1: quit(1)
+			zover = ["", Time.get_ticks_msec()]
 			continue
 		_speel(r, oor)
 		if staat.is_uit(nr) and h.naam == "titel": break

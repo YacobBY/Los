@@ -134,6 +134,7 @@ func _op_bericht(soort: String, b: Dictionary) -> void:
 	match soort:
 		"terug":                                         # de terugknop van de telefoon
 			if blad() != null: blad().terug()
+			elif scherm != null and scherm.terug(): pass          # uit een spelletje: eerst naar het menuutje
 			elif naam != "titel": naar_titel()
 		"randen":
 			var schaal := _onder.size.x / maxf(1.0, float(b.get("breed", _onder.size.x)))
