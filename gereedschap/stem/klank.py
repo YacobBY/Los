@@ -55,7 +55,7 @@ def zeg(m, welke):
 def zet(k, wav, van=0.0, tot=None):
     import soundfile as sf
     x, sr = sf.read(wav); x = x[int(van * sr):int(tot * sr) if tot else None].copy(); j = int(min(.07, len(x) / sr * .3) * sr); x[-j:] *= .5 + .5 * np.cos(np.linspace(0, np.pi, j)); y = spreek.even_hard(x, sr, -27 if k == "p" else -24 if k in "tk" else -20)
-    spreek.ogg(y, sr, f"{spreek.STEM}/klank/{k}.ogg"); L = spreek.lees(spreek.STEM + "/klanken.json", {}); L[k] = {"gezegd": (LANG[k][0] if k in LANG else (KORT | UH)[k]), "opname": os.path.basename(wav)[:-4], "duur": round(len(y) / sr, 2)}
+    spreek.ogg(y, sr, f"{spreek.STEM}/klank/{k}.ogg"); L = spreek.lees(spreek.STEM + "/klanken.json", {}); L[k] = {"gezegd": (LANG[k][0] if k in LANG else (KORT | UH).get(k, "uit een woord")), "opname": os.path.basename(wav)[:-4], "duur": round(len(y) / sr, 2)}
     json.dump({q: L[q] for q in sorted(L)}, open(spreek.STEM + "/klanken.json", "w"), ensure_ascii=False, indent=1); print(k, L[k])
 if __name__ == "__main__":
     wat, *a = sys.argv[1:]

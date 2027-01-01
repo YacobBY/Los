@@ -24,6 +24,10 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **Na een verkeerde letter luisteren de letters even mee** | wie overal tikte had de goede ook. Ze hangen nu stil tot het bord het woord nog eens gezegd heeft. Er is nog steeds niets fout | `kern/regie.gd`, `vang` |
 | **Een hoofdstukje eindigt met zijn eigen knopje, groot in beeld** | het was opeens klaar. Het knopje wordt paars, net als daarna op het plankje | `ui/slotfeest.gd` |
 | **Onderin staan alleen letters van dit verhaal, van voor dit hoofdstukje** | wie 6 nog eens speelde zag letters uit 8 en 9 | `kern/regie.gd`, `pak_letter` |
+| **Woorden van twee stukken in verhaal 4, en alleen een vast rijtje** | *egel, tegel, zegel, kegel* is het hele grapje van de zomer. Elk stuk krijgt een boogje en wordt apart gezegd | het rijtje staat in `Klanken.GREPEN` |
+| **In hoofdstukje 16 en 17 schrijft het kind niet** | de letters zijn te vlug: ze springen zelf. Daardoor is het schrijven in 18, 19 en 20 weer iets bijzonders | `hoofdstuk16.gd`, `hoofdstuk17.gd` |
+| **Het eigen woord in hoofdstukje 20 mag alles zijn** | niemand zegt of het klopt; de letters zeggen hun klank. Het blijft op het toestel | `kern/regie.gd`, `schrijf_eigen_woord` |
+| **De kamer van Das is in hoofdstukje 19 overdag** | bij avond zag je de spijker en de hamer niet goed. Buiten is het daarna gewoon avond | `hoofdstuk19.gd`, `_naar_binnen` |
 | **De plekken worden getekend in de Leesreeks** | daar tekenen we voor alle spellen tegelijk; `gereedschap/kunst/neem.py` haalt een plek hierheen | zelf tekenen kan ook, zoals `plas` en `weg` |
 | **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 
@@ -33,8 +37,8 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 - **Geen poep.** Het woord is uit de spelletjes: in de gekke molen zit het dier nu *in de soep*. Legt een kind het zelf op het lege bord, dan is het een beestje zoals elk ander, zonder plaatje en zonder stem.
 
 ## Stemmen die de eigenaar nog niet hoorde (1 januari 2027)
-- **Koe, de vent, Kip, het spook, het vosje en het beest** hebben een voorlopige stem, gekozen uit de stemmen die voor Vlot bedacht zijn (`gereedschap/stem/wie.json`, `voorlopig`).
-- **De klanken ie, ui, eu, au, g en f** zijn nieuw en nog niet met oren gekozen.
+- **Koe, de vent, Kip, het spook, het vosje, het beest en de slak** hebben een voorlopige stem, gekozen uit de stemmen die voor Vlot bedacht zijn (`gereedschap/stem/wie.json`, `voorlopig`).
+- **De klanken ie, ui, eu, au, g, f en uu** zijn nieuw en nog niet met oren gekozen.
 - **Losse woorden** rekte de stem uit: *hop* werd "hoop", *bal* "bol". Zulke woorden zegt `gereedschap/stem/woordje.py` korter, en hij kiest op wat een klankenherkenner per klank hoort.
 
 ## Het lege bord, na de proefspeler

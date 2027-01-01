@@ -21,6 +21,12 @@
   "duur": 0.14,
   "mens": "gekozen door de eigenaar, 1 januari 2027"
  },
+ "ch": {
+  "gezegd": "Ggg...",
+  "opname": "dezelfde als g: in het Nederlands klinken ze gelijk",
+  "duur": 0.52,
+  "gekozen": "voorlopig, 1 januari 2027: nog niet met oren"
+ },
  "d": {
   "gezegd": "De.",
   "opname": "d.c231",
@@ -106,6 +112,12 @@
   "opname": "n.d010",
   "duur": 0.82
  },
+ "ng": {
+  "gezegd": "Tang.",
+  "opname": "het eind van het woord tang, langer en hoger gemaakt",
+  "duur": 0.73,
+  "gekozen": "voorlopig, 1 januari 2027: nog niet met oren"
+ },
  "o": {
   "gezegd": "Pot.",
   "opname": "o.pot50",
@@ -121,6 +133,12 @@
   "gezegd": "oo...",
   "opname": "oo.a120",
   "duur": 0.92
+ },
+ "ou": {
+  "gezegd": "Au!",
+  "opname": "dezelfde als au: ze klinken gelijk",
+  "duur": 0.77,
+  "gekozen": "voorlopig, 1 januari 2027: nog niet met oren"
  },
  "p": {
   "gezegd": "Up!",
@@ -152,6 +170,12 @@
   "gezegd": "Ui!",
   "opname": "ui-2_4",
   "duur": 0.96,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
+ },
+ "uu": {
+  "gezegd": "Uu!",
+  "opname": "uu.31",
+  "duur": 1.05,
   "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
  },
  "v": {
