@@ -315,7 +315,7 @@ func _staart_omhoog(van: int, naar: int, s: float) -> void:
 	var heel := Platen.ding("dorpsplein", "staart#0")
 	d["bezig"] = true
 	var knip := func(g: float) -> void:
-		var n := roundi(lerpf(van, naar, g))
+		var n := mini(roundi(lerpf(van, naar, g)), int(heel.tex.region.size.y) - 1)      # nooit meer dan het plaatje hoog is
 		var a := AtlasTexture.new()
 		a.atlas = heel.tex.atlas
 		a.region = Rect2(heel.tex.region.position + Vector2(0, n), heel.tex.region.size - Vector2(0, n))

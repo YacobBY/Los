@@ -174,18 +174,32 @@ func _draw() -> void:
 			var a := clampf(sterkte * 4.0 - i * 0.6, 0.15, 1.0)
 			draw_arc(c, 10.0 + i * 9.0 + sin(_t * 6.0 + i) * 1.5, -0.8, 0.8, 10, Color(Stijl.GELEZEN, a), 3.0)
 
-## De letters die het kind al bij zich heeft, als kleine blokjes naast Punt.
+## De letters die het kind al bij zich heeft: ze kijken uit een zakje naast Punt.
 func _teken_letters() -> void:
 	if nacht or hoofd.modulate.a < 0.5: return
-	var x := 104.0
-	for d: String in Staat.gegevens["tas"]:
-		if not d.begins_with("letter/") or x > _oor.position.x - 34.0 or toont.is_valid() and not toont.call(d): continue
-		var r := Rect2(x, _oor.position.y + 10.0, 28, 32)
+	var wie: Array = Staat.gegevens["tas"].filter(func(d: String) -> bool: return d.begins_with("letter/") and (not toont.is_valid() or toont.call(d)))
+	wie = wie.slice(0, maxi(0, int((_oor.position.x - 120.0) / 31.0)))
+	if wie.is_empty(): return
+	var y := _oor.position.y + 1.0
+	var x := 110.0
+	for d: String in wie:
+		var r := Rect2(x, y, 27, 32)
 		draw_rect(r.grow(2.0), Color("9a7450"))
 		draw_rect(r, Color("fffaf0"))
 		var b := Stijl.LEES.get_string_size(d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		draw_string(Stijl.LEES, Vector2(r.get_center().x - b * 0.5, r.position.y + 23.0), d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Stijl.INKT)
-		x += 34.0
+		draw_string(Stijl.LEES, Vector2(r.get_center().x - b * 0.5, y + 21.0), d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Stijl.INKT)
+		x += 31.0
+	var zak := StyleBoxFlat.new()
+	zak.bg_color = Color("c4915c")
+	zak.border_color = Color("7a5b45")
+	zak.set_border_width_all(2)
+	zak.corner_radius_bottom_left = 12
+	zak.corner_radius_bottom_right = 12
+	zak.corner_radius_top_left = 4
+	zak.corner_radius_top_right = 4
+	var z := Rect2(102, y + 27.0, wie.size() * 31.0 + 12.0, 20)
+	draw_style_box(zak, z)
+	for q in range(int(z.position.x) + 6, int(z.end.x) - 6, 8): draw_rect(Rect2(q, z.position.y + 5.0, 5, 2), Color("f3dfb8"))      # het koord
 
 func _teken_knop(b: Button, wat: String) -> void:
 	var c := b.size * 0.5
