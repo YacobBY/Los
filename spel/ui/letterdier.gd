@@ -3,12 +3,17 @@ class_name LetterDier
 extends Control
 ## Een losse letter: een blokje met ogen, dat meewaait. Een tik en hij zegt zijn klank.
 ##   var l := LetterDier.maak("t", 56.0)     l.kijkt = Vector2(1, 0)     l.gloeit = true     l.praat = true
+##   l.sleepbaar = true                       dan kun je hem ook vastpakken en meenemen; laat het kind los, dan komt `losgelaten` in plaats van `getikt`
 signal getikt(wie: LetterDier)
+signal losgelaten(wie: LetterDier)
 var klank := ""
 var maat := 56.0
 var kijkt := Vector2.ZERO
 var gloeit := false
 var praat := false
+var sleepbaar := false
+var sleept := false                     ## het kind heeft hem nu vast
+var _pak := Vector2.INF
 var _t := randf() * 5.0
 var _knipper := randf_range(1.0, 4.0)
 
@@ -27,9 +32,28 @@ static func maak(klank_: String, maat_ := 56.0) -> LetterDier:
 func _has_point(p: Vector2) -> bool: return Rect2(Vector2.ZERO, size).grow(16.0).has_point(p)
 
 func _gui_input(e: InputEvent) -> void:
+	if sleepbaar: return _sleep(e)
 	if not Scherm.is_tik(e): return
 	accept_event()
 	getikt.emit(self)
+
+## Vastpakken en meenemen. Een vinger die nauwelijks beweegt is gewoon een tik.
+func _sleep(e: InputEvent) -> void:
+	if e.device == InputEvent.DEVICE_ID_EMULATION: return
+	if e is InputEventScreenTouch or e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		if e.pressed: _pak = e.position
+		elif _pak != Vector2.INF:
+			var mee := sleept
+			_pak = Vector2.INF
+			sleept = false
+			if mee: losgelaten.emit(self)
+			else: getikt.emit(self)
+	elif _pak != Vector2.INF and (e is InputEventScreenDrag or e is InputEventMouseMotion):
+		accept_event()
+		if not sleept and e.position.distance_to(_pak) < 10.0: return
+		sleept = true
+		position += e.position - _pak
 
 func _process(delta: float) -> void:
 	_t += delta

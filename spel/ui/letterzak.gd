@@ -2,6 +2,7 @@
 class_name LetterZak
 extends LetterWind
 ## De zak gaat open: de letters die het kind onderweg bewaarde liggen naast elkaar en wiebelen zacht. Een tik, en een letter zegt zijn klank; de goede vliegt naar het bord.
+## Het kind mag hem ook vastpakken en naar het bord slepen. Een andere letter gaat vanzelf weer terug in de zak.
 ## Voor de regie werkt het net als LetterWind (getikt, wijs, vang, stil).
 ##   var w := LetterZak.open("m", ["t", "o"])
 const VAK := Vector2(82, 88)
@@ -16,7 +17,8 @@ static func open(klank: String, anderen: Array) -> LetterZak:
 	for k: String in alle:
 		var l := LetterDier.maak(k, 58.0)
 		w.letters.append(l)
-		l.getikt.connect(func(q: LetterDier) -> void: if not w._weg: w.getikt.emit(q, q.klank == w.wil))
+		l.sleepbaar = true
+		for teken: Signal in [l.getikt, l.losgelaten]: teken.connect(func(q: LetterDier) -> void: if not w._weg: w.getikt.emit(q, q.klank == w.wil))
 		w.add_child(l)
 	return w
 
@@ -37,7 +39,10 @@ func _process(delta: float) -> void:
 		var rij := i / 3
 		var in_rij := mini(3, letters.size() - rij * 3)
 		var midden := Vector2(z.get_center().x + (i % 3 - (in_rij - 1) * 0.5) * VAK.x, z.position.y + 52.0 + (rij + 0.5) * VAK.y)
-		l.position = Vector2(z.get_center().x, z.end.y - 30.0).lerp(midden, open_) - l.size * 0.5 + Vector2(0, 0.0 if Hoofd.rust else sin(_t * 2.0 + i * 1.7) * 3.0)
+		l.z_index = 1 if l.sleept else 0
+		if l.sleept: continue
+		var naar := Vector2(z.get_center().x, z.end.y - 30.0).lerp(midden, open_) - l.size * 0.5 + Vector2(0, 0.0 if Hoofd.rust else sin(_t * 2.0 + i * 1.7) * 3.0)
+		l.position = naar if _uit < 1.0 or l.position.distance_to(naar) < 4.0 or Hoofd.rust else l.position.lerp(naar, minf(1.0, delta * 11.0))
 		l.rotation = 0.0 if Hoofd.rust else sin(_t * 1.6 + i * 2.1) * 0.06
 		l.kijkt = Vector2(sin(_t * 0.8 + i), -0.4)
 

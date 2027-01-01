@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map]
+//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--uit 5 = verhaal 1 is al uit] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map]
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto; met --zinnen ook elke zin. --vind tikt eerst op alle kleine dingen om te vinden. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -15,7 +15,7 @@ const p = await ctx.newPage(), fouten = [];
 p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
 await p.addInitScript((n) => { window._lees = n; }, +opt('lees', 1));      // ook als de pagina zichzelf nog een keer laadt
-await p.goto(`${url}?oor=${oor}&mic=ja&vanaf=${opt('vanaf', '')}${vlag('rust') ? '&rust=1' : ''}${vlag('echt') ? '' : '&vlug=1'}`);
+await p.goto(`${url}?oor=${oor}&mic=ja&vanaf=${opt('vanaf', '')}&uit=${opt('uit', '')}${vlag('rust') ? '&rust=1' : ''}${vlag('echt') ? '' : '&vlug=1'}`);
 const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)), stand = () => p.evaluate(() => window.LosBrug?.stand?.() ?? {}).catch(() => ({}));
 const tik = async (v) => { await p.mouse.click(v[0] + v[2] / 2, v[1] + v[3] / 2); };
 if (foto) fs.mkdirSync(foto, { recursive: true });

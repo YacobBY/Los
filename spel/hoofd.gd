@@ -47,6 +47,7 @@ func _ready() -> void:
 	Brug.bericht.connect(_op_bericht)
 	rust = rust or Brug.uit_adres("rust") == "1"
 	vlug = Brug.uit_adres("vlug") == "1"
+	if OS.is_debug_build(): for nr in int(Brug.uit_adres("uit")): Staat.uit(nr + 1)      # voor foto's: ?uit=5 = verhaal 1 is al uit
 	await ga("titel")
 	print("[proef] spel staat ms=%d" % Time.get_ticks_msec())
 	Brug.stuur("staat")
