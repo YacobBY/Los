@@ -440,7 +440,8 @@ func tik(wat: String, hints: Array = [], vraag := "") -> void:
 		wereld.maak_tikbaar()
 	var nr := 0
 	while not gestopt and _getikt != wat:
-		if await tot(func() -> bool: return _getikt == wat or _vindt != "", HINT_S):
+		if not await tot(func() -> bool: return _getikt == wat or _vindt != "", HINT_S * 0.4) and not gestopt: _gloei(wat)      # wie niet weet waar, ziet het nog eens
+		if await tot(func() -> bool: return _getikt == wat or _vindt != "", HINT_S * 0.6):
 			if _getikt == wat: break
 			await tot(func() -> bool: return _vindt == "")      # even iets anders gevonden
 			if wereld.dier(wat) != null: wereld.dier(wat).zet_wolk(true)
@@ -448,8 +449,7 @@ func tik(wat: String, hints: Array = [], vraag := "") -> void:
 		if gestopt: return
 		if nr < hints.size(): await zeg(hints[nr])
 		elif vraag != "": await zeg(vraag)
-		if op_plek() and zelf: _gloei_zelf(wat)
-		elif op_plek() and wereld.dier(wat) == null: wereld.gloei([wat])
+		_gloei(wat)
 		if borden.has(wat): borden[wat].schud()
 		nr += 1
 	if gestopt: return
@@ -457,6 +457,12 @@ func tik(wat: String, hints: Array = [], vraag := "") -> void:
 	wereld.gloei([])
 	_wacht = {"soort": "", "wat": ""}
 	hoor("kies")
+
+func _gloei(wat: String) -> void:
+	if not op_plek(): return
+	if eigen.has(wat) or aanwijs.has(wat): _gloei_zelf(wat)
+	elif wereld.dier(wat) == null: wereld.gloei([wat])
+	else: KijkRing.op(wereld, wereld.dier(wat).voet() - Vector2(0, 16), 26.0)
 
 ## Iets van het hoofdstukje zelf gloeit, tot erop getikt is.
 func _gloei_zelf(wat: String) -> void:
@@ -1075,12 +1081,15 @@ func vang(goed: String, anderen: Array, zin: Variant, nog_eens := Callable(), sc
 		if gestopt or gevangen[0] != null: break
 		await tot(func() -> bool: return not wind.stil)
 		keer += 1
+		if ander[0] != "": wind.stil = true                  # de letters hangen stil en luisteren mee: wie overal tikt is niet sneller dan wie luistert
 		if ander[0] != "" and keer == 1: await zeg(ander_zin)
 		ander[0] = ""
 		if gevangen[0] != null: break
 		if nog_eens.is_valid():
 			await zeg("luister_nog_eens")
 			await nog_eens.call()
+		if gestopt or wind == null: return
+		wind.stil = false
 		if keer >= 2: wind.wijs()
 	if gestopt: return
 	_wacht = {"soort": "", "wat": ""}

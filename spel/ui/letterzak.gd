@@ -23,7 +23,7 @@ static func open(klank: String, anderen: Array) -> LetterZak:
 		var l := LetterDier.maak(k, 58.0)
 		w.letters.append(l)
 		l.sleepbaar = true
-		for teken: Signal in [l.getikt, l.losgelaten]: teken.connect(func(q: LetterDier) -> void: if not w._weg: w.getikt.emit(q, q.klank == w.wil))
+		for teken: Signal in [l.getikt, l.losgelaten]: teken.connect(func(q: LetterDier) -> void: if not w._weg and not w.stil: w.getikt.emit(q, q.klank == w.wil))
 		w.add_child(l)
 	return w
 

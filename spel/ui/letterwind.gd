@@ -7,7 +7,7 @@ extends Control
 signal getikt(l: LetterDier, goed: bool)
 var wil := ""
 var letters: Array[LetterDier] = []
-var stil := false                       ## een letter zegt net iets: dan hangt alles even
+var stil := false                       ## een letter zegt net iets, of het bord zegt het woord nog eens: dan hangt alles even, en een tik telt niet
 var _baan := {}                         ## letter -> [fase, hoogte, snelheid, kant]
 var _t := 0.0
 var _weg := false
@@ -22,7 +22,7 @@ static func maak(klank: String, anderen: Array) -> LetterWind:
 		var l := LetterDier.maak(alle[i], 58.0)
 		w.letters.append(l)
 		w._baan[l] = [float(i) / alle.size(), 0.16 + 0.62 * fmod(i * 0.618 + 0.13, 1.0), randf_range(0.055, 0.075), 1.0]
-		l.getikt.connect(func(q: LetterDier) -> void: if not w._weg: w.getikt.emit(q, q.klank == w.wil))
+		l.getikt.connect(func(q: LetterDier) -> void: if not w._weg and not w.stil: w.getikt.emit(q, q.klank == w.wil))
 		w.add_child(l)
 	return w
 

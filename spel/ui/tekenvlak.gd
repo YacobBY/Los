@@ -21,6 +21,7 @@ const PX := PixelVak.PX
 const DIK := 10.5                      ## halve dikte van de letter, in letterhonderdsten
 const RUIM := 17.0                     ## zo ver mag een vinger ernaast bij het overtrekken ...
 const RUIM_VLAK := 24.0                ## ... en nooit minder dan dit, in eenheden op het scherm
+const VEEG := 18.0                     ## zo ver schuift een vinger die schrijft, in eenheden op het scherm; een tikje vult niets
 const GAATJE := 20.0                   ## zo'n stukje overslaan mag, in letterhonderdsten
 const GROOTST := 2.5                   ## eenheden per letterhonderdste
 const MARGE := 20.0
@@ -437,8 +438,17 @@ func _op() -> void:
 	_stil = 0.0
 	_potlood.visible = false
 	var l := _lijnen[-1]
+	if hoe == "over" and Schrijver.lengte(l) < VEEG and not _is_stip(l[0]):      # een tikje laat niets achter
+		_lijnen.pop_back()
+		_vanaf = mini(_vanaf, _lijnen.size())
+		_teken_inkt(_lijnen)
+		return
 	if l.size() > 1: _inkt(l[-2].lerp(l[-1], 0.5), l[-1])
 	if _hokjes == 0 and _vol(): _gelukt()
+
+func _is_stip(p: Vector2) -> bool:
+	for i in _punt.size(): if _langs[i] == Vector2.ZERO and _punt[i].distance_to(p) <= maxf(RUIM * _schaal, RUIM_VLAK): return true
+	return false
 
 func _zet_potlood(p: Vector2) -> void:
 	_potlood.visible = true
@@ -472,10 +482,13 @@ func _raken(a: Vector2, b: Vector2) -> void:
 	var ruim := maxf(RUIM * _schaal, RUIM_VLAK)
 	var nieuw := false
 	var l := _lijnen[-1]
+	var tikje := hoe == "over" and Schrijver.lengte(l) < VEEG              # wie alleen maar tikt schrijft niet: dan telt alleen een stip
+	if hoe == "over" and not tikje and Schrijver.lengte(l.slice(0, -1)) < VEEG: a = l[0]      # nu schrijft hij: vanaf waar hij de vinger neerzette
 	var k := l.size() - 1
 	while k > 0 and l[k].distance_to(b) < 12.0: k -= 1
 	var heen := (b - l[k]).normalized()                                  # nul bij een tik: dan telt alles wat eronder ligt
 	for i in _punt.size():
+		if tikje and _langs[i] != Vector2.ZERO: continue
 		if _raak[i] == 1 or absf(heen.dot(_langs[i])) < 0.45 and heen != Vector2.ZERO and _langs[i] != Vector2.ZERO: continue      # dwars eroverheen telt niet
 		if Geometry2D.get_closest_point_to_segment(_punt[i], a, b).distance_to(_punt[i]) > ruim: continue
 		_raak[i] = 1
