@@ -258,12 +258,12 @@ static func muts() -> Art.Plaat:
 	for x in [13, 27]: t.bk(x - 1.5, 0, x + 1.5, 9, Palet.HOUT, {"toon": 1})
 	return _voet(t, 20, 4)
 static func mouw() -> Art.Plaat:
-	var t := Penseel.new(40, 62)
-	t.st([[30, 60], [26, 36], [16, 20]], 15, Palet.ROOD, {"toon": 2})
-	for q in [[29, 50], [27, 42], [23, 33], [19, 26]]: t.st([[q[0] - 6, q[1] + 1], [q[0] + 6, q[1] - 2]], 1, Palet.ROOD, {"toon": 3, "glad": true, "lijn": false})
-	t.st([[12, 24], [20, 15]], 8, Palet.ROOD, {"toon": 3})
-	t.st([[13, 16], [4, 6]], 4.4, Palet.WITHOUT, {"toon": 1})
-	return _voet(t, 30, 60)
+	var t := Penseel.new(46, 66)
+	t.st([[35, 64], [31, 40], [19, 20], [13, 13]], 15, Palet.ROOD, {"toon": 2})
+	for q in [[34, 54], [32, 46], [29, 38], [25, 31], [21, 24]]: t.st([[q[0] - 6, q[1] + 2], [q[0] + 6, q[1] - 2]], 1, Palet.ROOD, {"toon": 3, "glad": true, "lijn": false})
+	t.st([[7, 20], [20, 8]], 7, Palet.ROOD, {"toon": 3})
+	t.ov(9, 9, 4.6, 3.6, Palet.ROOD, {"toon": 4, "glad": true, "hoek": -45})
+	return _voet(t, 35, 64)
 
 static func inkt() -> Art.Plaat:
 	var t := Penseel.new(14, 10)
