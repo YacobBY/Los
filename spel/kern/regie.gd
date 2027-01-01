@@ -835,6 +835,29 @@ func _hoor_het_woord(b: WoordBord, moet: String, i: int, traag := false) -> void
 		await pauze(0.1 if not traag else 0.45)
 	if is_instance_valid(b): b.licht_op(-1)
 
+## Een letter die ergens in zat (een strik): hij zegt zijn klank, en springt in de zak van het kind. `waar` in kunstpixels van de plek.
+func letter_mee(k: String, waar: Vector2) -> void:
+	if not op_plek(): return
+	Staat.pak("letter/" + k)
+	var l := LetterDier.maak(k, 62.0)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boven.add_child(l)
+	l.global_position = wereld.op_scherm(waar) - l.size * 0.5
+	hoor("plop")
+	l.gloeit = true
+	l.praat = true
+	if not Hoofd.rust:
+		var t := create_tween()
+		t.tween_property(l, "scale", Vector2.ONE, 0.35).from(Vector2(0.2, 0.2)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		await t.finished
+	await klank(k)
+	await pauze(0.5)
+	if gestopt: return
+	l.praat = false
+	var hier := l.global_position + l.size * 0.5
+	l.queue_free()
+	await _waai_van_het_bord(k, hier)
+
 func _waai_van_het_bord(k: String, van: Vector2) -> void:
 	if Hoofd.rust: return
 	var l := LetterDier.maak(k, 50.0)

@@ -224,6 +224,18 @@ static func spat() -> Art.Plaat:
 	t.bk(14, 3, 18, 6, Palet.LOOF, {"toon": 3})
 	return _voet(t, 17, 8)
 
+## De gouden strik uit de staart, los in de sneeuw.
+static func strik() -> Art.Plaat:
+	var t := Penseel.new(44, 32)
+	t.vh([[20, 15], [14, 29], [20, 26], [23, 30], [24, 16]], Palet.GEEL, {"toon": 3})
+	t.vh([[24, 15], [31, 29], [26, 26], [22, 30], [21, 16]], Palet.GEEL, {"toon": 2})
+	t.ov(11, 11, 9.5, 7.5, Palet.GEEL, {"toon": 2, "bol": true, "hoek": 12})
+	t.ov(33, 11, 9.5, 7.5, Palet.GEEL, {"toon": 2, "bol": true, "hoek": -12})
+	t.ov(10, 12, 4, 2.6, Palet.GEEL, {"toon": 4, "glad": true, "lijn": false, "hoek": 12})
+	t.ov(34, 12, 4, 2.6, Palet.GEEL, {"toon": 4, "glad": true, "lijn": false, "hoek": -12})
+	t.ov(22, 12, 5, 5.4, Palet.GEEL, {"toon": 1, "bol": true})
+	return _voet(t, 22, 28)
+
 static func inkt() -> Art.Plaat:
 	var t := Penseel.new(14, 10)
 	t.ov(7, 5, 5, 3.4, Palet.BLAUW, {"toon": 4, "lijn": false})
@@ -236,6 +248,7 @@ static func platen() -> Dictionary:
 	uit["geul"] = geul(0.0)
 	uit["soep_laag"] = geul(0.5)
 	uit["spat"] = spat()
+	uit["strik"] = strik()
 	for k in 4: uit["klokje#%d" % k] = klokje(k)
 	for k in 4: uit["damp#%d" % k] = damp(k)
 	return uit
