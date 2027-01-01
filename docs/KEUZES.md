@@ -32,6 +32,11 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 - **Online mag:** hoofdstukje 1 tot en met 5 en de vier spelletjes.
 - **Geen poep.** Het woord is uit de spelletjes: in de gekke molen zit het dier nu *in de soep*. Legt een kind het zelf op het lege bord, dan is het een beestje zoals elk ander, zonder plaatje en zonder stem.
 
+## Stemmen die de eigenaar nog niet hoorde (1 januari 2027)
+- **Koe, de vent, Kip, het spook, het vosje en het beest** hebben een voorlopige stem, gekozen uit de stemmen die voor Vlot bedacht zijn (`gereedschap/stem/wie.json`, `voorlopig`).
+- **De klanken ie, ui, eu, au, g en f** zijn nieuw en nog niet met oren gekozen.
+- **Losse woorden** rekte de stem uit: *hop* werd "hoop", *bal* "bol". Zulke woorden zegt `gereedschap/stem/woordje.py` korter, en hij kiest op wat een klankenherkenner per klank hoort.
+
 ## Het lege bord, na de proefspeler
 - Vegen over de letters leest ze voor; er verschuift niets meer. Een letter eraf: trek hem van het bord.
 - Is een woord gelezen, dan komt het wolkje naar het bord toe: zo zie je dat je opnieuw kunt beginnen. Leest het kind steeds hetzelfde woord, dan wijst de hand het wolkje aan.

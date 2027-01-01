@@ -996,6 +996,9 @@ func _maak_af(b: WoordBord, i: int, goed: String, anderen: Array, zinnen: Dictio
 	if gestopt: return
 	await schrijf(goed, i, zinnen.get("vast", ["gevangen", "waait_niet_weg"]))
 	if gestopt or not is_instance_valid(b): return
+	if zinnen.has("bordje") and borden.has(zinnen["bordje"]):      # op het kleine bordje in de plek staat hij er nu ook: anders staat daar nog "est" terwijl het grote al "nest" zegt
+		borden[zinnen["bordje"]].zet("".join(b.klanken))
+		borden[zinnen["bordje"]].schud()
 	if zinnen.get("nu", "-") == "": return
 	await _hak(b)
 	b.gelezen = false

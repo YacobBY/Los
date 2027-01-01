@@ -1,5 +1,5 @@
 {
- "uitleg": "Wie met welke stem praat. wie = zo beschreven aan Humaneness (Engels), voorbeeld = de stem die het zelf uit een beschrijving bedacht (geen mens), cfg = hoe sterk het de regie volgt. Na een verandering: spreek.py.",
+ "uitleg": "Wie met welke stem praat. wie = zo beschreven aan Humaneness (Engels), voorbeeld = de stem die het zelf uit een beschrijving bedacht (geen mens), cfg = hoe sterk het de regie volgt. Na een verandering: spreek.py. toon = staat voor elk stukje regie, anders zakt een bedachte stem terug naar het gemiddelde; voorlopig = de eigenaar hoorde hem nog niet.",
  "punt": {
   "voorbeeld": "ankers/punt.flac",
   "cfg": 2.0,
@@ -14,5 +14,47 @@
   "voorbeeld": "ankers/das-diep.flac",
   "cfg": 1.7,
   "wie": "A big, slow, sleepy man with a very deep, soft, rumbling bass voice, a gentle badger in an audio drama for young children. He keeps his own voice from the reference the whole time, also when he is sad or excited; never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "koe": {
+  "voorbeeld": "ankers/koe.flac",
+  "cfg": 1.9,
+  "toon": "warm, full, velvety lady's voice",
+  "voorlopig": "1 januari 2027, uil-2 uit Vlot: nog niet door de eigenaar gekozen",
+  "wie": "A dignified lady of about sixty with a warm, full, velvety, slightly trembling voice, playing an owl in an audio play for children. Courteous, careful, a hostess who pours something warm in every sentence. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "vent": {
+  "voorbeeld": "ankers/vent.flac",
+  "cfg": 1.6,
+  "toon": "very deep, broad, booming man's voice",
+  "voorlopig": "1 januari 2027, otter-2 uit Vlot: nog niet door de eigenaar gekozen",
+  "wie": "A big jovial man of about fifty-five with a broad, deep, booming voice, playing an otter who is a postman in an audio play for children. Hearty, chatty, out of breath from cycling, friendly to everyone and everything. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "kip": {
+  "voorbeeld": "ankers/kip.flac",
+  "cfg": 1.9,
+  "toon": "crisp, dry old lady's voice",
+  "voorlopig": "1 januari 2027, mier-2 uit Vlot: nog niet door de eigenaar gekozen",
+  "wie": "A strict little old lady of about seventy with a crisp, clipped, reedy voice, like a ticket inspector, playing an ant in an audio drama for young children. Precise, impatient, always in charge. She keeps her own voice from the reference the whole time, also when she is sad or excited. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "spook": {
+  "voorbeeld": "ankers/spook.flac",
+  "cfg": 1.6,
+  "toon": "very soft, low, velvety old man's voice",
+  "voorlopig": "1 januari 2027, zeehond-3 uit Vlot: nog niet door de eigenaar gekozen",
+  "wie": "A discreet old butler of about seventy-five with a very soft, low, velvety, almost whispering voice, playing a seal who works in a hotel in an audio drama for children. Calm, dignified, patient, never raises his voice. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "vosje": {
+  "voorbeeld": "ankers/vosje.flac",
+  "cfg": 1.9,
+  "toon": "high, light, soft little child's voice",
+  "voorlopig": "1 januari 2027, krul-2 uit Vlot: nog niet door de eigenaar gekozen",
+  "wie": "A five-year-old child with a high, light, soft, airy little voice, playing a small snail in an audio drama for very young children. Slow, sleepy and gentle, full of quiet wonder, always a tiny smile. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "beest": {
+  "voorbeeld": "ankers/beest.flac",
+  "cfg": 1.6,
+  "toon": "extremely deep, soft bass voice",
+  "voorlopig": "1 januari 2027, luiaard-1 uit Vlot: nog niet door de eigenaar gekozen",
+  "wie": "A very large, sleepy man with an extremely deep, soft, rumbling bass voice, playing a sloth in an audio drama for children. Endlessly slow, warm, half asleep, long pauses, completely honest. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
  }
 }

@@ -9,6 +9,12 @@
   "opname": "aa.a120",
   "duur": 0.96
  },
+ "au": {
+  "gezegd": "Au!",
+  "opname": "au-1_3",
+  "duur": 0.77,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
+ },
  "b": {
   "gezegd": "Begin.",
   "opname": "b.begin11",
@@ -36,6 +42,24 @@
   "duur": 0.61,
   "zelfde_als": "ij"
  },
+ "eu": {
+  "gezegd": "Eu...",
+  "opname": "eu-3_5",
+  "duur": 0.82,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
+ },
+ "f": {
+  "gezegd": "Fff...",
+  "opname": "f.60",
+  "duur": 0.64,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
+ },
+ "g": {
+  "gezegd": "Ggg...",
+  "opname": "g.20",
+  "duur": 0.52,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
+ },
  "h": {
   "gezegd": "Huh!",
   "opname": "h.c010",
@@ -45,6 +69,12 @@
   "gezegd": "Ik.",
   "opname": "i.k110",
   "duur": 0.37
+ },
+ "ie": {
+  "gezegd": "Ie!",
+  "opname": "ie-6_2",
+  "duur": 0.76,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
  },
  "ij": {
   "gezegd": "IJ!",
@@ -117,6 +147,12 @@
   "opname": "u.us20",
   "duur": 0.29,
   "mens": "gekozen door de eigenaar, 1 januari 2027"
+ },
+ "ui": {
+  "gezegd": "Ui!",
+  "opname": "ui-2_4",
+  "duur": 0.96,
+  "gekozen": "voorlopig, 1 januari 2027: met een klankenherkenner, nog niet met oren"
  },
  "v": {
   "gezegd": "Vvv, vvv.",

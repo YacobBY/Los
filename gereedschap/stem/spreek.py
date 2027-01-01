@@ -11,7 +11,7 @@ import sys, os, re, json, glob, hashlib, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); WORTEL = os.path.abspath(HIER + "/../.."); STEM = WORTEL + "/spel/stem"; LOG = HIER + "/gesproken.json"; RUW = os.environ.get("RUW", WORTEL + "/tmp/stem-ruw")
 lees = lambda p, anders=None: json.load(open(p)) if os.path.exists(p) else anders
-WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest mest kip ei bak klein boem bloem ruikt punt kast kwast maakt streep deur geel groen wie blaast daar spook zegt au spoor trein stopt kijk kist hoor wel wind kind hij lees fijn heel rind mind pind zind".split()
+WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest mest kip ei bak klein boem bloem ruikt punt kast kwast maakt streep deur geel groen wie blaast daar spook zegt au spoor trein stopt kijk kist hoor wel wind kind hij lees fijn heel rind mind pind zind je".split()
 LEES = "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
 def lang(t, f=1.0):
     """Zo lang duurt een stukje ongeveer: het programma wil het van tevoren weten."""
@@ -27,6 +27,7 @@ def alles():
     Z, R, W = lees(WORTEL + "/spel/verhaal/zinnen.json")["zinnen"], lees(HIER + "/regie.json"), lees(HIER + "/wie.json"); U = {}
     for i, z in Z.items():
         w = z["wie"]; st = R[w].get(i, [["friendly, natural", z["tekst"]]]); assert " ".join(s[1] for s in st) == z["tekst"], f"regie.json en zinnen.json zeggen iets anders bij {i}"
+        if w in W and W[w].get("toon"): st = [[f"{W[w]['toon']}; {s[0]}", *s[1:]] if isinstance(s, list) else s for s in st]
         if w in W: U["nl/" + i] = regel("nl-" + i, W[w]["wie"], st, W[w]["cfg"], f"{HIER}/{W[w]['voorbeeld']}")
         else: print("nog geen stem voor", w, ":", i)
     L = lees(WORTEL + "/spel/spelletjes/zinnen.json", {})              # de losse spelletjes: hun zinnen hebben een regie in een stuk
@@ -63,6 +64,7 @@ def kies(U):
     H = {}; [H.setdefault(q["naam"], []).append(q) for p in glob.glob(RUW + "/*/luister.json") for q in lees(p)]; K = lees(HIER + "/keus.json", {}); L = lees(LOG, {}); mis = []
     toon = {w: float(np.median([q["f0"] for u in U.values() if u["ref"] == w for q in H.get(u["naam"], []) if q["f0"]] or [250])) for w in {u["ref"] for u in U.values()}}
     for n, u in U.items():
+        if L.get(n, {}).get("vast") and L[n]["merk"] == merk(u) and os.path.exists(f"{STEM}/{n}.ogg"): continue      # met woordje.py gekozen
         R = [q for q in H.get(u["naam"], []) if q["merk"] == merk(u)]
         if not R: mis.append(n); continue
         R.sort(key=lambda q: (q["zaad"] != K.get(n), -cijfer(q, toon[u["ref"]]))); w = None

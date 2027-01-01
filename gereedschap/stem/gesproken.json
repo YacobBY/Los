@@ -1,8 +1,20 @@
 {
+"nl/aaah_dag": {
+"merk": "0925c0b7fb36",
+"poging": 2,
+"gehoord": "Ah, dag.",
+"wer": 0.5
+},
 "nl/aan_alles_een_bordje": {
 "merk": "20c027af1ab8",
 "poging": 24,
 "gehoord": "Hier hangt aan alles een bordje."
+},
+"nl/af_blijven": {
+"merk": "a094ef565925",
+"poging": 3,
+"gehoord": "Afblijven, dat is goede soep.",
+"wer": 0.33
 },
 "nl/allebei": {
 "merk": "56b324e31176",
@@ -24,10 +36,39 @@
 "poging": 423,
 "gehoord": "Heerlijk, en alles is geel."
 },
+"nl/au": {
+"merk": "3d15dd53b47a",
+"poging": 1,
+"gehoord": "Oww",
+"wer": 1.0
+},
+"nl/au_mijn_oor": {
+"merk": "2f02eaa8fa2d",
+"poging": 22,
+"gehoord": "Au, mijn oor!"
+},
 "nl/bang_voor_ons": {
 "merk": "03698703722b",
 "poging": 123,
 "gehoord": "Het is bang voor ons."
+},
+"nl/beest_oe": {
+"merk": "0a8af5deb929",
+"poging": 2,
+"gehoord": "Ooooooooh.",
+"wer": 1.0
+},
+"nl/beest_oe_blij": {
+"merk": "43a54391d786",
+"poging": 1,
+"gehoord": "Ooooooh...",
+"wer": 1.0
+},
+"nl/beest_oe_stil": {
+"merk": "2358a979ee82",
+"poging": 4,
+"gehoord": "Ooooooh",
+"wer": 1.0
 },
 "nl/begin_groene_stip": {
 "merk": "fb2d587080ca",
@@ -44,6 +85,11 @@
 "poging": 1,
 "gehoord": "Kat? Ben jij die bult?"
 },
+"nl/blazen_kan_ik_wel": {
+"merk": "e93c04bd372e",
+"poging": 324,
+"gehoord": "Maar blazen kan ik wel."
+},
 "nl/boom_in_water": {
 "merk": "42d64e2bc96a",
 "poging": 1,
@@ -57,7 +103,8 @@
 "nl/boot_weg": {
 "merk": "0a7c83409cff",
 "poging": 4,
-"gehoord": "Mijn boot! Mijn boot is weg!"
+"gehoord": "Mijn boot! Mijn boot is weg!",
+"mens": true
 },
 "nl/bord_al_thuis": {
 "merk": "a943ad08b84b",
@@ -157,7 +204,8 @@
 "nl/bos_op_de_weg": {
 "merk": "8b25bf9f8f0f",
 "poging": 2,
-"gehoord": "Maar er staat een bos op de weg."
+"gehoord": "Maar er staat een bos op de weg.",
+"mens": true
 },
 "nl/bos_wordt_bus": {
 "merk": "55e4c6cdffd2",
@@ -215,6 +263,11 @@
 "poging": 4,
 "gehoord": "Daar zit kaas in."
 },
+"nl/daarom": {
+"merk": "d721e62ce8da",
+"poging": 1,
+"gehoord": "Daarom."
+},
 "nl/dag_das": {
 "merk": "3834c6c9bb88",
 "poging": 10,
@@ -255,6 +308,11 @@
 "poging": 22,
 "gehoord": "Maar dan staat er iets anders."
 },
+"nl/dan_vang_ik_het_beest": {
+"merk": "e7b68a0246b3",
+"poging": 3,
+"gehoord": "Haal mij eraf! Dan vang ik het beest!"
+},
 "nl/dank_je_vos": {
 "merk": "c699ca4005b9",
 "poging": 4,
@@ -264,6 +322,16 @@
 "merk": "9a1afdd1c828",
 "poging": 524,
 "gehoord": "Goedemorgen, hier bij de halte."
+},
+"nl/dat_ben_ik": {
+"merk": "ba0c391424fe",
+"poging": 2,
+"gehoord": "Dat ben ik."
+},
+"nl/dat_doe_ik": {
+"merk": "4ebb317da319",
+"poging": 1,
+"gehoord": "Wind, dat doe ik."
 },
 "nl/dat_is_geen_kuil": {
 "merk": "877ea98619df",
@@ -279,6 +347,11 @@
 "merk": "5d1a89d64cc8",
 "poging": 2,
 "gehoord": "Dat is geen mat. Dat is kat."
+},
+"nl/dat_klopt": {
+"merk": "1299126d4f05",
+"poging": 4,
+"gehoord": "Dank je, dat klopt."
 },
 "nl/dat_komt_van_de_wei": {
 "merk": "2b3bc23da11c",
@@ -320,6 +393,11 @@
 "merk": "a8c821442e7d",
 "poging": 322,
 "gehoord": "Een spoor! Dat zoek ik!"
+},
+"nl/die_heb_ik_niet": {
+"merk": "d68f8869d7dc",
+"poging": 4,
+"gehoord": "Die heb ik niet."
 },
 "nl/die_is_licht": {
 "merk": "5c76a2b335ae",
@@ -392,6 +470,11 @@
 "poging": 3,
 "gehoord": "Een beest? Op het plein?"
 },
+"nl/een_beetje": {
+"merk": "9636a87e7a1d",
+"poging": 1,
+"gehoord": "Een beetje."
+},
 "nl/een_bus_eindelijk": {
 "merk": "2e59003906e4",
 "poging": 4,
@@ -402,10 +485,20 @@
 "poging": 2,
 "gehoord": "Een haan in de lucht!"
 },
+"nl/een_sterke_vent": {
+"merk": "e9ca729354ce",
+"poging": 521,
+"gehoord": "Juist! Een vent! Een sterke vent!"
+},
 "nl/een_stuk_kaas": {
 "merk": "e3ff0e95fdf5",
 "poging": 4,
 "gehoord": "Kijk, kaas! Oh jee, het is maar een stuk!"
+},
+"nl/eerst_opeten": {
+"merk": "3584b51e3f31",
+"poging": 121,
+"gehoord": "Soep gooi je niet weg. Eerst opeten."
 },
 "nl/eet_smakelijk": {
 "merk": "402bb225e11d",
@@ -436,6 +529,11 @@
 "merk": "e6d89360a332",
 "poging": 2,
 "gehoord": "En wie ben jij?"
+},
+"nl/er_ligt_niks_in": {
+"merk": "1b9ac8cfdb0c",
+"poging": 2,
+"gehoord": "Er ligt alleen geen ei in."
 },
 "nl/er_staat_bil": {
 "merk": "a77ae6d5a320",
@@ -498,6 +596,12 @@
 "poging": 321,
 "gehoord": "Gevangen! Schrijf hem nu maar vast!"
 },
+"nl/giechel": {
+"merk": "4f1b68fa2c1c",
+"poging": 4,
+"gehoord": "Hee hee.",
+"wer": 2.0
+},
 "nl/gisteren_een_stoep": {
 "merk": "e2217c98d606",
 "poging": 3,
@@ -537,6 +641,17 @@
 "merk": "01ce0a3ecc6a",
 "poging": 2,
 "gehoord": "Haal even een groot mens!"
+},
+"nl/haal_mij_eraf": {
+"merk": "22072570939e",
+"poging": 322,
+"gehoord": "Hé, jullie daar! Haal mij eraf!"
+},
+"nl/haal_mij_eraf_ver": {
+"merk": "d82d5e53e98e",
+"poging": 4,
+"gehoord": "Hallo! Hey! Haal mij eraf!",
+"wer": 0.2
 },
 "nl/haan_denkt_ochtend": {
 "merk": "0458d0236576",
@@ -591,6 +706,11 @@
 "poging": 4,
 "gehoord": "Dat is geen soep, dat is inkt van de pen."
 },
+"nl/het_is_lekker_warm": {
+"merk": "29f10e2b9029",
+"poging": 322,
+"gehoord": "Het is lekker warm."
+},
 "nl/het_is_nacht_haan": {
 "merk": "207bb4cd5ef4",
 "poging": 3,
@@ -621,12 +741,14 @@
 "nl/het_wordt_donker": {
 "merk": "e569d51bd498",
 "poging": 3,
-"gehoord": "Het wordt al donker."
+"gehoord": "Het wordt al donker.",
+"mens": true
 },
 "nl/hier_in_het_water": {
 "merk": "d61aff896088",
 "poging": 122,
-"gehoord": "Hier, hier, in het water."
+"gehoord": "Hier, hier, in het water.",
+"mens": true
 },
 "nl/hier_is_het_op": {
 "merk": "735b429ff797",
@@ -840,6 +962,11 @@
 "poging": 2,
 "gehoord": "Hij ruikt goed. Ik beweeg niet."
 },
+"nl/ik_blaas_jij_leest": {
+"merk": "61778e6a7c11",
+"poging": 1,
+"gehoord": "Ik blaas, jij leest."
+},
 "nl/ik_blijf_hier": {
 "merk": "388776146f7b",
 "poging": 421,
@@ -870,6 +997,16 @@
 "poging": 21,
 "gehoord": "Ik hoor je!"
 },
+"nl/ik_kan_nog_een_letter": {
+"merk": "afcb43b3be74",
+"poging": 222,
+"gehoord": "Ik kan nog een letter."
+},
+"nl/ik_lig_hier_maar": {
+"merk": "4fe72fcb8eea",
+"poging": 224,
+"gehoord": "Ja, sorry, ik lig hier maar."
+},
 "nl/ik_loop_achteraan": {
 "merk": "4d363df80f48",
 "poging": 121,
@@ -880,6 +1017,11 @@
 "poging": 422,
 "gehoord": "Ik maak soep, daar krijg je warme poten van."
 },
+"nl/ik_merk_niks": {
+"merk": "decd72a4cc98",
+"poging": 424,
+"gehoord": "Ik merk niks."
+},
 "nl/ik_sta_achter_je": {
 "merk": "b894eca10140",
 "poging": 21,
@@ -889,6 +1031,11 @@
 "merk": "332c92befd9c",
 "poging": 124,
 "gehoord": "Das, ik sta hier."
+},
+"nl/ik_vang_wel_het_beest": {
+"merk": "9d4c89f04f72",
+"poging": 221,
+"gehoord": "Goed dan, maar ik vang wel het beest."
 },
 "nl/ik_voel_me_zo_plat": {
 "merk": "698b88d7777f",
@@ -909,6 +1056,11 @@
 "merk": "4fb50617e9c2",
 "poging": 121,
 "gehoord": "Oh jee, de molen, ik was aan het verven."
+},
+"nl/ik_was_een_spoor": {
+"merk": "3d13520cb01a",
+"poging": 21,
+"gehoord": "Ik was een spoor. Toen zei ik niks. Dat lag fijner."
 },
 "nl/ik_was_een_vis": {
 "merk": "f507e22f2b20",
@@ -961,6 +1113,21 @@
 "gehoord": "Oh, er zijn letters uitgevallen in mijn zak.",
 "wer": 0.22
 },
+"nl/is_het_op": {
+"merk": "2e7cf9819b50",
+"poging": 4,
+"gehoord": "En is het op?"
+},
+"nl/ja_die_ook": {
+"merk": "3335f189bc63",
+"poging": 1,
+"gehoord": "Ja, die ook."
+},
+"nl/ja_ja": {
+"merk": "b648eea762e2",
+"poging": 3,
+"gehoord": "Ja, ja."
+},
 "nl/je_hebt_geen_hand": {
 "merk": "38a911bd30d8",
 "poging": 4,
@@ -990,6 +1157,12 @@
 "merk": "74b800d898bc",
 "poging": 222,
 "gehoord": "Kijk, dat bordje is van jou!"
+},
+"nl/jullie_hebben_mij": {
+"merk": "0ca6b8842e43",
+"poging": 4,
+"gehoord": "Hihihi, jullie hebben mij!",
+"wer": 0.25
 },
 "nl/kat_is_een_mat": {
 "merk": "55d01259a23b",
@@ -1046,6 +1219,11 @@
 "poging": 1,
 "gehoord": "Kijk, een weg! Met een bushalte!"
 },
+"nl/kijk_van_mij": {
+"merk": "f8b434c40751",
+"poging": 1,
+"gehoord": "Kijk, van mij!"
+},
 "nl/kom_mee_kat": {
 "merk": "feeedfee8d73",
 "poging": 4,
@@ -1055,6 +1233,12 @@
 "merk": "34212a83fdb8",
 "poging": 3,
 "gehoord": "Kom nou!"
+},
+"nl/koud_aan_de_lijn": {
+"merk": "015cf244fd4d",
+"poging": 1,
+"gehoord": "Bruh, het is koud aan de lijn.",
+"wer": 0.14
 },
 "nl/laat_mij_eens_ruiken": {
 "merk": "ab9fef73dd44",
@@ -1105,6 +1289,11 @@
 "merk": "32d6af27113f",
 "poging": 522,
 "gehoord": "Lekker warm, dank je wel!"
+},
+"nl/let_maar_niet_op_mij": {
+"merk": "bec0db72e58f",
+"poging": 323,
+"gehoord": "Au, dag, au, let maar niet op mij, au."
 },
 "nl/letter_gaat_mee": {
 "merk": "626c26e60fb1",
@@ -1312,6 +1501,21 @@
 "poging": 24,
 "gehoord": "Niet nog een keer."
 },
+"nl/niet_zo_hard": {
+"merk": "66f15a47e349",
+"poging": 223,
+"gehoord": "Ho! Ho! Niet zo hard!"
+},
+"nl/niks_aan_de_hand": {
+"merk": "003dd218dd92",
+"poging": 1,
+"gehoord": "Niks aan de hand."
+},
+"nl/nog_een": {
+"merk": "91c5a95d18b2",
+"poging": 1,
+"gehoord": "Nog één."
+},
 "nl/nog_geen_eigen_bordje": {
 "merk": "e76703abb358",
 "poging": 24,
@@ -1321,6 +1525,11 @@
 "merk": "97bb4485b2e2",
 "poging": 22,
 "gehoord": "Kijk, daar! Nog veel meer letters!"
+},
+"nl/nooit": {
+"merk": "8f06dc9ccbf7",
+"poging": 2,
+"gehoord": "Nooit!"
 },
 "nl/nu_een_boom": {
 "merk": "b02ed06ae702",
@@ -1337,10 +1546,20 @@
 "poging": 1,
 "gehoord": "Nu is het midden anders."
 },
+"nl/nu_mag_het": {
+"merk": "db1146e5d3dc",
+"poging": 2,
+"gehoord": "Zo, nu mag het."
+},
 "nl/nu_mag_het_haan": {
 "merk": "b13893f8371f",
 "poging": 123,
 "gehoord": "Hoi kat, hoor je haan? Nu mag het!"
+},
+"nl/nu_niet_storen": {
+"merk": "ccdc676bdc6d",
+"poging": 2,
+"gehoord": "Zo, nu niet storen."
 },
 "nl/nu_weet_ik_het_ook": {
 "merk": "a14399ba96bc",
@@ -1351,6 +1570,11 @@
 "merk": "182e23da3ff9",
 "poging": 4,
 "gehoord": "Oh, dag, punt."
+},
+"nl/o_klein": {
+"merk": "bc53e7ed310b",
+"poging": 3,
+"gehoord": "Oh..."
 },
 "nl/of_tik_op_een_letter": {
 "merk": "629f03392101",
@@ -1463,6 +1687,11 @@
 "poging": 224,
 "gehoord": "Het smaakt een beetje naar inkt."
 },
+"nl/soep_in_een_pan": {
+"merk": "34c6f73da2bf",
+"poging": 4,
+"gehoord": "Soep in een pan."
+},
 "nl/soep_is_blauw": {
 "merk": "0bd330f8efaa",
 "poging": 324,
@@ -1498,6 +1727,16 @@
 "poging": 122,
 "gehoord": "Letters vissen!"
 },
+"nl/staat_dat_er_echt": {
+"merk": "f24146e3ef77",
+"poging": 24,
+"gehoord": "Staat dat er echt..."
+},
+"nl/staat_er_dan_iets": {
+"merk": "e41b97c1ec94",
+"poging": 223,
+"gehoord": "Staat er dan iets?"
+},
 "nl/stap_maar_in": {
 "merk": "8369d42fd9f5",
 "poging": 223,
@@ -1512,6 +1751,11 @@
 "merk": "88aaa2416485",
 "poging": 3,
 "gehoord": "Te hoog, dat kan ik niet lezen."
+},
+"nl/te_klein": {
+"merk": "84d982a2d8ef",
+"poging": 223,
+"gehoord": "Ik kom niet bij de deur te klein."
 },
 "nl/thuis_bij_das": {
 "merk": "94ef94e5e0d4",
@@ -1705,7 +1949,8 @@
 "nl/van_wie_is_die_jas": {
 "merk": "4b8733d320fc",
 "poging": 4,
-"gehoord": "Van wie is die jas?"
+"gehoord": "Van wie is die jas?",
+"mens": true
 },
 "nl/van_wie_is_het": {
 "merk": "694476888c40",
@@ -2039,7 +2284,8 @@
 "nl/wie_past_erin": {
 "merk": "693457b97c8b",
 "poging": 23,
-"gehoord": "Wie gaat er in de doos? Lees maar!"
+"gehoord": "Wie gaat er in de doos? Lees maar!",
+"mens": true
 },
 "nl/wie_roept_daar": {
 "merk": "9dc333f3307b",
@@ -2077,6 +2323,11 @@
 "poging": 221,
 "gehoord": "Ze lopen naar de toren."
 },
+"nl/ze_vliegen_zo_mooi": {
+"merk": "af9f7a758058",
+"poging": 4,
+"gehoord": "Ze vliegen zo mooi."
+},
 "nl/zeg_eens_hoi": {
 "merk": "2cd6c711d4ee",
 "poging": 2,
@@ -2086,6 +2337,11 @@
 "merk": "5ba038c718fd",
 "poging": 124,
 "gehoord": "Zeg het maar hard!"
+},
+"nl/zeg_jij_het_maar": {
+"merk": "28614739daab",
+"poging": 21,
+"gehoord": "Ik blaas er een nieuwe op. Welke? Zeg jij het maar."
 },
 "nl/zeg_maar_dag": {
 "merk": "9cefd4e2bee1",
@@ -2106,6 +2362,11 @@
 "merk": "f196f05b5cee",
 "poging": 23,
 "gehoord": "Zie je hun ogen? Tik maar!"
+},
+"nl/zie_je_wel": {
+"merk": "b06d15ffac6c",
+"poging": 3,
+"gehoord": "Zie je wel? Niks aan de hand."
 },
 "nl/zo_gaat_het_vlug": {
 "merk": "bcbb352daf7e",
@@ -2200,9 +2461,9 @@
 },
 "woord/bal": {
 "merk": "16b361932999",
-"poging": 3,
-"gehoord": "Daar staat Paul.",
-"wer": 0.33
+"poging": "w-bal-00_3",
+"gehoord": "b a l",
+"vast": "woordje.py"
 },
 "woord/banaan": {
 "merk": "4ed87f194996",
@@ -2236,15 +2497,15 @@
 },
 "woord/beer": {
 "merk": "df50613a3a1a",
-"poging": 121,
-"gehoord": "Daar staat peri...",
-"wer": 0.33
+"poging": "w-beer-01_4",
+"gehoord": "b ɛ r",
+"vast": "woordje.py"
 },
 "woord/beest": {
 "merk": "033a3fb65d44",
-"poging": 4,
-"gehoord": "Daar staat BASED.",
-"wer": 0.33
+"poging": "w-beest-00_2",
+"gehoord": "b eː s t",
+"vast": "woordje.py"
 },
 "woord/beet": {
 "merk": "e54bfd00123e",
@@ -2294,9 +2555,9 @@
 },
 "woord/bis": {
 "merk": "6dfe2ef9c69b",
-"poging": 3,
-"gehoord": "Daar staat PIS.",
-"wer": 0.33
+"poging": "w-bis-10_5",
+"gehoord": "b ɪ s",
+"vast": "woordje.py"
 },
 "woord/blaast": {
 "merk": "a8dbe4bab726",
@@ -2541,9 +2802,9 @@
 },
 "woord/dun": {
 "merk": "483cb60d0483",
-"poging": 1,
-"gehoord": "Daar staat Doon!",
-"wer": 0.33
+"poging": "w-dun-00_5",
+"gehoord": "d ʌ n",
+"vast": "woordje.py"
 },
 "woord/dus": {
 "merk": "bf9c347c7f27",
@@ -2773,9 +3034,9 @@
 },
 "woord/hop": {
 "merk": "f87432ae0627",
-"poging": 4,
-"gehoord": "Daar staat hoop.",
-"wer": 0.33
+"poging": "w-hop-00_3",
+"gehoord": "h ɔ p",
+"vast": "woordje.py"
 },
 "woord/huis": {
 "merk": "1e6b5dd14412",
@@ -2794,9 +3055,9 @@
 },
 "woord/hut": {
 "merk": "d230ca0d519a",
-"poging": 4,
-"gehoord": "Daar staat hoed.",
-"wer": 0.33
+"poging": "w-hut-10_5",
+"gehoord": "h ø t",
+"vast": "woordje.py"
 },
 "woord/ijs": {
 "merk": "4e3c9ad5a45c",
@@ -2827,6 +3088,12 @@
 "merk": "c5beda064529",
 "poging": 4,
 "gehoord": "Daar staat jas."
+},
+"woord/je": {
+"merk": "1003ca8feb16",
+"poging": "w-je-00_7",
+"gehoord": "j a",
+"vast": "woordje.py"
 },
 "woord/kaak": {
 "merk": "9495eb670473",
@@ -2917,9 +3184,9 @@
 },
 "woord/kil": {
 "merk": "014ac5a1fb61",
-"poging": 4,
-"gehoord": "Daar staat Kiel.",
-"wer": 0.33
+"poging": "w-kil-00_3",
+"gehoord": "k ɪ l",
+"vast": "woordje.py"
 },
 "woord/kin": {
 "merk": "8ac6029a83d5",
@@ -3327,9 +3594,9 @@
 },
 "woord/mot": {
 "merk": "2df52c25f0f7",
-"poging": 2,
-"gehoord": "Daar staat moet.",
-"wer": 0.33
+"poging": "w-mot-00_6",
+"gehoord": "m ɔ t",
+"vast": "woordje.py"
 },
 "woord/mug": {
 "merk": "911eb6a2f672",
@@ -4196,9 +4463,9 @@
 },
 "woord/wal": {
 "merk": "7e44f07f0fcd",
-"poging": 4,
-"gehoord": "Daar staat wauw!",
-"wer": 0.33
+"poging": "w-wal-10_4",
+"gehoord": "w a l",
+"vast": "woordje.py"
 },
 "woord/want": {
 "merk": "8ccf95b1cadb",
@@ -4223,9 +4490,9 @@
 },
 "woord/weet": {
 "merk": "e60cf1089004",
-"poging": 4,
-"gehoord": "Daar staat, wait.",
-"wer": 0.33
+"poging": "w-weet-00_2",
+"gehoord": "v eː t",
+"vast": "woordje.py"
 },
 "woord/weg": {
 "merk": "08ca9ce3ee58",
@@ -4290,9 +4557,9 @@
 },
 "woord/wis": {
 "merk": "3a4f29de85a6",
-"poging": 1,
-"gehoord": "Daar staat Wies.",
-"wer": 0.33
+"poging": "w-wis-00_8",
+"gehoord": "w ɪ s",
+"vast": "woordje.py"
 },
 "woord/wit": {
 "merk": "901841567257",
