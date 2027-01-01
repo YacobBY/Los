@@ -23,4 +23,4 @@ De tekst staat zin voor zin in Vlot, de Leesreeks (`verhalen/uitgeschreven/los-4
 ## Wat er nog moet
 - **De stem van de slak** is voorlopig die van Krul uit Hup (`wie.json`, `slak`): de eigenaar hoorde hem nog niet.
 - **De klank uu** (*nu*) is nieuw en nog niet met oren gekozen.
-- **Het spelletje letters vissen** uit de tekst is niet gebouwd. Op `dashuis` is het in hoofdstukje 19 dag, want bij avond zag je de spijker en de hamer niet goed.
+- **Het spelletje letters vissen** staat bij de spelletjes (`spel/spelletjes/vissen/`), met borden die uit alle woorden met een plaatje worden uitgerekend. De vaste lijst van de schrijver (Vos aan zijn staart, de bus die toetert) en de hengel op de steiger zitten er niet in. Op `dashuis` is het in hoofdstukje 19 dag, want bij avond zag je de spijker en de hamer niet goed.
