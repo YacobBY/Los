@@ -164,6 +164,8 @@ func _hang_tweede(hoe: String) -> Blad:
 func _tweede_bord() -> void:
 	if not r.op_plek(): return
 	r.stap("tweede_bord")
+	_ga("vos", Vector2(198, 328), 3)                         # Das komt naar voren: zo zie je wat hij uit zijn jas haalt
+	await _ga("das", Vector2(236, 342), 3)
 	r.doe("das", "sip", 1000)
 	r.hoor("ritsel")
 	await r.pauze(0.5)

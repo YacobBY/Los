@@ -158,8 +158,11 @@ func _soep() -> void:
 	r.doe("vos", "sip", 900)
 	await r.zeg("ik_zakte_erin")
 	if r.eigen.has("wortel"): r.eigen["wortel"].g = 0.62                # hij drijft net langs zijn poot
-	await r.zeg(["er_zwemt_een_wortel", "tik_op_de_plas"])
+	await r.zeg("er_zwemt_een_wortel")
+	r.aanwijs["soep"] = Rect2(138, 170, 126, 74)             # Vos staat erin en het bord ervoor: alles wat bij de plas hoort is raak
+	await r.zeg("tik_op_de_plas")
 	await r.tik("soep", ["hint_waar_vos_staat"], "tik_op_de_plas")
+	r.aanwijs.erase("soep")
 	await r.lees_bord("soep", "wat_staat_er")
 	await r.zeg(["dus_is_het_soep", "gisteren_een_stoep"])
 	r.stap("gat")

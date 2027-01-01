@@ -30,6 +30,7 @@ var gestopt := false
 var nummer := 1
 var wereld: Scherm
 var paneel: Paneel
+var _vroeg := []                        ## [kunstpixel, ms]: de laatste tik toen er nog niets te tikken viel
 var _letters_nu: Array[String] = []     ## de letters die in dit hoofdstukje in de zak kwamen
 var bord: WoordBord
 var vlak: TekenVlak
@@ -417,6 +418,7 @@ func _vind(id: String) -> void:
 ## Eerst kijken of een tik voor iets van het hoofdstukje zelf is. `op_ding` = de vinger ligt op een ding van de plek.
 func _eerst(px: Vector2, _op_ding: bool) -> bool:
 	if gestopt or _vindt != "": return true
+	if _wacht["soort"] == "": _vroeg = [px, Time.get_ticks_msec()]
 	var wil: String = _wacht["wat"] if _wacht["soort"] == "tik" else ""
 	if (eigen.has(wil) or aanwijs.has(wil)) and _vlak_px(wil).grow(7.0).has_point(px):
 		_op_tik(wil)
@@ -440,6 +442,8 @@ func tik(wat: String, hints: Array = [], vraag := "") -> void:
 	elif not zelf:
 		wereld.gegevens["tikbaar"] = [wat]
 		wereld.maak_tikbaar()
+	if not _vroeg.is_empty() and Time.get_ticks_msec() - _vroeg[1] < 4000 and _vlak_px(wat).grow(7.0).has_point(_vroeg[0]): _getikt = wat      # het kind tikte al terwijl Punt het nog vroeg: dat telt ook
+	_vroeg = []
 	var nr := 0
 	while not gestopt and _getikt != wat:
 		if not await tot(func() -> bool: return _getikt == wat or _vindt != "", HINT_S * 0.4) and not gestopt: _gloei(wat)      # wie niet weet waar, ziet het nog eens
