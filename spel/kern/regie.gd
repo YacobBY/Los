@@ -11,6 +11,8 @@ extends Node
 ##   await r.wissel_letter(2, "t", ["m", "s", "p"], {...})      een letter van het bord eraf, de goede vangen in de wind, hem vastschrijven, en het nieuwe woord lezen
 ##   await r.schuif_open(1)                                     er viel een letter tussenuit (soep - stoep): het bord breekt open, en de wind fluit door het gat
 ##   await r.vul_letter(1, "t", ["k", "m", "r", "f"], {...})    die letter vangen, in het gat schrijven, en het nieuwe woord lezen (schuift het bord zelf open als dat nog niet gebeurd is)
+##   await r.dikke_letter(0, "l", "bloem", zinnen, hints)       achter de eerste letter zit er nog een: een tik, en hij springt eruit en rent weg (daarna vul_letter met "schuil")
+##   await r.schrijf_woord("vos", zinnen)                       een leeg bordje: het kind schrijft het hele woord, klank voor klank, en leest het
 ##   var k := await r.kies_letter("welke_letter_van_jou")       het kind kiest zelf een hoofdletter
 ##   r.zet_erbij("kaart", sprite, waar)                         iets van het hoofdstukje zelf op de plek: het is te tikken en aan te wijzen zoals een ding van de plek
 ##   r.vondst("wortel", vlak, f)                                iets kleins om te vinden: f() speelt als het kind erop tikt terwijl het verhaal toch wacht
@@ -53,6 +55,7 @@ var _script: RefCounted
 
 func speel(hoofdstuk: int) -> void:
 	nummer = hoofdstuk
+	PratendPortret.gewoon()                                  # wie in een ander hoofdstukje iets op had is hier weer zichzelf
 	_script = (load(Hoofd.hoofdstuk(hoofdstuk)) as GDScript).new()
 	await _script.speel(self)
 
@@ -95,6 +98,7 @@ func vlakken() -> Dictionary:
 	return uit
 
 func _vlak_van(w: String) -> Rect2:
+	if w == "dikke_letter" and bord != null and bord.dik >= 0: return bord.vak(bord.dik)
 	var d: Node2D = wereld.dier(w)
 	if d != null and d.gezicht().has_area(): return Rect2(wereld.op_scherm(d.gezicht().position), d.gezicht().size * wereld.maat())
 	if d != null or eigen.has(w) or aanwijs.has(w): return Rect2(wereld.op_scherm(_vlak_px(w).position), _vlak_px(w).size * wereld.maat())
@@ -255,7 +259,9 @@ func _zeg_een(id: String) -> void:
 	_spreekt = id
 	paneel.zeg(z["wie"] if not z.get("uit_beeld", false) else "", str(z.get("gevoel", "neutraal")), z["tekst"])      # wie er niet is, zie je ook niet in de balk
 	var d: Node2D = wereld.dier("maatje" if z["wie"] == "punt" else z["wie"])
-	if d != null: d.doe("praat", 600)
+	if d != null:                                            # wie breed op een ei zit of omhoog kijkt, praat ook zo
+		var hoe: String = d.houding.trim_suffix("B") + "_praat"
+		d.doe(hoe if d.houding != "" and d.heeft(hoe + "A") else "praat", 600 if d.houding == "" else 900)
 	if d != null and z["wie"] != "punt": d.zet_wolk(true)      # zo zie je wie er praat
 	if d == null and not wereld.ding(z["wie"]).is_empty(): _ding_praat(z["wie"], id)
 	if z.has("kijk"): wijs(z["kijk"])
@@ -629,6 +635,11 @@ func help_woord(w: String, k: LeesKaart = null, n := -1) -> void:
 
 ## Hakken en plakken: elk blokje zegt zijn klank, en dan zegt het bord het hele woord.
 func _hak(b: WoordBord) -> void:
+	if Klanken.heel(b.woord) and not "gat" in b.stand:       # spoor, wind: dat woord zegt het bord alleen heel
+		b.gelezen = true
+		await woord(b.woord)
+		if is_instance_valid(b): b.gelezen = false
+		return
 	for i in b.klanken.size():
 		if gestopt or not is_instance_valid(b): return
 		if b.stand[i] == "gat": 
@@ -697,6 +708,9 @@ func sluit_bord() -> void:
 
 ## Een tik op een blokje: het zegt zijn klank. Naast de blokjes: het hele woord wordt voorgedaan.
 func _op_blokje(i: int) -> void:
+	if not gestopt and bord != null and bord.dik >= 0 and _wacht["wat"] == "dikke_letter" and i == bord.dik:
+		_op_tik("dikke_letter")
+		return
 	if gestopt or _helpt or _spreekt != "" or bord == null: return
 	_helpt = true
 	if Oor.bezig(): Oor.stop()
@@ -788,26 +802,94 @@ func wissel_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 
 ## Er viel een letter tussenuit. Het bord met het woord dat er nog staat hangt er al; het breekt open voor blokje `i`, en de wind fluit door het gat. `bordje` = het kleine bordje op de plek
 ## dat meedoet: "s  oep".
-func schuif_open(i: int, zinnen: Variant = ["hier_zit_een_gat", "letter_uit_gevallen"], bordje := "") -> void:
+func schuif_open(i: int, zinnen: Variant = ["hier_zit_een_gat", "letter_uit_gevallen"], bordje := "", breek := true) -> void:
 	if gestopt or bord == null: return
 	var b := bord
-	hoor("krak")
+	hoor("krak" if breek else "schuif")
 	if borden.has(bordje):
 		var k := b.klanken.duplicate()
 		k.insert(i, "  ")
 		borden[bordje].zet("".join(k))
 		borden[bordje].schud()
-	Geluid.lus("windgat", 4.0)
-	await b.schuif_open(i)
+	if breek: Geluid.lus("windgat", 4.0)
+	await b.schuif_open(i, breek)
 	await zeg(zinnen)
 
 ## De letter die in het gat hoort: het bord zegt het woord zoals het moet zijn, het kind vangt de klank die erbij kwam, schrijft hem in het gat, en leest wat er nu staat.
 ## zinnen: net als bij wissel_letter, en "tussen": f() = wat er nog gebeurt tussen het horen en het vangen, "moet" = het hele woord, als er meer gaten zijn; "hoor": false = het bord zegt het niet voor; "nu": "" = er wordt niet meteen gelezen;
 func vul_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 	if gestopt or bord == null: return
-	if not "gat" in bord.stand: await schuif_open(i, zinnen.get("open", ["hier_zit_een_gat", "letter_uit_gevallen"]), zinnen.get("bordje", ""))
+	if not "gat" in bord.stand: await schuif_open(i, zinnen.get("open", ["hier_zit_een_gat", "letter_uit_gevallen"]), zinnen.get("bordje", ""), zinnen.get("breek", true))
 	if gestopt or bord == null: return
 	await _maak_af(bord, i, goed, anderen, {"vraag": "wat_hoor_je_erbij", "traag": true}.merged(zinnen, true))
+
+## Achter letter `i` heeft zich een andere verstopt: er steekt een randje uit, en hij wiebelt. Het kind tikt erop: de andere springt tevoorschijn, zegt zijn klank en rent de plek in.
+## Daarna staan er minder letters dan je hoort: vul_letter(i + 1, klank, ...) maakt het woord af. `hints` = wat er gezegd wordt als het stil blijft.
+func dikke_letter(i: int, klank_: String, zinnen: Variant, hints: Array = []) -> void:
+	if gestopt or bord == null: return
+	var b := bord
+	b.zet_dik(i, klank_)
+	hoor("ritsel")
+	await zeg(zinnen)
+	if gestopt: return
+	_wacht = {"soort": "tik", "wat": "dikke_letter"}
+	_getikt = ""
+	var nr := 0
+	while not gestopt and _getikt != "dikke_letter":
+		if await tot(func() -> bool: return _getikt == "dikke_letter", HINT_S): break
+		if gestopt: return
+		await zeg(hints[mini(nr, hints.size() - 1)] if not hints.is_empty() else (zinnen if zinnen is String else zinnen[-1]))
+		VeegWijzer.op(_boven, b.vak(i))
+		nr += 1
+	if gestopt: return
+	_wacht = {"soort": "", "wat": ""}
+	var vak := b.vak(i)
+	b.zet_dik(-1)
+	b.licht_op(i)
+	hoor("plop_los")
+	var l := LetterDier.maak(klank_, 64.0)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boven.add_child(l)
+	l.global_position = vak.get_center() - l.size * 0.5
+	l.praat = true
+	if not Hoofd.rust:
+		var op := l.position
+		var t := create_tween()
+		t.tween_method(func(g: float) -> void: l.position = op + Vector2(70.0 * g, 90.0 * g * g - 70.0 * sin(g * PI)), 0.0, 1.0, 0.5)
+		await t.finished
+	await klank(klank_)
+	l.praat = false
+	hoor("zwiep")
+	if not Hoofd.rust:                                       # en weg is hij, met kleine sprongetjes
+		var van := l.position
+		var naar := Vector2(wereld.size.x + 90.0, paneel.position.y - 130.0)
+		var t := create_tween()
+		t.tween_method(func(g: float) -> void: l.position = van.lerp(naar, g) - Vector2(0, absf(sin(g * PI * 4.0)) * 34.0), 0.0, 1.0, 0.95)
+		await t.finished
+	l.queue_free()
+
+## Een leeg bordje: het bord zegt het woord, en het kind schrijft het helemaal zelf, klank voor klank. Dan leest het wat er staat.
+func schrijf_woord(w: String, zinnen: Variant = [], nu := "wat_staat_er_nu") -> void:
+	if gestopt: return
+	await toon_bord(w)
+	if gestopt or bord == null: return
+	var b := bord
+	var k := b.klanken.duplicate()
+	b.leeg(range(k.size()))
+	await woord(w)
+	if k.size() > 1:
+		for i in k.size():
+			if gestopt or not is_instance_valid(b): return
+			b.licht_op(i)
+			await klank(k[i])
+			await pauze(0.1)
+		b.licht_op(-1)
+	for i in k.size():
+		await schrijf(k[i], i, (zinnen if zinnen is Array else [zinnen]) if i == 0 else [])
+		if gestopt or not is_instance_valid(b): return
+	await _hak(b)
+	b.gelezen = false
+	await lees_bord("", nu)
 
 ## Het gat is er. Het woord klinkt, dan komt de vraag; vangen, schrijven, en lezen wat er nu staat.
 func _maak_af(b: WoordBord, i: int, goed: String, anderen: Array, zinnen: Dictionary) -> void:
@@ -838,6 +920,13 @@ func _hoor_het_woord(b: WoordBord, moet: String, i: int, traag := false) -> void
 	var klinkt := Klanken.van(moet)
 	await woord(moet)
 	await pauze(0.25 if not traag else 0.5)
+	if Klanken.heel(moet):                                   # spoor: eerst heel, en dan alleen het eind
+		if gestopt or not is_instance_valid(b): return
+		b.licht_op(i)
+		b.wijs_gat()
+		await klank(klinkt[i] if i < klinkt.size() else "")
+		if is_instance_valid(b): b.licht_op(-1)
+		return
 	for n in b.klanken.size():
 		if gestopt or not is_instance_valid(b): return
 		b.licht_op(n)
@@ -959,7 +1048,7 @@ func schrijf(k: String, i: int, zinnen: Array) -> void:
 		_laatste = "begin_groene_stip"
 		if n == 0:
 			var v := vlak
-			_dan(func() -> void: for z: String in zinnen + ["schrijf_hem_groot", "begin_groene_stip"]: if is_instance_valid(v) and v.stil() > 0.0 or z == zinnen[0]: await zeg(z))
+			if not zinnen.is_empty(): _dan(func() -> void: for z: String in zinnen + ["schrijf_hem_groot", "begin_groene_stip"]: if is_instance_valid(v) and v.stil() > 0.0 or z == zinnen[0]: await zeg(z))
 		var uit: Array = []
 		vlak.klaar.connect(func(u: Dictionary) -> void: uit.append(u))
 		await tot(func() -> bool: return not uit.is_empty())

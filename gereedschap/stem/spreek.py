@@ -6,12 +6,12 @@
   spreek.py r            alles met een r na een klinker 24 keer, in zes spellingen
   spreek.py kies         alleen opnieuw kiezen uit wat er al ingesproken is (na een verandering in keus.json, of met andere maten)
 keus.json: {"nl/hoi": 3} = een mens koos met zijn oren poging 3; dat gaat altijd voor.
-Nodig: HUMANENESS (zie acteur.py) en OOR = een python met faster-whisper en praat-parselmouth. SLOT = een bestand om de videokaart mee te delen (mag leeg)."""
+Nodig: HUMANENESS (zie acteur.py) en OOR = een python met faster-whisper en praat-parselmouth. SLOT = een bestand om de videokaart mee te delen (mag leeg). ACTEUR = een ander programma dat hetzelfde plan leest en dezelfde bestanden schrijft (motor.py van de Leesreeks doet er veel tegelijk)."""
 import sys, os, re, json, glob, hashlib, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); WORTEL = os.path.abspath(HIER + "/../.."); STEM = WORTEL + "/spel/stem"; LOG = HIER + "/gesproken.json"; RUW = os.environ.get("RUW", WORTEL + "/tmp/stem-ruw")
 lees = lambda p, anders=None: json.load(open(p)) if os.path.exists(p) else anders
-WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest".split()
+WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest mest kip ei bak klein boem bloem ruikt punt kast kwast maakt streep deur geel groen wie blaast daar spook zegt au spoor trein stopt kijk kist hoor wel wind kind hij lees fijn heel rind mind pind zind".split()
 LEES = "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
 def lang(t, f=1.0):
     """Zo lang duurt een stukje ongeveer: het programma wil het van tevoren weten."""
@@ -81,6 +81,6 @@ def main():
     if sys.argv[1:2] == ["r"]: werk = [v for n, u in U.items() if n.startswith("nl/") and re.search("[aeiouéj]r(?![aeiouéj])", u["tekst"]) for v in spellingen(u)]
     if sys.argv[1:2] != ["kies"] and werk:
         m = f"{RUW}/{hashlib.sha256(json.dumps(werk).encode()).hexdigest()[:8]}"; os.makedirs(m, exist_ok=True); json.dump(werk, open(m + "/plan.json", "w"), ensure_ascii=False, indent=1); slot = ["flock", os.environ["SLOT"]] if os.environ.get("SLOT") else []
-        subprocess.run([*slot, os.environ["HUMANENESS"] + "/venv/bin/python", HIER + "/acteur.py", m + "/plan.json", m], check=True); subprocess.run([*slot, os.environ["OOR"], HIER + "/naluister.py", m], check=True); subprocess.run([*slot, os.environ.get("KLANKOOR", os.environ["HUMANENESS"] + "/venv/bin/python"), HIER + "/klankoor.py", m], check=True)
+        subprocess.run([*slot, os.environ["HUMANENESS"] + "/venv/bin/python", os.environ.get("ACTEUR", HIER + "/acteur.py"), m + "/plan.json", m], check=True); subprocess.run([*slot, os.environ["OOR"], HIER + "/naluister.py", m], check=True); subprocess.run([*slot, os.environ.get("KLANKOOR", os.environ["HUMANENESS"] + "/venv/bin/python"), HIER + "/klankoor.py", m], check=True)
     kies(U)
 if __name__ == "__main__": main()

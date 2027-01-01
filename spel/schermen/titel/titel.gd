@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
 ## Het beginscherm: de plas in de ochtend, met de naam van het spel op een groot bord, Kat en Punt ervoor, en een plankje per verhaal met vijf knopjes erop. De eerste keer vraagt Punt of hij mag luisteren.
-## Is verhaal 1 uit, dan is het hier ook winter: het plein in de sneeuw.
+## Is verhaal 1 uit, dan is het hier ook winter: het plein in de sneeuw; en na verhaal 2 is het lente.
 var _bord := WoordBord.new()
 var _speel := Button.new()
 var _ouder := Button.new()
@@ -43,7 +43,7 @@ func begin(_g: Dictionary) -> void:
 	_leg()
 
 ## Wie er op het plankje van een verhaal staat: een kind dat nog niet kan lezen ziet zo welk verhaal het is. [vel in beeld/dieren, houding, welk stuk ervan (vanaf zijn voetpunt), kleur]
-const VERHALEN := [["haan", "rust", Rect2(-15, -44, 30, 30), Color("ffe9a8")], ["beest", "rust", Rect2(-21, -50, 42, 42), Color("cfe3f5")]]
+const VERHALEN := [["haan", "rust", Rect2(-15, -44, 30, 30), Color("ffe9a8")], ["beest", "rust", Rect2(-21, -50, 42, 42), Color("cfe3f5")], ["vosje", "rust", Rect2(-10, -32, 30, 30), Color("cfeab8")]]
 
 ## Een plankje met een plaatje en vijf knopjes. Wat uit is, is paars; het knopje dat nu aan de beurt is heeft een gouden rand.
 class Plank extends Control:
@@ -114,14 +114,14 @@ func _leg() -> void:
 	var b := minf(v.size.x - 70.0, 380.0)
 	_bord.size = Vector2(b, b * 0.48)
 	_bord.position = Vector2((size.x - b) * 0.5, v.position.y + v.size.y * (0.11 if v.size.y > 700.0 else 0.085))
-	var rij := Vector2(minf(v.size.x - 24.0, 400.0), 54.0)
-	var y := v.end.y - 52.0 - _rijen.size() * (rij.y + 6.0)
+	var rij := Vector2(minf(v.size.x - 24.0, 400.0), 54.0 if v.size.y > 700.0 else 46.0)      # op een kort scherm passen er drie als ze wat lager zijn
+	var y := v.end.y - 50.0 - _rijen.size() * (rij.y + 5.0)
 	for i in _rijen.size():
 		_rijen[i].leg(rij.x, rij.y)
-		_rijen[i].position = Vector2((size.x - rij.x) * 0.5, y + i * (rij.y + 6.0))
+		_rijen[i].position = Vector2((size.x - rij.x) * 0.5, y + i * (rij.y + 5.0))
 	_speel.reset_size()
-	_speel.size = Vector2(170, 62)
-	_speel.position = Vector2((size.x - 170.0) * 0.5, y - 74.0)
+	_speel.size = Vector2(170, 62 if v.size.y > 700.0 else 54)
+	_speel.position = Vector2((size.x - 170.0) * 0.5, y - _speel.size.y - 9.0)
 	_ouder.reset_size()
 	_ouder.position = Vector2((size.x - _ouder.size.x) * 0.5, v.end.y - 46.0)
 	var breed := minf(v.size.x - 32.0, 380.0)
@@ -135,13 +135,17 @@ func _process(delta: float) -> void:
 	_t += delta
 	queue_redraw()
 
+## Kat en Punt staan net boven de knop, op elk scherm.
+func _staan() -> float: return (_speel.position.y - 6.0) / maxf(1.0, size.y)
+
 func _draw() -> void:
-	var a := Platen.beeld("plas" if _waar() <= 5 or not Hoofd.is_er(6) else "dorpsplein")
+	var nu := _waar()
+	var a := Platen.beeld("plas" if nu <= 5 or not Hoofd.is_er(nu) else "dorpsplein" if nu <= 10 else "lentewei")
 	if a == null: return
 	var f := maxf(size.x / a.get_width(), size.y / a.get_height())
 	var waar := Vector2((size.x - a.get_width() * f) * 0.5, minf(0.0, size.y - a.get_height() * f))
 	draw_texture_rect(a, Rect2(waar, a.get_size() * f), false)
-	for q: Array in [["poes@speler", 0, Vector2(0.25, 0.56)], ["egel@punt", 3, Vector2(0.74, 0.57)]]:
+	for q: Array in [["poes@speler", 0, Vector2(0.25, _staan())], ["egel@punt", 3, Vector2(0.74, _staan() + 0.01)]]:
 		var p := Platen.dier(q[0], "knipper" if fmod(_t + q[1], 3.4) < 0.12 and Platen.heeft("dieren", q[0] + "/knipper/0") else "rust", q[1])
 		var m := p.maat() * 2.6
 		var op := absf(sin(_t * 1.8 + q[1])) * 3.0 if not Hoofd.rust else 0.0

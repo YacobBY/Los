@@ -21,13 +21,22 @@ const KERN_5_EN_6: Array[String] = ["l", "f", "g", "eu", "ie", "uu", "ui", "ou",
 ##   1   verhaal 1: AVI-Start met een beetje M3
 ##   6   verhaal 2, M3: een lettergreep, en hoogstens twee medeklinkers naast elkaar, vooraan OF achteraan (stoep, beest)
 ##   8   en vanaf hier ook allebei (staart)
+##   13  verhaal 3 is halverwege E3: drie medeklinkers naast elkaar (streep), ch (lacht), en eer, oor, eur (deur, spoor)
 const FASEN := [
 	{"vanaf": 1, "letters": TOT_KERN_4, "vormen": ["mk", "km", "mkm"], "woorden": 5, "achteraan": ["b", "d", "g", "v", "z", "w", "j"], "niet": []},
 	{"vanaf": 6, "letters": TOT_KERN_4 + KERN_5_EN_6, "vormen": ["mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm"], "woorden": 6, "achteraan": ["b", "d", "v", "z", "w", "j"],
 		"niet": ["sch", "ng", "nk", "ch", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"]},
 	{"vanaf": 8, "letters": TOT_KERN_4 + KERN_5_EN_6, "vormen": ["mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm"], "woorden": 6, "achteraan": ["b", "d", "v", "z", "w", "j"],
 		"niet": ["sch", "ng", "nk", "ch", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"]},
+	{"vanaf": 13, "letters": TOT_KERN_4 + KERN_5_EN_6 + ["ch", "ng"], "vormen": ["mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm", "mmmk", "mmmkm", "mkmmm"], "woorden": 7, "achteraan": ["b", "d", "v", "z", "w", "j"],
+		"niet": ["sch", "nk", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"], "oor": true},
 ]
+## Deze eindigen op een d die als een t klinkt. Ze staan in het hart van verhaal 3: het bord zegt ze heel, hakt ze niet, en niemand rekt ze uit.
+const MET_D := ["wind", "kind"]
+## Mag het bord dit woord in klanken hakken? Niet als je dan iets anders hoort dan het woord: de oo in spoor is een andere dan die in boot.
+static func heel(woord: String) -> bool:
+	var w := kaal(woord)
+	return w in MET_D + ["rind", "mind", "pind", "zind"] or w.ends_with("eer") or w.ends_with("oor") or w.ends_with("eur")
 static func fase(hoofdstuk: int) -> Dictionary:
 	var uit: Dictionary = FASEN[0]
 	for f: Dictionary in FASEN: if hoofdstuk >= f["vanaf"]: uit = f
@@ -63,7 +72,7 @@ static func mis(zin: String, hoofdstuk := 1) -> PackedStringArray:
 		for stuk: String in f["niet"]: if kaal(w).contains(stuk): uit.append("'%s' in '%s' is nog te moeilijk" % [stuk, w])
 		var soort := "".join(Array(k).map(func(l: String) -> String: return "k" if l in KLINKERS else "m"))
 		if not soort in f["vormen"]: uit.append("'%s' is %s, en dat mag in hoofdstukje %d nog niet" % [w, soort, hoofdstuk])
-		if k[-1] in f["achteraan"]: uit.append("'%s' klinkt achteraan anders dan het er staat" % w)
+		if k[-1] in f["achteraan"] and not (hoofdstuk >= 13 and kaal(w) in MET_D): uit.append("'%s' klinkt achteraan anders dan het er staat" % w)
 		if k[-1] in ["a", "o", "u"]: uit.append("'%s' eindigt op een korte klinker die lang klinkt" % w)
-		if k[-1] == "r" and k.size() > 1 and k[-2] in ["ee", "oo", "eu"]: uit.append("in '%s' klinkt de %s anders" % [w, k[-2]])
+		if k[-1] == "r" and k.size() > 1 and k[-2] in ["ee", "oo", "eu"] and not f.get("oor", false): uit.append("in '%s' klinkt de %s anders" % [w, k[-2]])
 	return uit

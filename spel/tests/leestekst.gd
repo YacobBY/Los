@@ -16,7 +16,7 @@ func _initialize() -> void:
 		if not f.begins_with("hoofdstuk") or not f.ends_with(".gd"): continue
 		var tekst := FileAccess.get_file_as_string("res://verhaal/" + f)
 		var leest: Array[String] = []
-		for patroon: String in ["\\blees\\(\"([^\"]+)\"", "\\blees_bord\\(\"([^\"]+)\"", "\\bkies\\(\\[([^\\]]+)\\]", "\"moet\": \"([^\"]+)\""]:
+		for patroon: String in ["\\blees\\(\"([^\"]+)\"", "\\blees_bord\\(\"([^\"]+)\"", "\\bkies\\(\\[([^\\]]+)\\]", "\"moet\": \"([^\"]+)\"", "\\bschrijf_woord\\(\"([^\"]+)\""]:
 			var r := RegEx.create_from_string(patroon)
 			for m in r.search_all(tekst): for z in m.get_string(1).split("\", \""): leest.append(z.replace("\"", ""))
 		var wissel := RegEx.create_from_string("lees_bord\\(\"(\\w+)\"[^\\n]*\\n(?:[^\\n]*\\n){0,4}?[^\\n]*wissel_letter\\((\\d), \"(\\w+)\"")

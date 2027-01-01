@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+extends "res://kern/plekbouw.gd"
+## De bloemenwei (Los, verhaal 3, hoofdstukje 2). Rechts vooraan staat een ding met een lontje, waar een bloem hoort. Een pad gaat door het witte hek naar de
+## molen op de heuvel. Van achter naar voren: lucht, heuvel met de molen, tulpenveld, het hek (schuin, langs z), de wei, en in het gras een mutsje.
+const Lente := preload("res://plekken/kippenhof/lente.gd")
+const O := Vector2i(135, 96)
+
+const HEK := 43                                 ## het hek loopt langs z, op deze x
+const POORT := [46, 66]                         ## tussen deze z zit het poortje
+const BLOEM := Vector2(196, 272)
+const MUTSJE := Vector2(226, 320)
+const MOLEN := Vector2(92, 82)
+
+static func v(px: float, py: float) -> Array: return Lente.v(px, py, O)
+static func vv(l: Array) -> Array: return l.map(func(q): return v(q[0], q[1]))
+static func b_(naam: String, rij: Array) -> Array: return Lente.b_(naam, rij)
+static func plekje(naam: String, px: float, py: float, achter := "") -> Dictionary: return {"id": naam, "x": v(px, py)[0], "z": v(px, py)[1], "y": 0, "achter": achter}
+
+func gegevens() -> Dictionary:
+	return {
+		"naam": "De bloemenwei", "gebied": "dorp", "geluid": "wind",
+		"vloer": vv([[14, 272], [60, 250], [110, 226], [136, 206], [170, 204], [262, 232], [262, 344], [14, 344]]),
+		"staan": {"speler": v(106, 322) + [0], "maatje": v(158, 334) + [0], "gast": v(36, 298) + [0], "ruik": v(152, 284) + [0], "hek": v(128, 222) + [2]},
+		"uitgangen": [
+			{"id": "molen", "naar": "molenberg", "vlak": [56, 112, 46, 44], "loop": v(132, 214), "richting": "achter"},
+			{"id": "hof", "naar": "kippenhof", "vlak": [0, 276, 34, 62], "loop": v(24, 304), "richting": "links"}],
+		"grapjes": [
+			{"id": "bloem", "ding": "bloem", "vlak": [158, 162, 78, 112], "geluid": "glinster", "doet": b_("bloem", [[1, 260], [0, 200], [2, 260], [0, 100]]) + [{"deeltjes": "ster"}]},
+			{"id": "mutsje", "ding": "mutsje", "vlak": [208, 296, 38, 36], "geluid": "giechel", "doet": b_("mutsje", [[1, 260], [0, 160], [1, 260], [0, 100]]) + [{"hop": 4}]},
+			{"id": "hek", "ding": "hek", "vlak": [88, 160, 46, 46], "geluid": "deur", "doet": b_("hek", [[1, 300], [2, 700], [1, 260], [0, 100]])},
+			{"id": "boem", "ding": "boem", "vlak": [158, 162, 78, 112], "geluid": "giechel", "doet": [{"schud": 2}, {"deeltjes": "ster"}, {"wacht": 200}, {"schud": 1}]},
+			{"id": "lam", "ding": "lam", "vlak": [106, 106, 44, 46], "geluid": "bee", "doet": b_("lam", [[3, 500], [0, 160]]) + b_("lam", [[2, 260], [0, 160]]) + [{"hop": 6}] + b_("lam", [[2, 260], [1, 900], [0, 100]])},
+			{"id": "vogel", "ding": "vogel", "vlak": [22, 184, 40, 38], "geluid": "noot", "doet": b_("vogel", [[1, 300], [0, 160], [1, 400]]) + [{"deeltjes": "noot"}] + b_("vogel", [[2, 130], [3, 130], [2, 130], [3, 130], [0, 100]])},
+			{"id": "boom", "vlak": [0, 96, 50, 78], "geluid": "blaadjes", "doet": [{"deeltjes": "blad"}, {"wacht": 250}, {"deeltjes": "blad"}]}],
+		"verstop": [plekje("bij_hek", 72, 254), plekje("achter_bloem", 224, 262, "bloem"), plekje("voor_rechts", 190, 338), plekje("voor_links", 40, 330)],
+	}
+
+func los(ding_id: String, naam: String, q: Vector2, beeld := 1, op := {}) -> void:
+	var w := v(q.x, q.y)
+	ding(ding_id, naam, w[0], w[1], beeld, {"als": ding_id}.merged(op, true))
+
+func vast(naam: String, q: Vector2, op := {}) -> void:
+	var w := v(q.x, q.y)
+	zet(naam, w[0], w[1], op)
+
+func bouw() -> void:
+	maat(270, 360, O)
+	# --- ver weg
+	lucht("dag", 112, {"zon": Vector2i(214, 34)})
+	wolk(152, 28, 48, 3)
+	wolk(28, 40, 42, 6)
+	wolk(184, 70, 30, 5)
+	verte("bergen", 100, 28, {"nevel": 0.52, "zaad": 9, "schuif": 200})
+	verte("heuvels/ver", 103, 28, {"nevel": 0.26, "zaad": 4, "schuif": 30})
+	verte("heuvels/velden", 110, 26, {"zaad": 3, "nevel": 0.10, "schuif": 40})
+	verte("huizen/toren", 108, 26, {"zaad": 11, "schuif": 120, "nevel": 0.10})
+	verte("bos/bloesem", 113, 9, {"zaad": 7, "schuif": 10, "nevel": 0.14})
+	Lente.heuveltje(self, 78, 126, 112, 46, 0.05)
+	_slingerpad()
+	# --- de grond
+	grond("gras", 110, {"golf": 2.0})
+	vlak(veelhoek(vv([[168, 114], [214, 96], [300, 84], [300, 92], [176, 152], [154, 158], [152, 136]])), "eigen/tulpen", {"rand": "gras/bos", "randbreed": 1.5, "rafel": 0.3})
+	vlak(ovaal(v(222, 216)[0], v(222, 216)[1], 30, 20).ruw(6.0), "gras/bloem", {"rafel": 0.9})
+	vlak(ovaal(v(54, 318)[0], v(54, 318)[1], 24, 30).ruw(6.0), "gras/bloem", {"rafel": 0.9})
+	vlak(ovaal(v(200, 320)[0], v(200, 320)[1], 24, 30).ruw(6.0), "gras/wei", {"rafel": 0.9})
+	pad(vv([[72, 108], [80, 122], [90, 136]]), 7, "aarde/pad", {"rafel": 0.4, "rand": "gras/wei", "randbreed": 1.0})
+	pad(vv([[86, 130], [92, 142], [86, 158], [92, 176], [112, 196], [128, 216], [122, 244], [104, 270], [110, 300], [126, 330], [122, 372]]), 11, "aarde/pad", {"rafel": 0.45, "rand": "gras/wei", "randbreed": 1.4})
+	strooi(["spriet", "spriet_hoog", "pol"], overal(), 170, {"op": ["gras"]})
+	strooi(["madelief", "madelief_klein", "boterbloem"], overal(), 34, {"op": ["gras"], "groep": 4})
+	strooi(["klaproos", "korenbloem", "madelief"], overal(), 12, {"op": ["gras"], "groep": 5, "zaad": 9})
+	strooi(["tulp_roze", "tulp_geel", "tulp_rood"], ovaal(v(238, 240)[0], v(238, 240)[1], 16, 12), 10, {"op": ["gras"], "groep": 3, "zaad": 4})
+	strooi(["druifje", "krokus", "krokus_wit", "narcis"], ovaal(v(36, 262)[0], v(36, 262)[1], 15, 12), 10, {"op": ["gras"], "groep": 3, "zaad": 5})
+	strooi(["paardenbloem", "klokje"], overal(), 9, {"op": ["gras"], "groep": 2, "zaad": 12})
+	strooi(Lente.BLAADJES, ovaal(v(16, 206)[0], v(16, 206)[1], 30, 26), 46, {})
+	strooi(Lente.BLAADJES, overal(), 34, {"zaad": 5})
+	strooi(["kiezel"], overal(), 8, {"op": ["aarde"]})
+	# --- achter het hek
+	vast("bloesem", Vector2(12, 204), {"p": {"maat": 1.16, "zaad": 5}, "los": false, "blok": false})
+	vast("bloesem", Vector2(262, 108), {"p": {"maat": 0.5, "zaad": 2, "wit": true}, "los": false, "blok": false})
+	los("lam", "lam", Vector2(128, 148), 4, {"lus": false, "blok": false})
+	los("molen", "verre_molen", MOLEN, 6, {"ver": true, "ms": 210})
+	# --- het hek met het poortje
+	for q in [[-34, POORT[0]], [POORT[1], 126]]: zet("schutting", HEK, q[0], {"p": {"lang": q[1] - q[0]}, "d": 20})
+	ding("hek", "poortje", HEK, POORT[1] - 1, 3, {"als": "hek", "lus": false, "d": -10, "blok": false})
+	platen["hek#dicht"] = platen["hek#0"]
+	platen["hek#open"] = platen["hek#2"]
+	ding("vogel", "vogeltje", HEK, 105, 4, {"als": "vogel", "lus": false, "y": 14, "d": 30, "blok": false, "schaduw": false})
+	# --- de bloem, of de boem
+	los("bloem", "bloem_", BLOEM, 3, {"lus": false})
+	los("boem", "boem_", BLOEM, 4, {"ms": 170})
+	_schaduw_en_blok("zuil", v(BLOEM.x, BLOEM.y)[0], v(BLOEM.x, BLOEM.y)[1], {}, {"hoog": 24, "r": 8.0})
+	beeldje("niets", "niets")
+	los("knal", "knal", BLOEM, 4, {"d": 30, "lus": false})
+	dingen[-1].merge({"plaat": "niets", "beeld": ["niets"], "ms": 140}, true)
+	# --- in het gras
+	los("mutsje", "mutsje", MUTSJE, 2, {"lus": false, "blok": false})
+	los("hommel", "hommel", Vector2(146, 246), 2, {"y": 14, "deint": 2, "ms": 90, "d": 20, "blok": false, "spiegel": false})
+	los("vlinder", "vlinder", Vector2(232, 196), 4, {"ms": 150, "y": 4, "blok": false, "d": 20})
+	# --- de wind
+	los("bloesem", "waait", Vector2(30, 130), 4, {"p": {"sporen": [[-40, -24], [-36, 10], [-44, 44], [-30, 84], [60, -40], [-40, 120]], "lang": 44}, "d": 200, "ms": 160})
+	# --- bloemen bij elkaar: klein in de wei, groot vooraan
+	for q in [[252, 214, 26, 17, ["tulp"], 6, 3], [226, 210, 18, 14, ["tulp"], 4, 8], [20, 256, 24, 15, ["druifje", "madelief"], 6, 4], [58, 244, 16, 13, ["narcis"], 4, 6], [256, 292, 24, 17, ["klaproos", "madelief"], 6, 5], [34, 322, 22, 15, ["madelief"], 5, 9]]:
+		vast("bosje", Vector2(q[0], q[1]), {"p": {"breed": q[2], "hoog": q[3], "bloemen": q[4], "n": q[5], "zaad": q[6], "kop": 0.66, "zacht": true}, "blok": false, "los": false})
+	vooraan("bosje", 18, 364, {"breed": 66, "hoog": 32, "zaad": 5, "bloemen": ["tulp", "narcis", "tulp"], "n": 9})
+	vooraan("bosje", 252, 364, {"breed": 62, "hoog": 30, "zaad": 11, "bloemen": ["madelief", "klaproos", "druifje"], "n": 9})
+
+## Het paadje tegen de heuvel op, naar de molen.
+func _slingerpad() -> void:
+	for y in range(82, 126):
+		var t := (y - 82) / 30.0
+		var m := MOLEN.x + 3 - 30.0 * sin(minf(1.0, t) * 2.3) * (1.0 - t * 0.35)
+		var w := 0.9 + t * 3.8
+		for x in range(floori(m - w), ceili(m + w) + 1):
+			if absf(x - m) <= w: punt(x, y, Palet.ZAND[1] if absf(x - m) < w * 0.6 else Palet.ZAND[2])
+
+func maak_af() -> Image: return Lente.zuinig(super())
+
+func naar_voren(vloer: Array, avond_ = null) -> void:
+	super(vloer, avond_)
+	Lente.minder(self)
+
+func bouw_boven() -> void: Lente.boven(self, [[186, 34, 56, 4], [60, 78, 40, 9]])

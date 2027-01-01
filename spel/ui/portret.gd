@@ -12,7 +12,7 @@ const BREED := 88
 const HOOG := 97
 
 ## Wie is wie: id -> {"naam", "portret" (vel in beeld/portretten), "plaat" (vel in beeld/dieren)}. Achter een @ staat hoe hij er nu uitziet.
-static var figuren := {
+const GEWOON := {
 	"punt": {"naam": "Punt", "portret": "egel@punt", "plaat": "egel@punt"},
 	"kat": {"naam": "Kat", "portret": "poes@speler", "plaat": "poes@speler"},
 	"vos": {"naam": "Vos", "portret": "vos", "plaat": "vos"},
@@ -21,7 +21,16 @@ static var figuren := {
 	"koe": {"naam": "Koe", "portret": "koe", "plaat": "koe"},
 	"beest": {"naam": "Beest", "portret": "beest", "plaat": "beest"},
 	"vent": {"naam": "Vent", "ding": ["waslijntuin", "vent#0"]},      # hij hangt aan de lijn: een ding dat praat
+	"kip": {"naam": "Kip", "portret": "kip", "plaat": "kip"},
+	"vosje": {"naam": "Vosje", "portret": "vosje", "plaat": "vosje"},
+	"spook": {"naam": "Spook", "ding": ["spoorlijn", "spook#0", Rect2(0, 110, 88, 74)]},      # alleen zijn gezicht: hij is zo lang als het beeld breed is
 }
+static var figuren: Dictionary = GEWOON.duplicate(true)
+## Iedereen ziet er weer gewoon uit (elk hoofdstukje begint zo); en vanaf nu heeft deze iets op, of een zwarte snuit: kleed("vos", "vos@hoed").
+static func gewoon() -> void: figuren = GEWOON.duplicate(true)
+static func kleed(wie_: String, plaat_: String) -> void:
+	figuren[wie_]["portret"] = plaat_
+	figuren[wie_]["plaat"] = plaat_
 const INVAL := "egel@punt"         ## wie nog geen eigen plaat heeft
 
 ## Zijn vel in beeld/dieren: dat van hoe hij er nu uitziet, anders zijn gewone, en anders zolang de olifant.
@@ -68,7 +77,14 @@ func zet(wie_: String, gevoel_ := "neutraal") -> void:
 	wie = wie_
 	gevoel = gevoel_
 	var d: Array = figuren.get(wie_, {}).get("ding", [])
-	_ding = Platen.ding(d[0], d[1]) if d.size() == 2 and Platen.heeft_ding(d[0], d[1]) else null
+	_ding = Platen.ding(d[0], d[1]) if d.size() > 1 and Platen.heeft_ding(d[0], d[1]) else null
+	if _ding != null and d.size() > 2:                          # een stukje ervan
+		var q := Platen.Plaat.new()
+		q.tex = AtlasTexture.new()
+		q.tex.atlas = _ding.tex.atlas
+		q.tex.region = Rect2(_ding.tex.region.position + (d[2] as Rect2).position, (d[2] as Rect2).size)
+		q.tex.filter_clip = true
+		_ding = q
 	_teken()
 
 func zet_ding(q: Platen.Plaat) -> void:

@@ -8,6 +8,7 @@ extends Control
 ##   b.vak(2)                 waar het zit, op het scherm           b.zet_vast(2, "t")   hier zit nu een gouden t
 ##   b.wijs = 0.0 .. 1.0      zo ver is het kind met zijn vinger (vingerlezen); b.gelezen = true: het hele woord is blauw
 ##   await b.schuif_open(1)   er viel een letter tussenuit: het bord breekt open voor blokje 1, je kijkt door het gat heen en de wind fluit erdoor. zet_vast(1, "t") maakt het weer heel
+##   b.zet_dik(0, "l")        achter dit blokje zit een andere letter: er steekt een randje van uit, en het blokje wiebelt. b.zet_dik(-1) = weg
 ##   b.zet_blad("een", "feest", "op het plein.")      geen houten bord maar een vel papier: een zin, met een woord erin dat uit blokjes bestaat
 signal getikt(blokje: int)
 signal uitgeveegd()                     ## vingerlezen: de vinger ging van het eerste blokje naar het laatste
@@ -47,6 +48,8 @@ var spleet := -1                        ## voor dit blokje brak het bord open: e
 var voor := ""                          ## een blad: wat er op dezelfde regel voor het woord staat ...
 var na := ""                            ## ... en wat er op de regel eronder komt
 var blad := false                       ## een vel papier, en geen hout
+var dik := -1                           ## achter dit blokje heeft zich een andere letter verstopt ...
+var dik_klank := ""                     ## ... en dat is deze
 var half := []                          ## [blokje, letter]: deze staat er al, en zijn maatje moet nog komen (zet_half)
 var _gat := 1.0:                        ## zo breed is het lege vak nu: 0 = de blokjes staan nog tegen elkaar, 1 = er past een letter in
 	set(w):
@@ -73,6 +76,7 @@ func zet(woord_: String) -> void:
 	gelezen = false
 	wijs = 0.0
 	spleet = -1
+	dik = -1
 	voor = ""
 	na = ""
 	blad = false
@@ -90,7 +94,7 @@ func zet_blad(voor_: String, woord_: String, na_: String) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if "los" in stand or "gat" in stand or _wijd > 0.0: queue_redraw()
+	if "los" in stand or "gat" in stand or _wijd > 0.0 or dik >= 0: queue_redraw()
 
 ## Zoveel letters staan er naast elkaar; een leeg vak telt mee zo ver het open is.
 func _letters() -> float:
@@ -169,28 +173,33 @@ var _wenk := 0.0:
 func wiebel(i: int) -> void:
 	stand[i] = "los"
 	queue_redraw()
+func zet_dik(i: int, klank := "") -> void:
+	dik = i
+	dik_klank = klank
+	queue_redraw()
 func haal_weg(i: int) -> void:
 	stand[i] = "gat"
 	queue_redraw()
 
 ## Er is een letter tussenuit gevallen: de blokjes schuiven uit elkaar, het hout breekt open, en in het midden zie je wat erachter is. Er komt een leeg vak bij: blokje `i`.
-func schuif_open(i: int) -> void:
+## Met `breek` = false blijft het hout heel: er komt alleen plaats tussen de blokjes.
+func schuif_open(i: int, breek := true) -> void:
 	klanken.insert(i, "")
 	stand.insert(i, "gat")
 	_hup.insert(i, 0.0)
-	spleet = i
+	spleet = i if breek else -1
 	aan = -1
 	gelezen = false
 	wijs = 0.0
 	if Hoofd.rust:
 		_gat = 1.0
-		_wijd = 1.0
+		_wijd = 1.0 if breek else 0.0
 		return
 	_gat = 0.0
 	_wijd = 0.0
 	var t := create_tween().set_parallel()
 	t.tween_property(self, "_gat", 1.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_property(self, "_wijd", 1.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if breek: t.tween_property(self, "_wijd", 1.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await t.finished
 ## `eerst_groot`: het kind schreef hem als hoofdletter. Die staat er even, en krimpt dan tot de kleine letter die je leest.
 func zet_vast(i: int, klank: String, eerst_groot := false) -> void:
@@ -349,6 +358,14 @@ func _teken_blokken() -> void:
 			if fmod(_t, 1.2) < 0.6 or Hoofd.rust: draw_rect(v.grow(-p * 2.0), Color(BLOK_AAN, 0.35), false, p * 1.5)
 			continue
 		v.position.y -= _hup[i] * 9.0
+		if i == dik:                                             # er zit er een achter: zijn vak steekt erachter uit, met een stukje van de letter
+			var w := Rect2(v.position + Vector2(v.size.x * 0.3, -v.size.y * 0.09), v.size)
+			if not Hoofd.rust: w.position += Vector2(sin(_t * 6.0) * 2.0, cos(_t * 5.0) * 1.5)
+			draw_rect(w.grow(p), HOUT_DIEP)
+			draw_rect(w, Color("fff1cf"))
+			var bb := Stijl.LEES.get_string_size(dik_klank, HORIZONTAL_ALIGNMENT_LEFT, -1, m).x
+			draw_string(Stijl.LEES, Vector2(w.end.x - bb - m * 0.06, w.position.y + w.size.y * 0.5 + m * 0.26), dik_klank, HORIZONTAL_ALIGNMENT_LEFT, -1, m, Color(Stijl.INKT, 0.75))
+			if not Hoofd.rust: v.position += Vector2(sin(_t * 11.0) * 1.8, 0)
 		if stand[i] == "los" and not Hoofd.rust: v.position += Vector2(sin(_t * 9.0) * 2.5, -4.0 + sin(_t * 7.0) * 2.0)
 		var licht := i == aan
 		draw_rect(v.grow(p), HOUT_DIEP)
