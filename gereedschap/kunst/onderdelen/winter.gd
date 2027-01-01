@@ -236,6 +236,35 @@ static func strik() -> Art.Plaat:
 	t.ov(22, 12, 5, 5.4, Palet.GEEL, {"toon": 1, "bol": true})
 	return _voet(t, 22, 28)
 
+## Wat er nog meer aan de lijn hangt (voetpunt = waar het aan de lijn zit): een rok, en een bontmuts met oorflappen. En een mouw die omhoog gaat en wijst.
+static func rok() -> Art.Plaat:
+	var t := Penseel.new(42, 46)
+	t.vh([[11, 6], [31, 6], [39, 38], [3, 38]], Palet.ROZE, {"toon": 2})
+	t.bk(10, 5, 32, 10, Palet.ROZE, {"toon": 3})
+	for x in [11, 19, 27]: t.st([[x + 2, 12], [x - 1 + (x - 19) * 0.5, 36]], 1, Palet.ROZE, {"toon": 4, "glad": true, "lijn": false})
+	for q in [[14, 18], [24, 16], [20, 26], [31, 24], [11, 31], [27, 33]]: t.ov(q[0], q[1], 1.6, 1.6, Palet.WITHOUT, {"toon": 0, "glad": true, "lijn": false})
+	for x in [6, 13, 20, 27, 34]: t.ov(x, 38.5, 4, 2.6, Palet.WITHOUT, {"toon": 1, "lijn": false})
+	for x in [13, 29]: t.bk(x - 1.5, 0, x + 1.5, 9, Palet.HOUT, {"toon": 1})
+	return _voet(t, 21, 4)
+static func muts() -> Art.Plaat:
+	var t := Penseel.new(40, 42)
+	var bont := [Palet.GEEL[3], Palet.GEEL[4], Palet.GEEL[5], Palet.HOUT[5]]
+	for k in [-1, 1]:
+		t.st([[20 + k * 13, 34], [20 + k * 13, 39]], 1, Palet.LILA, {"toon": 5, "glad": true, "lijn": false})
+		t.ov(20 + k * 13, 27, 4.6, 8, bont, {"toon": 1, "bol": true})
+	t.ov(20, 16, 14, 12, Palet.LILA, {"toon": 2, "bol": true})
+	t.bk(5, 18, 35, 26, bont, {"rond": 3, "toon": 1})
+	for x in [9, 14, 19, 24, 29]: t.st([[x, 20], [x + 2, 24]], 1, bont[2], {"glad": true, "lijn": false})
+	for x in [13, 27]: t.bk(x - 1.5, 0, x + 1.5, 9, Palet.HOUT, {"toon": 1})
+	return _voet(t, 20, 4)
+static func mouw() -> Art.Plaat:
+	var t := Penseel.new(40, 62)
+	t.st([[30, 60], [26, 36], [16, 20]], 15, Palet.ROOD, {"toon": 2})
+	for q in [[29, 50], [27, 42], [23, 33], [19, 26]]: t.st([[q[0] - 6, q[1] + 1], [q[0] + 6, q[1] - 2]], 1, Palet.ROOD, {"toon": 3, "glad": true, "lijn": false})
+	t.st([[12, 24], [20, 15]], 8, Palet.ROOD, {"toon": 3})
+	t.st([[13, 16], [4, 6]], 4.4, Palet.WITHOUT, {"toon": 1})
+	return _voet(t, 30, 60)
+
 static func inkt() -> Art.Plaat:
 	var t := Penseel.new(14, 10)
 	t.ov(7, 5, 5, 3.4, Palet.BLAUW, {"toon": 4, "lijn": false})
@@ -249,6 +278,9 @@ static func platen() -> Dictionary:
 	uit["soep_laag"] = geul(0.5)
 	uit["spat"] = spat()
 	uit["strik"] = strik()
+	uit["rok"] = rok()
+	uit["muts"] = muts()
+	uit["mouw"] = mouw()
 	for k in 4: uit["klokje#%d" % k] = klokje(k)
 	for k in 4: uit["damp#%d" % k] = damp(k)
 	return uit
