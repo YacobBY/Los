@@ -3720,9 +3720,11 @@
 },
 "woord/hok": {
 "merk": "6d787d704284",
-"poging": "woordje5/w-hok-00_6",
-"gehoord": "h o k / Hoog.",
-"vast": "woordje.py"
+"poging": "canora/w-hok-heelznoor5",
+"gehoord": "h ɔ k / Hoke.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/hol": {
 "merk": "6a30e996b709",
@@ -4089,9 +4091,10 @@
 },
 "woord/ladder": {
 "merk": "5e69933cc0a7",
-"poging": "w-ladder-03_4",
-"gehoord": "l æ d ɚ / Ladder.",
-"vast": "woordje.py"
+"poging": "woordje8/w-ladder-12_25",
+"gehoord": "l a d ə r / Ladder.",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027: het staartje eraf (uitloop van 0,46 tot 0,58 tel)"
 },
 "woord/lak": {
 "merk": "7118a76b403f",
@@ -5393,182 +5396,231 @@
 },
 "woord/waak": {
 "merk": "60e175f21c6d",
-"poging": 3,
-"gehoord": "Daar staat waak."
+"poging": "canora/w-waak-heelnoor0",
+"gehoord": "v a k / Waag!",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wafel": {
 "merk": "7cd72ef5adf6",
-"poging": 4,
-"gehoord": "Daar staat wafel."
+"poging": "canora/w-wafel-heelznoor1",
+"gehoord": "v aː f ʊ l / wafel,",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wak": {
 "merk": "b98bb0ae4b3b",
-"poging": "498de6ea/woord-wak_1",
-"gehoord": "w ʌ k / Wok!",
-"vast": "woordje.py"
+"poging": "canora/w-wak-heelnoor3",
+"gehoord": "v a k / Vak.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wal": {
 "merk": "7e44f07f0fcd",
-"poging": "w-wal-10_4",
-"gehoord": "w a l",
-"vast": "woordje.py"
+"poging": "canora/w-wal-heelznoor1",
+"gehoord": "v a l / Wel...",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/want": {
 "merk": "8ccf95b1cadb",
-"poging": 4,
-"gehoord": "Daar staat, want..."
+"poging": "canora/w-want-heelnoor0",
+"gehoord": "v a n t / Want...",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/was": {
 "merk": "b102602f5fcf",
-"poging": 4,
-"gehoord": "Daar staat was."
+"poging": "canora/w-was-heelnoor4",
+"gehoord": "v a s / Was?",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wat": {
 "merk": "0422d1523e2e",
-"poging": 3,
-"gehoord": "Daar staat wat."
+"poging": "canora/w-wat-heeldaan7",
+"gehoord": "v a t / Wat?",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/week": {
 "merk": "ebd69d44b2e7",
-"poging": 1,
-"gehoord": "Daar staat WIC.",
-"wer": 0.33
+"poging": "canora/w-week-heelnoor0",
+"gehoord": "v eː k / Weeg!",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/weer": {
 "merk": "64168c28a96b",
-"poging": 323,
-"gehoord": "Daar staat weer."
+"poging": "canora/w-weer-heelnoor3",
+"gehoord": "ʌ v eː r / Ver.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/weet": {
 "merk": "e60cf1089004",
-"poging": "w-weet-00_2",
-"gehoord": "v eː t",
-"vast": "woordje.py"
+"poging": "canora/w-weet-heelznoor5",
+"gehoord": "v eɪ t / Weet.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/weg": {
 "merk": "08ca9ce3ee58",
-"poging": "woordje5/w-weg-00_1",
-"gehoord": "v ɛ x / Weg!",
-"vast": "woordje.py"
+"poging": "canora/w-weg-heelzydaan23",
+"gehoord": "v ɛ x / Goedemorgen.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wek": {
 "merk": "1ad656dddf6d",
-"poging": 1,
-"gehoord": "Daar staat WEC.",
-"wer": 0.33
+"poging": "canora/w-wek-heelnoor0",
+"gehoord": "v ɛ k / Wek!",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wel": {
 "merk": "c54903486060",
-"poging": "dbe36e6b/woord-wel_3",
-"gehoord": "w ɛ l / Well...",
-"vast": "woordje.py"
+"poging": "canora/w-wel-heelznoor1",
+"gehoord": "v ɛ l / Wel?",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wet": {
 "merk": "7b2eb5934dbb",
-"poging": 2,
-"gehoord": "Daar staat wet."
+"poging": "canora/w-wet-heelnoor2",
+"gehoord": "v ɛ t / WET",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wie": {
 "merk": "d87c365e32bd",
-"poging": 1,
-"gehoord": "Daar staat wie."
+"poging": "canora/w-wie-heelnoor2",
+"gehoord": "v iː / Wie?",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wieg": {
 "merk": "98b64b7b7cd5",
-"poging": "woordje5/w-wieg-00_3",
-"gehoord": "w iː x x / Wieg.",
-"vast": "woordje.py"
+"poging": "canora/w-wieg-heelznoor1",
+"gehoord": "v iː x / Wie?",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/wiel": {
 "merk": "8277851eb901",
-"poging": "498de6ea/woord-wiel_2",
-"gehoord": "w iː l / Weel.",
-"vast": "woordje.py"
+"poging": "canora/w-wiel-heelnoor0",
+"gehoord": "v iː l / Veel.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wij": {
 "merk": "c2fb8b5de5c9",
-"poging": "woordje5/w-wij-00_6",
-"gehoord": "v aː / Wij!",
-"vast": "woordje.py"
+"poging": "canora/w-wij-heeldaan9",
+"gehoord": "v aɪ / Bye.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wijk": {
 "merk": "0c6a0a0282cc",
-"poging": "woordje5/w-wijk-10_2",
-"gehoord": "w aɪ k / Wijk.",
-"vast": "woordje.py"
+"poging": "canora/w-wijk-heelzdaan2",
+"gehoord": "v ɛ k / Wijk",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wil": {
 "merk": "5fd628414eee",
-"poging": "dbe36e6b/woord-wil_1",
-"gehoord": "w ɪ l / Wil!",
-"vast": "woordje.py"
+"poging": "canora/w-wil-heelznoor1",
+"gehoord": "v i l / Wil.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/win": {
 "merk": "7f5ffd62207c",
-"poging": "498de6ea/woord-win_3",
-"gehoord": "w ɪ n / Win!",
-"vast": "woordje.py"
+"poging": "canora/w-win-heelznoor1",
+"gehoord": "v ɪ n / Win.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wind": {
 "merk": "81ad6674e83a",
-"poging": 2,
-"gehoord": "Daar staat wind."
+"poging": "canora/w-wind-heeldaan5",
+"gehoord": "v ɪ n t / Wind.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wip": {
 "merk": "de99ff7c02ef",
-"poging": "498de6ea/woord-wip_4",
-"gehoord": "w i p / WIP",
-"vast": "woordje.py"
+"poging": "canora/w-wip-heeldaan5",
+"gehoord": "v ɪ p / VIP",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wis": {
 "merk": "3a4f29de85a6",
-"poging": "w-wis-00_3",
-"gehoord": "w ɪ s / WIS",
-"vast": "woordje.py"
+"poging": "canora/w-wis-heelzdaan7",
+"gehoord": "v ɪ s / Vis.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wit": {
 "merk": "901841567257",
-"poging": 3,
-"gehoord": "Daar staat wit."
+"poging": "canora/w-wit-heelnoor4",
+"gehoord": "v ɪ t / Wit.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/woel": {
 "merk": "de5f031b364c",
-"poging": "498de6ea/woord-woel_2",
-"gehoord": "w ɪ l / Will.",
-"vast": "woordje.py"
+"poging": "canora/w-woel-heelnoor1",
+"gehoord": "v uː l / Wul.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wok": {
 "merk": "a0bd200c3dbf",
-"poging": 3,
-"gehoord": "Daar staat Wok."
+"poging": "canora/w-wok-heelnoor4",
+"gehoord": "v o k / Wok.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wol": {
 "merk": "6c751e8a2700",
-"poging": "498de6ea/woord-wol_4",
-"gehoord": "v ʊ l / Wall.",
-"vast": "woordje.py"
+"poging": "canora/w-wol-heelzynoor20",
+"gehoord": "v o l / Wohl.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wolk": {
 "merk": "abc39127b474",
-"poging": 1,
-"gehoord": "Daar staat wolk."
+"poging": "canora/w-wolk-heelnoor4",
+"gehoord": "v ɔ l k / Volk.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/won": {
 "merk": "fe09d966cb15",
-"poging": "498de6ea/woord-won_3",
-"gehoord": "w ʌ ŋ / Won?",
-"vast": "woordje.py"
+"poging": "canora/w-won-heeldaan6",
+"gehoord": "v ɔ n / Von...",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/woon": {
 "merk": "c49210e73562",
-"poging": 3,
-"gehoord": "Daar staat woon."
+"poging": "canora/w-woon-heelnoor3",
+"gehoord": "v oː n / Woon.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/worm": {
 "merk": "490f2c65fc75",
-"poging": "woordje5/w-worm-14_2",
-"gehoord": "v o r m / Worm.",
-"vast": "woordje.py"
+"poging": "canora/w-worm-heelnoor3",
+"gehoord": "v r ʌ m / Worm.",
+"vast": "woordje.py",
+"stem": "Canora Dutch, met Chatterbox omgezet naar de stem van Punt"
 },
 "woord/wortel": {
 "merk": "6838c9316f32",
