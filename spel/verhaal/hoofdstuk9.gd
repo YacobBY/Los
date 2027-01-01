@@ -370,13 +370,30 @@ func _boem() -> void:
 		await r.pauze(1.1)
 	await r.zeg("dat_komt_van_het_plein")
 	if not r.op_plek(): return
-	var m := _plaat("mouw", _punt("vest_ligt") + Vector2(-34, -30))      # een mouw gaat langzaam omhoog, en wijst
-	if m != null:
-		m.z_index = r.eigen["vest"].z_index + 1
-		if not Hoofd.rust:
-			m.rotation = 1.3
-			m.create_tween().tween_property(m, "rotation", 0.0, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_mouw_wijst()
 	r.hoor("doek", -4.0)
 	KijkRing.op(r.wereld, _vak("toren").get_center(), 32.0)
 	for id: String in ["maatje", "das", "speler"]: if _dier(id) != null: _dier(id).kijk_naar(_vak("toren").get_center(), true)
 	await r.pauze(1.9)
+
+## Een mouw van het vest gaat langzaam omhoog, en wijst naar de toren. Het is zijn eigen mouw, uit het plaatje geknipt, die om zijn schouder draait.
+func _mouw_wijst() -> void:
+	var v: Sprite2D = r.eigen["vest"]
+	var q := Platen.ding("waslijntuin", "vest#0")
+	const MOUW := Rect2(0, 0, 25, 70)
+	const SCHOUDER := Vector2(25, 13)
+	var m := Sprite2D.new()
+	m.centered = false
+	for d: Array in [[v, Rect2(MOUW.size.x, 0, q.tex.region.size.x - MOUW.size.x, q.tex.region.size.y), Vector2(-62 + MOUW.size.x, -92)], [m, MOUW, -SCHOUDER]]:
+		var a := AtlasTexture.new()
+		a.atlas = q.tex.atlas
+		a.region = Rect2(q.tex.region.position + (d[1] as Rect2).position, (d[1] as Rect2).size)
+		a.filter_clip = true
+		d[0].texture = a
+		d[0].offset = d[2]
+	r.zet_erbij("mouw", m, v.position + Vector2(-62, -92) + SCHOUDER, Rect2(-40, -60, 60, 70), v.z_index + 1)
+	if Hoofd.rust: return
+	var t := m.create_tween()
+	t.tween_property(m, "rotation", 2.15, 1.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(m, "rotation", 1.95, 0.4).set_trans(Tween.TRANS_SINE)
+	t.tween_property(m, "rotation", 2.1, 0.4).set_trans(Tween.TRANS_SINE)

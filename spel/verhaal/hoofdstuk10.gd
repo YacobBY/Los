@@ -288,6 +288,8 @@ func _vier_kaartjes() -> void:
 	r.doe("beest", "schrik", 1200)                           # het rilt
 	r.wereld.deeltjes().strooi("sneeuw", _punt("beest") - Vector2(0, 60), 16, 44.0)
 	r.hoor("sneeuwbal")
+	await r.pauze(0.6)
+	_haal_vest_tevoorschijn()
 	await r.zeg(["ik_weet_voor_wie", "lees_jij_het_voor", "wat_je_leest_gebeurt"])
 	await r.lees("een vlok op de stoep.")
 	await _val_vlok(_punt("vlok_stoep"))
@@ -301,6 +303,8 @@ func _vier_kaartjes() -> void:
 	if not r.op_plek(): return
 	r.stap("warm")
 	r.hoor("wapper")
+	if r.eigen.has("vest"): await _vlieg(r.eigen["vest"], _punt("beest") - Vector2(0, 30), 0.7, 46.0, 1.0)      # het vest vliegt open
+	r.haal_weg("vest")
 	r.hoor("doek")
 	r.wereld.deeltjes().strooi("ster", _punt("beest") - Vector2(0, 40), 20, 50.0)
 	await r.pauze(0.3)
@@ -317,6 +321,19 @@ func _vier_kaartjes() -> void:
 	await _oe("beest_oe_blij", _punt("beest") - Vector2(-16, 84))
 	await r.zeg("vest_heeft_het_gevangen")
 	await r.lees("dat feest was het best.")
+
+## Das haalt het vest tevoorschijn: opgevouwen ligt het voor hem op tafel, en het wipt even.
+func _haal_vest_tevoorschijn() -> void:
+	if not r.op_plek() or not Platen.heeft_ding("waslijntuin", "vestpak#0"): return
+	var q := Platen.ding("waslijntuin", "vestpak#0")
+	var s := Sprite2D.new()
+	s.centered = false
+	s.texture = q.tex
+	s.offset = q.schuif
+	r.zet_erbij("vest", s, _punt("das_feest") + Vector2(-8, 30), Rect2(), r.wereld.laag(_punt("tafel")) + 3)
+	r.hoor("doek")
+	r.doe("das", "blij", 900)
+	_vlieg(s, _punt("das_feest") + Vector2(-12, -4), 0.5, 18.0)
 
 func _val_vlok(naar: Vector2) -> void:
 	var v := _plaat("vlok", naar - Vector2(0, 150), 3100, "dikke_vlok")

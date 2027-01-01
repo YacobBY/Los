@@ -51,6 +51,7 @@ func _plein(weg: Array) -> void:
 	Geluid.sfeer("sneeuw")
 	r.wereld.deeltjes().winter = true
 	for d: String in weg: r.wereld.toon_ding(d, false)
+	for d: String in ["vlokken", "klokken"]: if not r.wereld.ding(d).is_empty(): r.wereld.ding(d)["s"].z_index = 2900      # wat er valt blijft achter de bordjes: een vlok op een letter, en er staat iets anders
 	r.wereld.zet_beeld("slinger", "slinger#uit")
 	r.aanwijs["lantaarn"] = _vak("lantaarn")
 	r.aanwijs["toren"] = _vak("toren")
@@ -62,6 +63,11 @@ func _hang_blad(bord: String, regels: Array) -> Blad:
 	var b := Blad.maak(regels)
 	r.zet_erbij(bord, b, _punt(bord), Rect2(-b.maat() * 0.5, b.maat()), r.wereld.ding(bord)["s"].z_index + 1)
 	return b
+
+## Na een tik staat Kat bij waar het kind op tikte. Gaat daar iets gebeuren, dan lopen Kat en Punt weer naar voren.
+func _naar_huis() -> void:
+	_ga("speler", _thuis("speler"), 0)
+	_ga("maatje", _thuis("maatje"), 3)
 
 ## De grote klok slaat: BONG. De sneeuw trilt van de daken.
 func _bong(db := 0.0) -> void:

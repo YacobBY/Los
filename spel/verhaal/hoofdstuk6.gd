@@ -166,8 +166,7 @@ func _soep() -> void:
 	await r.schuif_open(1, ["hier_zit_een_gat", "letter_uit_gevallen"], "soep")
 	await r.pauze(0.4)
 	await r.sluit_bord()
-	_ga("speler", _thuis("speler"), 0)                       # opzij, want daar komt iemand aan
-	_ga("maatje", _thuis("maatje"), 3)
+	_naar_huis()                                             # opzij, want daar komt iemand aan
 
 # ------------------------------------------------------------------ de kok, met haar kar en haar lepel
 
@@ -208,6 +207,7 @@ func _koe_komt() -> void:
 	await r.lees_bord("kok")
 	await r.sluit_bord()
 	if not r.op_plek(): return
+	_naar_huis()
 	r.stap("kok")
 	r.hoor("windvlaag")
 	r.wereld.waai(0.8)
