@@ -25,6 +25,17 @@ func _zet_klaar() -> void:
 	r.hang_bordje("nest", "nest", _punt("bord_nest"))
 	r.hang_bordje("poot", "poot", _punt("bord_poot"))
 	r.vondst("zon", "zon", _zon_scheef)
+	r.vondst("staldeur", "staldeur", func() -> void:        # de bovenste helft gaat open, er komt een grote natte neus uit, die snuift, en de deur gaat weer dicht
+		r.hoor("deur")
+		if r.op_plek(): r.wereld.zet_beeld("staldeur", "staldeur#open")
+		await r.pauze(0.8)
+		r.hoor("snuif", 3.0)
+		for i in 2:
+			if r.op_plek(): r.wereld._schok(r.wereld.ding("staldeur"))
+			await r.pauze(0.55)
+		await r.pauze(0.3)
+		if r.op_plek(): r.wereld.zet_beeld("staldeur", "staldeur#dicht")
+		r.hoor("deur", -5.0))
 	r.vondst("haan", "haan", func() -> void:                # hij kraait, en kijkt dan of er iemand boos wordt
 		r.doe("haan", "kraait", 1600)
 		r.hoor("haan_kraait")

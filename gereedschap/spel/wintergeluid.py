@@ -46,7 +46,11 @@ def krakt():
     uit = np.zeros(int(.7 * SR))
     for i in range(16): k = tikje(700 + 900 * R.random(), .05) * (1 - i / 22); a = int((.02 + .55 * (i / 16) ** 1.5) * SR); uit[a:a + len(k)] += k
     return uit + .25 * np.pad(dreun()[:int(.3 * SR)], (0, int(.4 * SR)))[:len(uit)]
-ALLES = {"sfeer/windgat": (windgat, -25, "sfeer"), "sfeer/tikken": (tikken, -27, "sfeer"), "bong": (bong, -22, "ding"), "tingting": (tingting, -27, "ding"), "oe": (oe, -23, "dier"), "pfft": (pfft, -27, "grap"), "slurp": (slurp, -27, "ding"), "dreun": (dreun, -22, "ding"), "krak": (krakt, -26, "ding")}
+def snuif():                                                                           # een grote natte neus: kort, en dan lang
+    uit = np.zeros(int(1.05 * SR))
+    for begin, s in ((.0, .3), (.42, .55)): t = T(s); a = int(begin * SR); uit[a:a + len(t)] += band(R.standard_normal(len(t)), 420, 2300) * np.sin(np.pi * t / s) ** .7 * (.68 + .32 * np.sin(2 * np.pi * (24 + 12 * t) * t)) + .02 * np.sin(2 * np.pi * (140 + 90 * t / s) * t) * np.sin(np.pi * t / s)
+    return uit
+ALLES = {"sfeer/windgat": (windgat, -25, "sfeer"), "sfeer/tikken": (tikken, -27, "sfeer"), "bong": (bong, -22, "ding"), "tingting": (tingting, -27, "ding"), "oe": (oe, -23, "dier"), "pfft": (pfft, -27, "grap"), "slurp": (slurp, -27, "ding"), "dreun": (dreun, -22, "ding"), "krak": (krakt, -26, "ding"), "snuif": (snuif, -25, "dier")}
 if __name__ == "__main__":
     lijst = json.load(open(UIT + "/lijst.json"))
     for naam, (f, db, soort) in ALLES.items():
