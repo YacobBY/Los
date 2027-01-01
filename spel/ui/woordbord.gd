@@ -136,6 +136,13 @@ func leeg(welke: Array) -> void:
 		stand[i] = "gat"
 	queue_redraw()
 
+## Even proberen: deze letter wordt in het lege vak geblazen, en zit er los in. probeer(i, "") = hij waait er weer uit.
+func probeer(i: int, klank: String) -> void:
+	klanken[i] = klank
+	stand[i] = "los" if klank != "" else "gat"
+	if klank != "": licht_op(i)
+	queue_redraw()
+
 ## Een tweetekenklank wordt in twee keer geschreven: de eerste letter staat er vast, in het lege vak.
 func zet_half(i: int, letter: String) -> void:
 	half = [i, letter]

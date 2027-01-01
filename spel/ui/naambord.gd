@@ -8,6 +8,7 @@ var woord := ""
 var _t := randf() * 6.0
 var _schud := 0.0
 var spat := -1                          ## op deze letter zit een spat soep: dan zie je dat de letters van plaats ruilen, ook al staat er weer hetzelfde
+var op_zijn_kop := 0.0                  ## zo ver gedraaid (PI = helemaal op zijn kop): zo houdt iemand het vast die nog niet kan lezen
 var rol := 0.0:                         ## 0 tot 1: de letters rollen over elkaar heen, de laatste komt vooraan en de eerste achteraan
 	set(w):
 		rol = w
@@ -28,7 +29,7 @@ func vlak() -> Rect2: return Rect2(position - Vector2(breed() * 0.5, 9), Vector2
 func _process(delta: float) -> void:
 	_t += delta
 	_schud = maxf(0.0, _schud - delta)
-	rotation = 0.0 if Hoofd.rust else sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud
+	rotation = op_zijn_kop if Hoofd.rust else op_zijn_kop + sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud
 func _draw() -> void:
 	var b := breed()
 	var r := Rect2(-b * 0.5, -9, b, 18)

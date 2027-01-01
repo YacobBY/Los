@@ -869,6 +869,74 @@ func dikke_letter(i: int, klank_: String, zinnen: Variant, hints: Array = []) ->
 		await t.finished
 	l.queue_free()
 
+## De letters liggen klaar in een kist. Het kind zegt een klank, of tikt er een aan; `blaast` (een f()) blaast hem op plaats `i` van het bord, en dan hoor je wat er staat. Is het geen woord,
+## dan waait hij er weer af, en mag er nog een. Het oor luistert mee naar het hele woord; verstaat het niets, dan wijst Punt op de kist.
+func blaas_letter(goed: String, anderen: Array, i: int, moet: String, blaast: Callable, zinnen: Dictionary) -> void:
+	if gestopt or bord == null: return
+	var b := bord
+	var k := LetterZak.open(goed, anderen)
+	k.kist = true
+	wind = k
+	_boven.add_child(wind)
+	_leg_bord()
+	_leg_wind()
+	hoor("knars", -6.0)
+	var keus: Array = [null]
+	k.getikt.connect(func(l: LetterDier, _ja: bool) -> void: if keus[0] == null: keus[0] = l)
+	k.gemist.connect(func() -> void: if _spreekt == "" and keus[0] == null and zinnen.has("leeg"): zeg(zinnen["leeg"]))
+	_wacht = {"soort": "vang", "wat": goed}
+	while not gestopt:
+		_klank_gehoord(moet, goed, k, keus)
+		var nr := 0
+		while not gestopt and keus[0] == null:
+			if await tot(func() -> bool: return keus[0] != null, HINT_S): break
+			if gestopt: return
+			await zeg(zinnen["hints"][mini(nr, zinnen["hints"].size() - 1)])
+			nr += 1
+			if nr >= 3: k.wijs()
+		if gestopt: return
+		if Oor.bezig(): Oor.stop()
+		var l: LetterDier = keus[0]
+		await _zeg_letter(l)
+		if gestopt or not is_instance_valid(b): return
+		if l.klank == goed: break
+		await blaast.call()
+		if gestopt or not is_instance_valid(b): return
+		l.modulate.a = 0.0                                   # hij is uit de kist, en zit op het bord
+		b.probeer(i, l.klank)
+		hoor("plop")
+		await pauze(0.3)
+		await woord("".join(b.klanken))
+		await zeg(zinnen["geen_woord"])
+		await blaast.call()
+		if gestopt or not is_instance_valid(b): return
+		b.probeer(i, "")
+		hoor("zwiep")
+		l.modulate.a = 1.0
+		await zeg(zinnen["nog_een"])
+		keus[0] = null
+	if gestopt: return
+	_wacht = {"soort": "", "wat": ""}
+	await blaast.call()
+	if gestopt or not is_instance_valid(b): return
+	hoor("ster")
+	await wind.vang(keus[0], b.vak(i).get_center())
+	wind.queue_free()
+	wind = null
+
+## Het oor luistert ernaast. Hoort het het hele woord, dan telt dat als de goede klank.
+func _klank_gehoord(moet: String, goed: String, k: LetterZak, keus: Array) -> void:
+	await tot(func() -> bool: return _spreekt == "")
+	while not gestopt and Oor.kan() and keus[0] == null and is_instance_valid(k) and wind == k:
+		var u := await _luister([moet], func(_s: Dictionary) -> void: pass)
+		if gestopt or keus[0] != null or not is_instance_valid(k): return
+		if u["soort"] == "goed":
+			for l in k.letters: if l.klank == goed: keus[0] = l
+			return
+		if u["soort"] == "geen": return
+		await tot(func() -> bool: return _spreekt == "" or keus[0] != null)
+		await pauze(0.6)
+
 ## Een leeg bordje: het bord zegt het woord, en het kind schrijft het helemaal zelf, klank voor klank. Dan leest het wat er staat.
 func schrijf_woord(w: String, zinnen: Variant = [], nu := "wat_staat_er_nu") -> void:
 	if gestopt: return
@@ -890,7 +958,7 @@ func schrijf_woord(w: String, zinnen: Variant = [], nu := "wat_staat_er_nu") -> 
 		if gestopt or not is_instance_valid(b): return
 	await _hak(b)
 	b.gelezen = false
-	await lees_bord("", nu)
+	if nu != "": await lees_bord("", nu)
 
 ## Het gat is er. Het woord klinkt, dan komt de vraag; vangen, schrijven, en lezen wat er nu staat.
 func _maak_af(b: WoordBord, i: int, goed: String, anderen: Array, zinnen: Dictionary) -> void:
