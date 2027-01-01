@@ -317,7 +317,7 @@ func _klokjes() -> void:
 		if not r.op_plek(): return
 		r.hoor("tik" if i == 0 else "klok_tik")
 		if i == 0: r.doe("das", "schrik", 700)
-	Geluid.lus("tikken")
+	Geluid.lus("tikken", 5.0)
 	await r.pauze(0.7)
 	await r.zeg("het_sneeuwt_maar_het_tikt")
 	await r.pauze(1.0)

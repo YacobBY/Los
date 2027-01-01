@@ -25,7 +25,7 @@ func _zet_klaar() -> void:
 	k.set_script(Tikker)
 	k.begin(4)
 	r.hang_bordje("klokken", "klok", _punt("bord_klok"))
-	Geluid.lus("tikken")
+	Geluid.lus("tikken", 5.0)
 	r.aanwijs["raam"] = Rect2(_punt("raam") - Vector2(14, 16), Vector2(28, 30))
 	r.vondst("grote_klok", Rect2(86, 62, 76, 40), _grote_klok)
 	r.vondst("raam", "raam", _ogen)

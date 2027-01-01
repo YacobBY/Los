@@ -790,7 +790,7 @@ func schuif_open(i: int, zinnen: Variant = ["hier_zit_een_gat", "letter_uit_geva
 		k.insert(i, "  ")
 		borden[bordje].zet("".join(k))
 		borden[bordje].schud()
-	Geluid.lus("windgat")
+	Geluid.lus("windgat", 4.0)
 	await b.schuif_open(i)
 	await zeg(zinnen)
 

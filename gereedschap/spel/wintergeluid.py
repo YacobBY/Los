@@ -46,7 +46,7 @@ def krakt():
     uit = np.zeros(int(.7 * SR))
     for i in range(16): k = tikje(700 + 900 * R.random(), .05) * (1 - i / 22); a = int((.02 + .55 * (i / 16) ** 1.5) * SR); uit[a:a + len(k)] += k
     return uit + .25 * np.pad(dreun()[:int(.3 * SR)], (0, int(.4 * SR)))[:len(uit)]
-ALLES = {"sfeer/windgat": (windgat, -25, "sfeer"), "sfeer/tikken": (tikken, -27, "sfeer"), "bong": (bong, -13, "ding"), "tingting": (tingting, -19, "ding"), "oe": (oe, -17, "dier"), "pfft": (pfft, -20, "grap"), "slurp": (slurp, -19, "ding"), "dreun": (dreun, -14, "ding"), "krak": (krakt, -17, "ding")}
+ALLES = {"sfeer/windgat": (windgat, -25, "sfeer"), "sfeer/tikken": (tikken, -27, "sfeer"), "bong": (bong, -22, "ding"), "tingting": (tingting, -27, "ding"), "oe": (oe, -23, "dier"), "pfft": (pfft, -27, "grap"), "slurp": (slurp, -27, "ding"), "dreun": (dreun, -22, "ding"), "krak": (krakt, -26, "ding")}
 if __name__ == "__main__":
     lijst = json.load(open(UIT + "/lijst.json"))
     for naam, (f, db, soort) in ALLES.items():
