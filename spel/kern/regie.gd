@@ -1118,6 +1118,8 @@ func schrijf(k: String, i: int, zinnen: Array) -> void:
 		if n == 0:
 			var v := vlak
 			if not zinnen.is_empty(): _dan(func() -> void: for z: String in zinnen + ["schrijf_hem_groot", "begin_groene_stip"]: if is_instance_valid(v) and v.stil() > 0.0 or z == zinnen[0]: await zeg(z))
+			else: _dan(func() -> void:                          # niemand zegt iets; blijft het stil, dan wijst Punt de groene stip aan
+				if not await tot(func() -> bool: return not is_instance_valid(v) or v.stil() <= 0.0 and v._fase == "schrijft", HINT_S) and not gestopt and is_instance_valid(v): await zeg("begin_groene_stip"))
 		var uit: Array = []
 		vlak.klaar.connect(func(u: Dictionary) -> void: uit.append(u))
 		await tot(func() -> bool: return not uit.is_empty())
