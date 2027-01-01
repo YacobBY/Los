@@ -51,7 +51,7 @@ func _plein(weg: Array) -> void:
 	Geluid.sfeer("sneeuw")
 	r.wereld.deeltjes().winter = true
 	for d: String in weg: r.wereld.toon_ding(d, false)
-	for d: String in ["vlokken", "klokken"]: if not r.wereld.ding(d).is_empty(): r.wereld.ding(d)["s"].z_index = 2900      # wat er valt blijft achter de bordjes: een vlok op een letter, en er staat iets anders
+	for d: String in ["vlokken", "klokken"]: if not r.wereld.ding(d).is_empty(): r.wereld.ding(d)["s"].z_index = r.wereld.ding("bord1")["s"].z_index - 6      # wat er valt blijft achter de borden: een vlok op een letter, en er staat iets anders
 	r.wereld.zet_beeld("slinger", "slinger#uit")
 	r.aanwijs["lantaarn"] = _vak("lantaarn")
 	r.aanwijs["toren"] = _vak("toren")

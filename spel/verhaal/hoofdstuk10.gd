@@ -271,6 +271,7 @@ func _feest() -> void:
 	if not r.op_plek(): return
 	_dier("maatje").kijk_naar(_punt("bord1"))
 	await r.zeg("allebei")
+	if r.op_plek(): _dier("maatje").draai(0)
 
 ## De lampjes wiegen: om en om een ander plaatje.
 func _wissel_lampjes() -> void:
@@ -330,10 +331,10 @@ func _haal_vest_tevoorschijn() -> void:
 	s.centered = false
 	s.texture = q.tex
 	s.offset = q.schuif
-	r.zet_erbij("vest", s, _punt("das_feest") + Vector2(-8, 30), Rect2(), r.wereld.laag(_punt("tafel")) + 3)
+	r.zet_erbij("vest", s, _punt("das_feest") + Vector2(-14, 46), Rect2(), r.wereld.laag(_punt("tafel")) + 3)
 	r.hoor("doek")
 	r.doe("das", "blij", 900)
-	_vlieg(s, _punt("das_feest") + Vector2(-12, -4), 0.5, 18.0)
+	_vlieg(s, _punt("das_feest") + Vector2(-16, 19), 0.5, 14.0)
 
 func _val_vlok(naar: Vector2) -> void:
 	var v := _plaat("vlok", naar - Vector2(0, 150), 3100, "dikke_vlok")

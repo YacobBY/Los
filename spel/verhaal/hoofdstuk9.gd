@@ -237,17 +237,17 @@ class Eronder extends Node2D:
 	var _vel: ImageTexture
 	func _ready() -> void:
 		z_index = 3300
-		var i := Image.create_empty(270, 480, false, Image.FORMAT_RGBA8)
-		for y in 480: for x in 270:                              # rechte steken: kleine v's onder elkaar
-			var k := absi((x % 8) - 4)
-			var v := (y + k) % 7
+		texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		var i := Image.create_empty(8, 14, false, Image.FORMAT_RGBA8)
+		for y in 14: for x in 8:                                 # rechte steken: kleine v's onder elkaar
+			var v := (y + absi(x - 4)) % 7
 			i.set_pixel(x, y, Color("5d2a38") if v < 2 else Color("7d3a46") if v < 5 else Color("8f4650"))
 		_vel = ImageTexture.create_from_image(i)
 	func _process(delta: float) -> void:
 		_t += delta
 		queue_redraw()
 	func _draw() -> void:
-		draw_texture(_vel, Vector2(0, -120))
+		draw_texture_rect(_vel, Rect2(0, -126, 272, 490), true)
 		for i in 3:
 			var c := Vector2(70 + i * 66 + sin(_t * 1.6 + i * 2.0) * 12.0, 262 + [8, -14, 20][i] - absf(sin(_t * 3.4 + i * 1.3)) * 7.0)
 			for q: Array in [[40.0, 0.18, Color("2f1622")], [33.0, 0.5, Color("a5525a")], [24.0, 0.5, Color("c06a6c")], [13.0, 0.45, Color("dc8d86")]]:
