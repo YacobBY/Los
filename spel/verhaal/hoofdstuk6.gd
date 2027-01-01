@@ -306,6 +306,7 @@ func _vos_eet(waarmee: String) -> void:
 	r.haal_weg(waarmee)
 	if not r.op_plek(): return
 	Draagt.op(v, waarmee, "bek", Vector2(6, 9), 2)
+	r.aanwijs["pen" if waarmee == "karpen" else "pan"] = Rect2(Draagt.waar(v, "bek") - Vector2(16, 12), Vector2(32, 26))
 	for i in 3:
 		r.hoor("slurp" if waarmee == "karpen" else "hap", -3.0)
 		r.doe("vos", "blij" if waarmee == "karpan" else "praat", 600)

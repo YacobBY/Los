@@ -276,6 +276,11 @@ func wijs(wat: String) -> void:
 	if not op_plek(): return
 	if wat == "borden":
 		for n: NaamBord in borden.values(): if is_instance_valid(n) and n.visible: n.schud()
+		for n: Variant in eigen.values(): if is_instance_valid(n) and n is Blad:      # de vellen op de aanplakborden, om de beurt
+			n.schud()
+			KijkRing.op(wereld, n.position, 34.0)
+			await pauze(1.0)
+			if not op_plek(): return
 		return
 	var waar := Vector2.INF
 	var straal := 24.0
@@ -292,6 +297,7 @@ func wijs(wat: String) -> void:
 		if not v.has_area(): return
 		waar = v.get_center()
 		straal = clampf(maxf(v.size.x, v.size.y) * 0.62, 20.0, 52.0)
+		if eigen.has(wat) and eigen[wat] is Blad: eigen[wat].schud()
 	for q: String in borden: if is_instance_valid(borden[q]) and (q == wat or borden[q].woord == wat):
 		borden[q].schud()
 		if waar == Vector2.INF: waar = borden[q].position - Vector2(0, 30)

@@ -224,6 +224,7 @@ func _dek_de_tafel() -> void:
 func _zet_soep() -> void:
 	var z: int = r.wereld.laag(_punt("tafel")) + 2
 	_plaat("karpan", _punt("pan_feest"), z)
+	r.aanwijs["pan"] = Rect2(_punt("pan_feest") - Vector2(20, 22), Vector2(40, 24))
 	var d := _plaat("damp#0", _punt("pan_feest") + Vector2(-2, -15), z + 1, "damp")
 	d.set_script(Damp)
 	d.set_process(true)
