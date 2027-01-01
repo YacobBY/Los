@@ -1,3 +1,10 @@
 {
- "geluid": "sneeuw"
+ "uitleg": "Punten die hoofdstukje 6, 7, 8 en 10 nodig hebben, in kunstpixels van het beeld van de plek (270 x 360). bord1 en bord2 = het midden van het vel dat daar hangt, bord_ = het midden van een klein bordje, soep_ = de plas: van links naar rechts. Een vak is [x, y, breed, hoog].",
+ "geluid": "sneeuw",
+ "bord1": [41, 256], "bord2": [229, 267],
+ "bord_soep": [150, 205], "bord_stoep": [150, 205], "bord_kok": [119, 240],
+ "vos": [212, 215], "soep_van": [142, 184], "soep_tot": [234, 226],
+ "koe": [98, 232], "kar": [140, 290], "kat_soep": [166, 230], "stoep_vos": [168, 196],
+ "das": [214, 226],
+ "lantaarn": [228, 136, 36, 92], "toren": [84, 20, 78, 160], "plein": [95, 220, 80, 70], "slinger": [4, 96, 262, 70]
 }

@@ -180,7 +180,9 @@ func _leg_bord() -> void:
 	var v := _vrij()
 	var klein := vlak != null and is_instance_valid(vlak) or wind != null and is_instance_valid(wind)
 	var b := minf(v.size.x - 36.0, 420.0)
-	bord.size = Vector2(b * (0.62 if klein else 1.0), (b * 0.42) * (0.62 if klein else 1.0))
+	var hoog := 0.42 if not bord.blad else 0.5
+	bord.size = Vector2(b * (0.62 if klein else 1.0), (b * hoog) * (0.62 if klein else 1.0)) if not (klein and bord.blad) else Vector2(b * 0.78, b * 0.36)
+	bord.pivot_offset = bord.size * 0.5
 	bord.position = Vector2((v.size.x - bord.size.x) * 0.5, v.position.y + (30.0 if klein else v.size.y * 0.2))
 func _leg_vlak() -> void:
 	var v := _vrij()
@@ -226,6 +228,15 @@ func wordt(oud: String, nieuw: String) -> void:
 	wereld.toon_ding(nieuw, true)
 	hoor("ster")
 	await pauze(0.5)
+
+## Van dichtbij kijken: twee keer zo groot, met dit punt (kunstpixels) in het midden. Zonder punt weer gewoon.
+func dichtbij(waar := Vector2.INF) -> void:
+	if not op_plek(): return
+	if waar == Vector2.INF:
+		wereld.van_dichtbij(1.0)
+		return
+	var hoog: float = paneel.position.y / wereld.maat() if wereld.maat() > 0.0 else 320.0      # zoveel rijen zijn er vrij, op gewone grootte
+	wereld.van_dichtbij(2.0, waar.x, maxf(0.0, waar.y + wereld._meer - hoog * 0.25))
 
 # ------------------------------------------------------------------ praten
 
@@ -646,7 +657,28 @@ func toon_bord(w: String) -> void:
 	t.tween_property(bord, "position:y", naar, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await t.finished
 
+## Een vel van het aanplakbord, van dichtbij: een zin met een woord erin dat uit blokjes bestaat. `leeg` = welke blokjes er nog niet zijn.
+func toon_blad(voor: String, woord_: String, na: String, leeg: Array = []) -> void:
+	if not op_plek(): return
+	await sluit_bord()
+	if not op_plek(): return
+	bord = WoordBord.new()
+	bord.name = "bord"
+	_boven.add_child(bord)
+	bord.getikt.connect(_op_blokje)
+	bord.zet_blad(voor, woord_, na)
+	bord.leeg(leeg)
+	_leg_bord()
+	hoor("papier")
+	if Hoofd.rust: return
+	bord.pivot_offset = bord.size * 0.5
+	bord.scale = Vector2(0.2, 0.2)
+	var t := create_tween()
+	t.tween_property(bord, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await t.finished
+
 func sluit_bord() -> void:
+	Geluid.lus("")
 	if bord == null or not is_instance_valid(bord): return
 	var b := bord
 	bord = null

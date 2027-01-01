@@ -63,7 +63,7 @@ func bouw() -> void:
 	# --- de toren
 	zet("toren", 0, 0, {"los": false, "d": 30, "p": {"nacht": n}})
 	ding("klok", "klok", 0, 0, 4, {"d": 31, "lus": false, "blok": false, "schaduw": false})
-	ding("staart", "staart", 21, 9, 2, {"y": 29, "d": 6, "ms": 700, "blok": false})
+	ding("staart", "staart", 21, 9, 2, {"y": 31, "d": 6, "ms": 700, "blok": false})
 	# --- langs de huizen: de stoep, of de soep
 	ding("stoep", "stoep", 20, 8, 1, {"d": -40, "blok": false, "schaduw": false})
 	ding("soep", "soep", 20, 8, 3, {"d": -40, "ms": 320, "blok": false})

@@ -29,7 +29,7 @@ static func op(dier: Node2D, naam: String, punt_ := "kop", erbij := Vector2.ZERO
 
 static func af(dier: Node2D, naam: String) -> void:
 	if dier == null: return
-	var d := dier.lijf().get_node_or_null(naam)
+	var d: Node = dier.lijf().get_node_or_null(naam)
 	if d != null:
 		d.name = naam + "_weg"
 		d.queue_free()

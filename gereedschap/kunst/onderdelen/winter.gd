@@ -91,9 +91,8 @@ static func wortel(rechtop: bool) -> Art.Plaat:
 
 static func kom(vol: bool) -> Art.Plaat:
 	var t := Penseel.new(26, 18)
-	t.ov(13, 8, 11, 8.5, Palet.ROOD, {"toon": 2})
+	t.vh([[2, 7], [24, 7], [22.5, 12], [18, 15.4], [8, 15.4], [3.5, 12]], Palet.ROOD, {"toon": 2})
 	t.bk(8, 14, 18, 17, Palet.ROOD, {"toon": 3})
-	t.gum(13, -2, 7)
 	t.ov(13, 7, 11, 3.6, Palet.ROOD, {"toon": 1})
 	t.ov(13, 7, 9, 2.4, [Color("#F9CF7B"), Color("#EFAE5D"), Color("#D98F4B")] if vol else Palet.ROOD, {"toon": 1 if vol else 4, "glad": true})
 	if vol: t.stip([[9, 7], [10, 7], [16, 6], [17, 6]], Color("#E5713F"))
@@ -183,6 +182,48 @@ static func damp(k: int) -> Art.Plaat:
 	for y in img.get_height(): for x in img.get_width(): if img.get_pixel(x, y).a > 0.0: img.set_pixel(x, y, Color(img.get_pixel(x, y), 0.85 * minf(1.0, y / 18.0)))
 	return Art.Plaat.new(img, -13, -28)
 
+## De plas op het plein, als er een hap uit is (`vol` 0.5) of als hij leeg is (0): de vorm komt uit het plaatje van de soep zelf (plekken/dorpsplein), zonder de damp.
+static func geul(vol: float) -> Art.Plaat:
+	var map := ProjectSettings.globalize_path("res://").path_join("../../spel/plekken/dorpsplein/dingen")
+	var q: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(map + ".json"))["platen"]["soep#0"]
+	var vel := Image.load_from_file(map + ".png")
+	var img := Image.create_empty(int(q.b), int(q.h), false, Image.FORMAT_RGBA8)
+	var soep := [Color("#FBD58A"), Color("#F4BC68"), Color("#E79F55")]
+	var boven := []
+	var onder := []
+	for x in int(q.b):
+		var top := -1
+		var eind := -1
+		for y in int(q.h):
+			var c := vel.get_pixel(int(q.x) + x, int(q.y) + y)
+			if c.a < 0.5 or c.s < 0.16 and c.v > 0.5: continue            # doorzichtig, of damp
+			if top < 0: top = y
+			eind = y
+		boven.append(top)
+		onder.append(eind)
+	for x in int(q.b):
+		var top: int = boven[x]
+		if top < 0: continue
+		if x > 28 and x < int(q.b) - 10: for k in range(maxi(28, x - 14), mini(int(q.b) - 8, x + 14)): if boven[k] >= 0: top = mini(top, roundi(boven[k] + (x - k) * 0.5))      # waar damp hing loopt de rand gewoon door
+		var eind: int = onder[x]
+		for y in range(top, eind + 1):
+			var diep := y - top
+			var k: Color = Palet.GROT[3] if diep == 0 else Palet.STEEN[4] if diep < 4 else Palet.STEEN[3] if diep < 7 or (x * 7 + y * 3) % 23 == 0 else Palet.STEEN[2]
+			if vol > 0.0 and diep >= 6: k = soep[1] if diep > 8 else soep[2]
+			if vol > 0.0 and (x + y * 2) % 29 < 3 and diep > 9: k = soep[0]
+			if y >= eind - 1: k = Palet.SNEEUW[0]
+			img.set_pixel(x, y, k)
+	return Art.Plaat.new(img, int(q.dx), int(q.dy))
+
+## Soep die over zijn oren loopt.
+static func spat() -> Art.Plaat:
+	var t := Penseel.new(34, 22)
+	var soep := [Color("#FBD58A"), Color("#F4BC68"), Color("#E79F55"), Color("#C9793B")]
+	t.ov(17, 7, 13, 4.4, soep, {"toon": 1, "lijn": false})
+	for q in [[6, 7, 14], [12, 8, 18], [21, 8, 15], [28, 7, 19]]: t.st([[q[0], q[1]], [q[0], q[2]]], 3.2, soep, {"toon": 1, "lijn": false})
+	t.bk(14, 3, 18, 6, Palet.LOOF, {"toon": 3})
+	return _voet(t, 17, 8)
+
 static func inkt() -> Art.Plaat:
 	var t := Penseel.new(14, 10)
 	t.ov(7, 5, 5, 3.4, Palet.BLAUW, {"toon": 4, "lijn": false})
@@ -192,6 +233,9 @@ static func inkt() -> Art.Plaat:
 static func platen() -> Dictionary:
 	var uit := {"kaart": kaart(), "kar": kar(), "karpan": karpan(), "karpen": karpen(), "koksmuts": koksmuts(), "lepel": lepel(), "wortel": wortel(false), "wortel_op": wortel(true), "kom": kom(true), "kom_leeg": kom(false),
 		"bil": bil(), "bril": bril(), "vlok": vlok(), "kuil": kuil(96, 40, false), "afdruk": kuil(96, 40, true), "kuiltje": kuil(34, 15, false), "afdrukje": kuil(34, 15, true), "afdruk_punt": kuil(15, 8, true), "tafel": tafel(), "inkt": inkt()}
+	uit["geul"] = geul(0.0)
+	uit["soep_laag"] = geul(0.5)
+	uit["spat"] = spat()
 	for k in 4: uit["klokje#%d" % k] = klokje(k)
 	for k in 4: uit["damp#%d" % k] = damp(k)
 	return uit

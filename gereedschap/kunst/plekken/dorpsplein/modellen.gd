@@ -206,57 +206,75 @@ static func klok(p := {}) -> Array:
 			for d in [[TB + 1, 9 - roundi(q.x)], [9 + roundi(q.x), TB + 1]]: v.append({"x": d[0], "y": KLOK_Y + roundi(q.y), "z": d[1], "k": OOG})
 	return v
 
-const VACHT := [Color("#C6D3E6"), Color("#B5C5DC"), Color("#A6B7D1"), Color("#93A6C6"), Color("#8094B6"), Color("#6C7AA5"), Color("#5C658B")]
+const HAAR := [Color("#90A5C6"), Color("#A3B6D3"), Color("#8499BC")]      ## de vacht, de pluim en de strik van kern/dieren/beest.gd
+const DIEP := Color("#6C80A6")
+const PUNT := Color("#B9CAE2")
+const PLUIM := Color("#D3DEEE")
 const STRIK := [Color("#FFE49A"), Color("#F5C95C"), Color("#E3AC3E"), Color("#B9802F")]
 
-## De staart van het beest: hij hangt uit het galmgat tot bijna op de grond, zo lang als een trap, met een gele strik erin. beeld 0 en 1: hij zwaait een beetje.
+## Een lok haar van a naar b: breed in het midden, spits aan het eind, licht van rechts, en een donker randje links zodat hij loskomt van de lok eronder.
+static func _lok(img: Image, a: Vector2, b: Vector2, w: float, k: Color, punt: Color) -> void:
+	var as_ := b - a
+	var lang := as_.length()
+	as_ /= lang
+	var dwars := Vector2(-as_.y, as_.x)
+	for y in range(floori(minf(a.y, b.y) - w) - 1, ceili(maxf(a.y, b.y) + w) + 2):
+		for x in range(floori(minf(a.x, b.x) - w) - 1, ceili(maxf(a.x, b.x) + w) + 2):
+			if x < 0 or y < 0 or x >= img.get_width() or y >= img.get_height(): continue
+			var q := Vector2(x + 0.5, y + 0.5) - a
+			var t := q.dot(as_) / lang
+			if t < -0.12 or t > 1.0: continue
+			var buik := 0.0
+			if t > 0.3: buik = sin((t - 0.3) * 2.6) * w * 0.16              # hij krult een beetje op
+			var d := q.dot(dwars) + buik
+			var half := w * (0.86 + 0.14 * sin(t * PI)) * (1.0 if t < 0.45 else pow(maxf(0.0, 1.0 - (t - 0.45) / 0.55), 0.72))
+			if absf(d) > half: continue
+			var l := -d / maxf(half, 0.6)                                # plus = de rechterkant
+			var c := k.lerp(punt, clampf((t - 0.5) * 1.7, 0.0, 0.9))
+			if l < -0.55: c = c.lerp(DIEP, 0.62)
+			elif l < -0.10: c = c.lerp(DIEP, 0.20)
+			elif l > 0.40: c = c.lerp(Color.WHITE, 0.16)
+			img.set_pixel(x, y, c)
+
+## De staart van het beest: hij hangt uit het galmgat tot op de stoep, zo lang als een trap, met een gele strik erin. beeld 0 en 1: hij zwaait een beetje.
 static func staart(p := {}) -> Art.Plaat:
-	var k := int(p.get("beeld", 0))
+	var k := 1.0 if int(p.get("beeld", 0)) == 0 else -0.5
 	const B := 52
-	const H := 84
+	const H := 82
+	const KNOOP := 50.0
 	var img := Image.create_empty(B, H, false, Image.FORMAT_RGBA8)
-	var n := 110
-	var lijn := PackedVector2Array()
-	for i in n + 1:
-		var u := i / float(n)
-		lijn.append(Vector2(20.0 + (1.0 if k == 0 else -1.0) * 4.6 * sin(u * 4.3) * u + 8.0 * pow(u, 3.0) * (1.0 if k == 0 else 0.3), 5.0 + u * 70.0))
-	for y in H:
+	var mid := func(y: float) -> float: return 26.0 + k * 4.0 * sin(y / 74.0 * 3.5) * y / 74.0
+	var half := func(y: float) -> float: return 4.2 + 5.4 * pow(clampf(y / KNOOP, 0.0, 1.0), 0.85)
+	for y in range(2, int(KNOOP) + 2):                               # eronder is hij dicht
+		for x in B: if absf(x + 0.5 - mid.call(y)) < half.call(y): img.set_pixel(x, y, DIEP)
+	for j in 7:                                                      # de lichte pluim, van buiten naar binnen
+		var q: Array = [[-4.0, 69, -11.0, 3.4], [4.0, 69, 11.0, 3.4], [-3.0, 74, -7.5, 3.8], [3.0, 74, 7.5, 3.8], [-1.5, 78, -3.2, 4.2], [1.5, 77, 3.6, 4.2], [0.0, 80, 0.2, 4.2]][j]
+		_lok(img, Vector2(float(mid.call(KNOOP)) + q[0], KNOOP - 2), Vector2(float(mid.call(float(q[1]))) + q[2], q[1]), q[3], PLUIM.lerp(HAAR[1], 0.45 if j < 2 else (0.25 if j < 4 else 0.0)), PLUIM.lerp(Color.WHITE, 0.3))
+	for rij in range(7, -1, -1):                                     # kransen van lokken: de bovenste valt over de onderste
+		var y0 := -4.0 + rij * 6.4
+		var m: float = mid.call(y0 + 2)
+		var h0: float = half.call(y0)
+		var h1: float = half.call(y0 + 16)
+		var w := 2.6 + rij * 0.22
+		_lok(img, Vector2(m - h0 * 0.55, y0), Vector2(float(mid.call(y0 + 17)) - h1 - (5.4 if rij % 2 else 2.8), y0 + 17), w, HAAR[(rij + 2) % 3], PUNT)
+		_lok(img, Vector2(m + h0 * 0.55, y0), Vector2(float(mid.call(y0 + 17)) + h1 + (2.8 if rij % 2 else 5.4), y0 + 17), w, HAAR[(rij + 1) % 3], PUNT)
+		var opzij := 0.34 if rij % 2 else -0.34
+		_lok(img, Vector2(m + opzij * h0, y0), Vector2(float(mid.call(y0 + 19)) + opzij * h1 * 1.3, y0 + 19), w + 1.0, HAAR[rij % 3], PUNT)
+		if rij > 2: _lok(img, Vector2(m - opzij * h0, y0 + 2), Vector2(float(mid.call(y0 + 19)) - opzij * h1 * 1.2, y0 + 19), w + 0.4, HAAR[(rij + 1) % 3], PUNT)
+	for y in 11:                                                     # bovenaan hangt hij nog binnen: daar is het donker
 		for x in B:
-			var beste := 999.0
-			var wie := 0
-			for i in range(0, n + 1, 2):
-				var d := Vector2(x + 0.5, y + 0.5).distance_squared_to(lijn[i])
-				if d < beste:
-					beste = d
-					wie = i
-			var u := wie / float(n)
-			# lokken die over elkaar vallen, net als de vacht van het beest
-			var w := x + 0.5 - lijn[wie].x
-			var d := sqrt(beste)
-			var nr := floori((w + 30.0) / 3.1)
-			var lengte := 15.0 + Ruis.heel(nr, 1, 7) % 6
-			var fase := fposmod(u * 70.0 + Ruis.heel(nr, 2, 7) % 20 + absf(w) * 0.9, lengte) / lengte
-			var dik := 6.6 + 1.6 * minf(1.0, u * 7.0) + 2.6 * sin(u * PI) - maxf(0.0, u - 0.84) * 30.0 + (1.3 if fase > 0.55 and fase < 0.95 else 0.0)
-			if d > dik: continue
-			var l := w / dik
-			var t := 2 if l > 0.42 else (3 if l > -0.30 else 4)
-			if fase < 0.10: t += 2                                    # de punt van de lok erboven
-			elif fase < 0.24: t += 1
-			elif fase > 0.62 and fposmod(w + 30.0, 3.1) > 1.4: t -= 1
-			if fposmod(w + 30.0, 3.1) < 0.9 and fase > 0.3: t += 1
-			if u > 0.80: t -= 2
-			if y < 10: t += 2 if y < 7 else 1                          # bovenaan zit hij nog binnen
-			img.set_pixel(x, y, VACHT[clampi(t, 0, 6)])
-	var rand := _rand(img)
+			var c := img.get_pixel(x, y)
+			if c.a > 0.0: img.set_pixel(x, y, c.lerp(Color("#4B4560"), [0.8, 0.8, 0.74, 0.64, 0.54, 0.44, 0.34, 0.26, 0.18, 0.10, 0.05][y]))
+	var uit := _rand(img)
 	var t := Penseel.new(B, H)                                        # de strik
-	var m := lijn[74]
-	t.ov(m.x - 9, m.y - 2.5, 8.0, 5.0, STRIK, {"hoek": 18.0, "toon": 1, "bol": true})
-	t.ov(m.x + 9, m.y - 2.5, 8.0, 5.0, STRIK, {"hoek": -18.0, "toon": 1, "bol": true})
-	t.vh([[m.x - 2, m.y], [m.x - 9, m.y + 11], [m.x - 4, m.y + 12], [m.x + 1, m.y + 2]], STRIK, {"toon": 2})
-	t.vh([[m.x + 2, m.y], [m.x + 9, m.y + 10], [m.x + 4, m.y + 12], [m.x - 1, m.y + 2]], STRIK, {"toon": 1})
-	t.ov(m.x, m.y - 0.5, 3.4, 3.4, STRIK, {"toon": 1, "bol": true})
-	rand.blend_rect(t.klaar(), Rect2i(0, 0, B, H), Vector2i.ZERO)
-	return Art.Plaat.new(rand, -20, -3)
+	var m := Vector2(mid.call(KNOOP), KNOOP)
+	t.vh([[m.x - 2, m.y], [m.x - 8, m.y + 11], [m.x - 3, m.y + 13], [m.x + 1, m.y + 2]], STRIK, {"toon": 2})
+	t.vh([[m.x + 2, m.y], [m.x + 9, m.y + 10], [m.x + 4, m.y + 13], [m.x - 1, m.y + 2]], STRIK, {"toon": 1})
+	t.ov(m.x - 9, m.y - 2.0, 8.4, 5.4, STRIK, {"hoek": 16.0, "toon": 1, "bol": true})
+	t.ov(m.x + 9, m.y - 2.0, 8.4, 5.4, STRIK, {"hoek": -16.0, "toon": 1, "bol": true})
+	t.ov(m.x, m.y - 0.5, 3.5, 3.6, STRIK, {"toon": 1, "bol": true})
+	uit.blend_rect(t.klaar(), Rect2i(0, 0, B, H), Vector2i.ZERO)
+	return Art.Plaat.new(uit, -26, -3)
 
 # ------------------------------------------------------------------ de stoep, of de soep
 

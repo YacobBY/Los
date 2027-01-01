@@ -7,6 +7,7 @@ const MAAT := 14
 var woord := ""
 var _t := randf() * 6.0
 var _schud := 0.0
+var draai := 0.0                        ## het hele plankje draait rond om zijn midden (0 tot TAU): de letters rollen over elkaar
 
 static func maak(woord_: String) -> NaamBord:
 	var n := NaamBord.new()
@@ -23,7 +24,7 @@ func vlak() -> Rect2: return Rect2(position - Vector2(breed() * 0.5, 9), Vector2
 func _process(delta: float) -> void:
 	_t += delta
 	_schud = maxf(0.0, _schud - delta)
-	rotation = 0.0 if Hoofd.rust else sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud
+	rotation = draai if Hoofd.rust else draai + sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud
 func _draw() -> void:
 	var b := breed()
 	var r := Rect2(-b * 0.5, -9, b, 18)
