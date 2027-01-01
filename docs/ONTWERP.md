@@ -61,8 +61,8 @@ De eigenaar (31 december 2026): kijk bij alles vanuit wie er speelt. Een kind va
 |---|---|---|---|
 | 1 | de plas | boom - boot, tak - zak | **gebouwd.** Aan het eind hangt er een haan in de lucht |
 | 2 | de weg | bos - bus, tas - jas | **gebouwd.** De letters verstoppen zich; *in* de bus of *op* de bus; aan het eind is Kat een mat (`VERHAAL-2.md`) |
-| 3 | het huis | mat - kat, pan - pen | je schrijft je eigen eerste letter |
-| 4 | de tuin | roos - doos, vos - vis | Vos ligt in de vijver te spartelen |
-| 5 | het dak | haan - maan | de m uit hoofdstukje 1 zat al die tijd in je zak |
+| 3 | het huis | mat - kat, pen - pan | **gebouwd.** Je kiest en schrijft je eigen eerste letter |
+| 4 | de tuin | vis - vos, doos - roos | **gebouwd.** Wie in de doos gaat zitten, zit straks op een roos |
+| 5 | het dak | haan - maan | **gebouwd.** De m uit hoofdstukje 1 zat al die tijd in je zak; je leest iedereen in slaap |
 
-Hoofdstukje 3 tot en met 5 zijn een plan.
+Hoofdstukje 3, 4 en 5 staan in `VERHAAL-3-4-5.md`. Verhaal 2 (winter), 3 (lente) en 4 (zomer) staan als plan in de Leesreeks (`verhalen/3-los.md`).

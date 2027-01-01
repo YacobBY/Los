@@ -191,12 +191,71 @@
   "toeter": [
    "ding",
    1
+  ],
+  "miauw": [
+   "dier",
+   1
+  ],
+  "snurk": [
+   "dier",
+   1
+  ],
+  "druppel": [
+   "natuur",
+   2
+  ],
+  "pruttel": [
+   "ding",
+   1
+  ],
+  "uil": [
+   "ver",
+   1
+  ],
+  "koekoek": [
+   "ver",
+   1
+  ],
+  "kwaak": [
+   "dier",
+   2
+  ],
+  "piep": [
+   "grap",
+   1
+  ],
+  "ritsel": [
+   "natuur",
+   2
+  ],
+  "belletje": [
+   "ding",
+   1
+  ],
+  "fluitketel": [
+   "ding",
+   1
+  ],
+  "knars": [
+   "ding",
+   1
+  ],
+  "rommel": [
+   "natuur",
+   1
+  ],
+  "klop": [
+   "ding",
+   1
   ]
  },
  "sfeer": {
   "water": 15.0,
   "nacht": 16.0,
-  "wind": 13.0
+  "wind": 13.0,
+  "vuur": 15.0,
+  "sneeuw": 9.0,
+  "binnen": 11.0
  },
  "sfeer_db": -13.0
 }

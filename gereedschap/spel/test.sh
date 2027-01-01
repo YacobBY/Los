@@ -7,7 +7,7 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."; L=tmp/proef; mkdir -p $L
 [ -d spel/.godot ] || timeout 100 godot --headless --path spel --import > $L/import.log 2>&1
-draai() { local n="$1"; shift; timeout 45 godot --headless --path spel "$@" > $L/$n.log 2>&1; local c=$?; if grep -qE 'SCRIPT ERROR|Parse Error' $L/$n.log; then c=1; fi; [ $c = 0 ] && echo "goed  $n" || { echo "FOUT  $n"; grep -E -A2 'SCRIPT ERROR|MIS |GEEN OPNAME|VAST|LEESTEKST:' $L/$n.log | head -14; }; return $c; }
+draai() { local n="$1"; shift; timeout 45 godot --headless --path spel "$@" > $L/$n.log 2>&1; local c=$?; if grep -qE 'SCRIPT ERROR|Parse Error' $L/$n.log; then c=1; fi; [ $c = 0 ] && echo "goed  $n" || { echo "FOUT  $n"; grep -E -A2 'SCRIPT ERROR|MIS |GEEN OPNAME|GEEN GELUID|VAST|LEESTEKST:' $L/$n.log | head -14; }; return $c; }
 P=(); draai scripts --script res://tests/lees_alles.gd & P+=($!); draai leestekst --script res://tests/leestekst.gd & P+=($!)
 for n in $(ls spel/verhaal/hoofdstuk*.gd | grep -oE "[0-9]+"); do for h in goed stem stil vinger; do draai "$h-$n" --script res://tests/speel.gd -- $h $n & P+=($!); done; done
 f=0; for p in "${P[@]}"; do wait "$p" || f=1; done; [ $f = 0 ] && echo "ALLES GOED" || echo "ER IS IETS MIS"; exit $f

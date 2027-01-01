@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends SceneTree
-## Houdt alles wat een kind zelf leest tegen de regels van AVI-1 (Klanken.mis), en kijkt of alles wat klinkt ook een opname heeft.
+## Houdt alles wat een kind zelf leest tegen de regels van AVI-1 (Klanken.mis), en kijkt of alles wat klinkt ook een opname of een geluidje heeft.
 ##   godot --headless --path spel --script res://tests/leestekst.gd
 ## Leestekst staat in de hoofdstukjes als lees("..."), lees_bord("..."), kies(["...", "..."]) en wissel_letter(nr, "letter", ...).
 func _initialize() -> void:
@@ -43,5 +43,17 @@ func _initialize() -> void:
 			print("  GEEN OPNAME van de zin ", z)
 			fout += 1
 		if not genoemd.has(z): print("  (de zin '%s' klinkt nog nergens)" % z)
+	var lijst: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://geluid/lijst.json"))
+	for plek in DirAccess.get_directories_at("res://plekken"):
+		var wat: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://plekken/%s/plek.json" % plek))
+		if not lijst["sfeer"].has(wat.get("geluid", "")) or not FileAccess.file_exists("res://geluid/sfeer/%s.ogg" % wat.get("geluid", "")):
+			print("  GEEN GELUID  hoe %s klinkt: '%s'" % [plek, wat.get("geluid", "")])
+			fout += 1
+		wat.erase("geluid")
+		for m in RegEx.create_from_string("\"geluid\": ?\"([a-z_0-9]+)\"").search_all(JSON.stringify(wat)):
+			var n: String = load("res://kern/geluid.gd").OOK.get(m.get_string(1), m.get_string(1))
+			if not lijst["geluiden"].has(n) or not FileAccess.file_exists("res://geluid/%s.ogg" % (n if int(lijst["geluiden"][n][1]) == 1 else n + "_1")):
+				print("  GEEN GELUID '%s' op %s" % [n, plek])
+				fout += 1
 	print("LEESTEKST GOED" if fout == 0 else "LEESTEKST: %d dingen kloppen niet" % fout)
 	quit(mini(fout, 1))

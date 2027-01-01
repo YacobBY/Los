@@ -11,6 +11,10 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **De stemmen** | Humaneness Voice Large 1.7 van LAION, een vrij programma dat gemaakt is om te acteren. De eigenaar koos zelf Punt (stem H1) en Vos (een lieve opa met een krakende stem), 31 december 2026; VoxCPM2 en Canora vond hij robotisch. Elke zin heeft een eigen regie | `gereedschap/stem/regie.json` (hoe een zin gespeeld wordt), `wie.json` (welke stem), `keus.json` (welke poging), dan `spreek.py` |
 | **Hoe streng het oor is** | een woord telt als het oor het hoort, en anders bij de tweede keer lezen. Leest een kind *boom* waar *boot* staat, dan kan het zijn dat het oor dat goed vindt | `kern/regie.gd`, `lees_bord` |
 | **Kat wordt een mat** (eind van hoofdstukje 2) | het is een grapje dat alleen werkt als je leest, en het maakt nieuwsgierig. Kat slaapt niet en heeft geen pijn; Punt stelt gerust | vindt een kind het eng, dan wordt Das de mat: `hoofdstuk2.gd`, `_mat` |
+| **De eigen letter** (hoofdstukje 3) | met de inkt uit de pan schrijft het kind een hoofdletter die het zelf kiest: de eerste van zijn naam, of een mooie. Die hangt daarna boven het vuur, en blijft op het toestel | alleen `Staat.gegevens["eigen"]`; er wordt geen naam gevraagd of bewaard |
+| **De m zat al in je zak** (hoofdstukje 5) | het kind bewaarde hem in hoofdstukje 1, bij *boom*; nu past hij bij *maan*. Hij wordt dus niet gevangen maar gepakt | `vang(..., zak = true)` in `kern/regie.gd` |
+| **Het slot is een versje dat iedereen in slaap leest** | het past precies bij de klanken die een kind dan kent, en het is stil | de vier regels staan in `verhaal/hoofdstuk5.gd` |
+| **De plekken worden getekend in de Leesreeks** | daar tekenen we voor alle spellen tegelijk; `gereedschap/kunst/neem.py` haalt een plek hierheen | zelf tekenen kan ook, zoals `plas` en `weg` |
 | **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 
 ## Wat er nog niet zeker is

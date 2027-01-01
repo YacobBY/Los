@@ -11,7 +11,7 @@ import sys, os, re, json, glob, hashlib, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); WORTEL = os.path.abspath(HIER + "/../.."); STEM = WORTEL + "/spel/stem"; LOG = HIER + "/gesproken.json"; RUW = os.environ.get("RUW", WORTEL + "/tmp/stem-ruw")
 lees = lambda p, anders=None: json.load(open(p)) if os.path.exists(p) else anders
-WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op".split()
+WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe".split()
 LEES = "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
 def lang(t, f=1.0):
     """Zo lang duurt een stukje ongeveer: het programma wil het van tevoren weten."""
@@ -62,8 +62,10 @@ def kies(U):
     for n, u in U.items():
         R = [q for q in H.get(u["naam"], []) if q["merk"] == merk(u)]
         if not R: mis.append(n); continue
-        best = next((q for q in R if q["zaad"] == K.get(n)), None) or max(R, key=lambda q: cijfer(q, toon[u["ref"]])); w, sr = sf.read(best["pad"], dtype="float64")
-        if n.startswith("woord/"): w = laatste(w, sr)
+        R.sort(key=lambda q: (q["zaad"] != K.get(n), -cijfer(q, toon[u["ref"]]))); w = None
+        for best in R:                                       # de beste; bij een woord de beste waar een stilte voor zit, want daar knippen we
+            w, sr = sf.read(best["pad"], dtype="float64"); w = laatste(w, sr) if n.startswith("woord/") else w
+            if w is not None: break
         if w is None: print("KIJK", n, "geen stilte voor het woord"); continue
         ogg(even_hard(w, sr), sr, f"{STEM}/{n}.ogg")
         L[n] = {"merk": merk(u), "poging": best["zaad"], "gehoord": best["tekst"]} | ({"wer": best["wer"]} if best["wer"] else {}) | ({"mens": True} if n in K else {})
@@ -72,6 +74,7 @@ def kies(U):
     json.dump({k: L[k] for k in sorted(L) if k in U}, open(LOG, "w"), ensure_ascii=False, indent=0); print(len(U) - len(mis), "goed gezet;", len(mis), "nog in te spreken")
 def main():
     U = alles(); L = lees(LOG, {}); werk = [u for n, u in U.items() if L.get(n, {}).get("merk") != merk(u) or not os.path.exists(f"{STEM}/{n}.ogg")]
+    werk = [v for u in werk for v in (spellingen(u) if u["naam"].startswith("nl-") and re.search("[aeiouéj]r(?![aeiouéj])", u["tekst"]) else [u])]      # een nieuwe zin met een r na een klinker: meteen in alle spellingen
     if sys.argv[1:2] == ["over"]:
         H = [q for p in glob.glob(RUW + "/*/luister.json") for q in lees(p)]; al = lambda u: max([q["zaad"] for q in H if q["naam"] == u["naam"] and q["merk"] == merk(u)] or [0])
         werk += [u | {"zaden": [al(u) + i for i in range(1, 9)]} for n, u in U.items() if u not in werk and L[n].get("wer") and not L[n].get("mens")]

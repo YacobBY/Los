@@ -110,46 +110,20 @@ func _instappen() -> void:
 	_thuis = r.wereld.ding("bus")["s"].position
 	await r.loop("speler", "bij_bus")
 	if not r.op_plek(): return
-	await _spring("speler", _punt("raam") if waar == 0 else _punt("dak"), waar == 0)
+	await _stap_op("speler", _punt("raam") if waar == 0 else _punt("dak"), waar == 0)
 	await r.zeg("goede_plek" if waar == 0 else "hou_je_vast")
 	if not r.op_plek(): return
-	await _spring("das", _punt("raam2"), true)
+	await _stap_op("das", _punt("raam2"), true)
 	r.stap("weg")
 	r.hoor("toeter")
 	r.zeg("wacht_op_mij")
 	await _rijd(0.0, 260.0, 2.2)
 	await r.pauze(1.2)
 
-## Iemand springt de bus in of erop. In de bus zie je alleen zijn kop, voor het raam.
-func _spring(wie: String, naar: Vector2, binnen: bool) -> void:
-	var d: Node2D = r.wereld.dier(wie)
-	if d == null: return
-	r.hoor("boing")
-	if not Hoofd.rust:
-		var van: Vector2 = d.position
-		var t := d.create_tween()
-		t.tween_method(func(g: float) -> void: d.position = van.lerp(naar, g) - Vector2(0, sin(g * PI) * 30.0), 0.0, 1.0, 0.45)
-		await t.finished
-	if not r.op_plek(): return
-	var plaat := Platen.dier(d.plaat, "zit", 0)
-	var s := Sprite2D.new()
-	s.texture = plaat.tex
-	s.centered = false
-	s.z_index = r.wereld.ding("bus")["s"].z_index + 1
-	if binnen:                                               # alleen het bovenste stuk van het plaatje: kop en schouders
-		s.region_enabled = false
-		var a := AtlasTexture.new()
-		a.atlas = plaat.tex.atlas
-		a.region = Rect2(plaat.tex.region.position, Vector2(plaat.tex.region.size.x, minf(plaat.tex.region.size.y, float(p.get("raam_hoog", 16)))))
-		s.texture = a
-		s.offset = Vector2(-a.region.size.x * 0.5, -a.region.size.y + 9.0)      # hij kijkt naar buiten: zijn kin op de rand van het raam
-	else: s.offset = plaat.schuif
-	s.position = naar
-	r.wereld.toneel().add_child(s)
-	s.set_meta("wie", wie)
-	_mee.append(s)
-	r.wereld.haal_weg(wie)
-	r.hoor("plof")
+## In de bus zie je alleen iemands kop, voor het raam; erop zie je hem helemaal.
+func _stap_op(wie: String, naar: Vector2, binnen: bool) -> void:
+	var s := await r.spring_in(wie, naar, "bus", float(p.get("raam_hoog", 16)) if binnen else 0.0)
+	if s != null: _mee.append(s)
 
 ## De bus rijdt van `van` naar `tot` (kunstpixels opzij van waar hij staat), met wie erin zit.
 func _rijd(van: float, tot: float, s: float) -> void:

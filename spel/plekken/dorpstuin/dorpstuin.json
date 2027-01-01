@@ -1,0 +1,8 @@
+{
+ "uitleg": "Punten die hoofdstukje 4 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. in_doos = waar iemand zit die in de doos springt, doos_voor = de voorkant van de doos, die over hem heen gaat. haan = midden van de haan in de lucht. weg = wat er bij het begin nog niet staat.",
+ "geluid": "water",
+ "staan": {"vos": [80, 78, 0], "doos": [84, 36, 1]},
+ "weg": ["vos", "roos", "boem", "muts", "maan", "haan_lucht"],
+ "bord_vis": [137, 284], "bord_vos": [139, 284], "bord_doos": [229, 246], "bord_roos": [229, 246],
+ "in_doos": [228, 193], "doos_voor": [[190, 173], [202, 171], [231, 184], [254, 173], [264, 173], [264, 226], [190, 226]], "haan": [195, 50]
+}

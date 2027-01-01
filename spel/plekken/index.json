@@ -1,4 +1,7 @@
 {"plekken":{
+ "dashuis":{"naam":"Het huis van Das","gebied":"dorp","binnen":true,"maat":[270,360],"uitgangen":[],"avond":true,"voor":false,"dingen":true},
+ "dorpstuin":{"naam":"De tuin van Das","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
+ "nachtdak":{"naam":"Het dak","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":false,"voor":false,"dingen":true},
  "plas":{"naam":"De plas","gebied":"water","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
  "weg":{"naam":"De bushalte","gebied":"heuvels","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true}
 }}

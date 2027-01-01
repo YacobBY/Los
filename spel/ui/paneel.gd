@@ -39,6 +39,8 @@ func _init() -> void:
 	_ballon.add_child(_tekst)
 	_ballon.gui_input.connect(func(e: InputEvent) -> void: if Scherm.is_tik(e): getikt.emit("ballon"))
 	add_child(_ballon)
+	_ballon.resized.connect(queue_redraw)                        # het puntje hangt eronder
+	_tekst.minimum_size_changed.connect(func() -> void: _leg_ballon.call_deferred())      # een Label weet pas een beeld later hoe hoog zijn regels zijn; tot dan is de ballon veel te hoog
 	for q: Array in [[_terug, "terug"], [_oor, "oor"]]:
 		q[0].name = q[1]
 		q[0].theme_type_variation = "Rond"
@@ -65,11 +67,15 @@ func leg(maat: Vector2, lucht := 0.0) -> float:
 	_terug.size = Vector2(48, 48)
 	_oor.position = Vector2(size.x - 108, binnen - 54)
 	_oor.size = Vector2(48, 48)
-	_ballon.position = Vector2(98, 10)
-	_ballon.size = Vector2(size.x - 108, minf(binnen - 72.0, 104.0))
+	_leg_ballon()
 	_leg_kaarten()
 	queue_redraw()
 	return meer
+
+## Een lange zin maakt de ballon hoger dan hij hoort te zijn; bij de volgende zin begint hij dus weer klein.
+func _leg_ballon() -> void:
+	_ballon.position = Vector2(98, 10)
+	_ballon.size = Vector2(size.x - 108, minf(size.y - Hoofd.randen[3] - 72.0, 104.0))
 
 func _breed() -> float: return size.x - 20.0
 
@@ -79,6 +85,7 @@ func zeg(wie: String, gevoel: String, tekst: String) -> void:
 	_tekst.add_theme_font_size_override("font_size", 21)
 	_tekst.add_theme_color_override("font_color", Color(Stijl.INKT, 0.78))      # dit hoor je; wat je leest is groter en zwarter
 	_ballon.visible = kaarten.is_empty()
+	_leg_ballon()
 	queue_redraw()
 
 func stil() -> void:

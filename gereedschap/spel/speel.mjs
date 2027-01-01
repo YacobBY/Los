@@ -39,6 +39,7 @@ while (Date.now() - begin < max) {
   if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
   else if (w.soort === 'vang' && k['letter_' + w.wat]) await tik(k['letter_' + w.wat]);
   else if (w.soort === 'schrijf' && k.vlak && bezigMet !== r.stap + w.wat) { bezigMet = r.stap + w.wat; await schrijf(k.vlak, r.pen); await slaap(900); }
+  else if (w.soort === 'letter' && k.kies_m) { await tik(k.kies_m); await slaap(900); await tik(k.potlood); await slaap(500); }
   else if (['lees', 'kies'].includes(w.soort)) {
     if (oor === 'nep') await p.evaluate((kies) => window.nepOor.lees(kies ? window._lees : 1).catch(() => {}), w.soort === 'kies');
     else { const v = Object.entries(k).filter(([n]) => n.startsWith('blok:') || n.startsWith('woord:0:')).map(([, q]) => q); if (v.length) { await p.mouse.move(v[0][0] + 4, v[0][1] + v[0][3] / 2); await p.mouse.down(); for (const q of v) { await p.mouse.move(q[0] + q[2] / 2, q[1] + q[3] / 2, { steps: 6 }); await slaap(320); } await p.mouse.up(); } }
