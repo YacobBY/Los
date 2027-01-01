@@ -3029,8 +3029,9 @@
 },
 "woord/adder": {
 "merk": "be77f6686148",
-"poging": 123,
-"gehoord": "Daar staat Adder."
+"poging": "w-adder-02_6",
+"gehoord": "a ð ə r / Other.",
+"vast": "woordje.py"
 },
 "woord/ananas": {
 "merk": "3b42421adf99",
@@ -3250,9 +3251,9 @@
 },
 "woord/bord": {
 "merk": "969206c5326c",
-"poging": 422,
-"gehoord": "Daar staat Boreed.",
-"wer": 0.33
+"poging": "w-bord-04_5",
+"gehoord": "b uː r t / Bord",
+"vast": "woordje.py"
 },
 "woord/bos": {
 "merk": "020df802786c",
@@ -3291,8 +3292,9 @@
 },
 "woord/daar": {
 "merk": "b0e734628770",
-"poging": 2,
-"gehoord": "Daar staat daar."
+"poging": "w-daar-03_4",
+"gehoord": "d a r / Daar.",
+"vast": "woordje.py"
 },
 "woord/dag": {
 "merk": "33a843062d37",
@@ -3356,8 +3358,9 @@
 },
 "woord/deur": {
 "merk": "13d9c3b8054b",
-"poging": 21,
-"gehoord": "Daar staat DEUR."
+"poging": "w-deur-13_6",
+"gehoord": "d ø ʁ / Deur.",
+"vast": "woordje.py"
 },
 "woord/dijk": {
 "merk": "525ab4a7fd47",
@@ -3467,8 +3470,9 @@
 },
 "woord/emmer": {
 "merk": "4e968bb83e5e",
-"poging": 24,
-"gehoord": "Daar staat emmer."
+"poging": "w-emmer-02_4",
+"gehoord": "ɛ m ɚ / Emmer.",
+"vast": "woordje.py"
 },
 "woord/en": {
 "merk": "34752a7b7d06",
@@ -3568,8 +3572,9 @@
 },
 "woord/hamer": {
 "merk": "436fbb2ec832",
-"poging": 123,
-"gehoord": "Daar staat hamer."
+"poging": "w-hamer-12_1",
+"gehoord": "h a m ə r / Hammer!",
+"vast": "woordje.py"
 },
 "woord/hand": {
 "merk": "792aee442f50",
@@ -3679,13 +3684,15 @@
 },
 "woord/hoor": {
 "merk": "9bd4bc3a89f9",
-"poging": 3,
-"gehoord": "Daar staat, hoor..."
+"poging": "w-hoor-03_2",
+"gehoord": "h oː r / Hoor.",
+"vast": "woordje.py"
 },
 "woord/hoorn": {
 "merk": "d1e7c940920b",
-"poging": 122,
-"gehoord": "Daar staat hoorn!"
+"poging": "w-hoorn-15_2",
+"gehoord": "h oː r ə n / Horen!",
+"vast": "woordje.py"
 },
 "woord/hop": {
 "merk": "f87432ae0627",
@@ -3710,8 +3717,8 @@
 },
 "woord/hut": {
 "merk": "d230ca0d519a",
-"poging": "w-hut-10_5",
-"gehoord": "h ø t / Hüt.",
+"poging": "w-hut-10_7",
+"gehoord": "h ø t / HUT",
 "vast": "woordje.py"
 },
 "woord/ijs": {
@@ -3777,13 +3784,15 @@
 },
 "woord/kaars": {
 "merk": "386bf4b2ce76",
-"poging": 23,
-"gehoord": "Daar staat kaars."
+"poging": "w-kaars-00_3",
+"gehoord": "k ɑː s / Kaars!",
+"vast": "woordje.py"
 },
 "woord/kaart": {
 "merk": "8a038d38a5aa",
-"poging": 224,
-"gehoord": "Daar staat kaart."
+"poging": "w-kaart-14_6",
+"gehoord": "k a r t / Kaart.",
+"vast": "woordje.py"
 },
 "woord/kaas": {
 "merk": "912e2099482d",
@@ -3812,9 +3821,9 @@
 },
 "woord/kar": {
 "merk": "767495bf5065",
-"poging": 23,
-"gehoord": "Daar staat car.",
-"wer": 0.33
+"poging": "w-kar-15_2",
+"gehoord": "k a r / Kar.",
+"vast": "woordje.py"
 },
 "woord/kast": {
 "merk": "87fb5c71174d",
@@ -3986,13 +3995,15 @@
 },
 "woord/laars": {
 "merk": "d10dacf8a2f1",
-"poging": 323,
-"gehoord": "Daar staat laars."
+"poging": "w-laars-05_3",
+"gehoord": "l a r e s / La reis.",
+"vast": "woordje.py"
 },
 "woord/ladder": {
 "merk": "5e69933cc0a7",
-"poging": 24,
-"gehoord": "Daar staat ladder."
+"poging": "w-ladder-03_4",
+"gehoord": "l æ d ɚ / Ladder.",
+"vast": "woordje.py"
 },
 "woord/lak": {
 "merk": "7118a76b403f",
@@ -4365,8 +4376,9 @@
 },
 "woord/oor": {
 "merk": "cfe019b04e32",
-"poging": 23,
-"gehoord": "Daar staat oor..."
+"poging": "w-oor-03_6",
+"gehoord": "oː r / OOR",
+"vast": "woordje.py"
 },
 "woord/op": {
 "merk": "32be9324c915",
@@ -4385,8 +4397,9 @@
 },
 "woord/paard": {
 "merk": "348ead7ec81f",
-"poging": 24,
-"gehoord": "Daar staat paard."
+"poging": "w-paard-03_4",
+"gehoord": "p a t / Paard",
+"vast": "woordje.py"
 },
 "woord/paas": {
 "merk": "37af5c1bc3f8",
@@ -4425,8 +4438,9 @@
 },
 "woord/peer": {
 "merk": "46fc3b140767",
-"poging": 22,
-"gehoord": "Daar staat Peer."
+"poging": "w-peer-04_5",
+"gehoord": "p iː r / Pier.",
+"vast": "woordje.py"
 },
 "woord/pek": {
 "merk": "97367c11df48",
@@ -4777,8 +4791,9 @@
 },
 "woord/spoor": {
 "merk": "909f89fa548e",
-"poging": 224,
-"gehoord": "Daar staat spoor."
+"poging": "w-spoor-03_3",
+"gehoord": "s p oː r / Spoor.",
+"vast": "woordje.py"
 },
 "woord/staart": {
 "merk": "6aea51272638",
@@ -4797,8 +4812,9 @@
 },
 "woord/ster": {
 "merk": "f55bc36da030",
-"poging": 24,
-"gehoord": "Daar staat ster."
+"poging": "w-ster-03_2",
+"gehoord": "s t ɛ r p / Sterre...",
+"vast": "woordje.py"
 },
 "woord/stoel": {
 "merk": "3c4a45242335",
@@ -4837,8 +4853,9 @@
 },
 "woord/taart": {
 "merk": "d80b09fd18af",
-"poging": 223,
-"gehoord": "Daar staat taart."
+"poging": "w-taart-10_4",
+"gehoord": "t a t / Taart",
+"vast": "woordje.py"
 },
 "woord/tafel": {
 "merk": "755f1625e9e9",
@@ -5028,8 +5045,9 @@
 },
 "woord/vaar": {
 "merk": "b54ca4dcb7b1",
-"poging": 124,
-"gehoord": "Daar staat vaar."
+"poging": "w-vaar-03_4",
+"gehoord": "v a r / Waar...",
+"vast": "woordje.py"
 },
 "woord/vaas": {
 "merk": "4a2c206b41f0",
@@ -5063,8 +5081,9 @@
 },
 "woord/veer": {
 "merk": "a11b726051bd",
-"poging": 321,
-"gehoord": "Daar staat veer."
+"poging": "w-veer-03_4",
+"gehoord": "v eː r / Veer.",
+"vast": "woordje.py"
 },
 "woord/vel": {
 "merk": "32dce37472df",
@@ -5078,8 +5097,9 @@
 },
 "woord/ver": {
 "merk": "4a2a76e0c04b",
-"poging": 24,
-"gehoord": "Daar staat ver..."
+"poging": "w-ver-13_1",
+"gehoord": "v ɛ r / Ver...",
+"vast": "woordje.py"
 },
 "woord/vest": {
 "merk": "ffcc98f5b546",
@@ -5334,8 +5354,9 @@
 },
 "woord/wortel": {
 "merk": "6838c9316f32",
-"poging": 223,
-"gehoord": "Daar staat wortel."
+"poging": "w-wortel-10_2",
+"gehoord": "w uː t ə l / wortel",
+"vast": "woordje.py"
 },
 "woord/zaag": {
 "merk": "6bd9600db28d",
