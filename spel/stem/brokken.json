@@ -1,0 +1,67 @@
+{
+ "uitleg": "De stukken van de woorden van twee lettergrepen (verhaal 4): het bord zegt ze een voor een, met een boogje eronder (Klanken.GREPEN). Gemaakt met stemmen/brok.py van Vlot: die laat elk woord in een keer zeggen, met een stilte ertussen, en knipt het daar. gul, ful, mur, dur: zo klinkt het tweede stuk.",
+ "lettergrepen": {
+  "stem/woord": {
+   "egel": [
+    "Ee",
+    "gul"
+   ],
+   "tegel": [
+    "Tee",
+    "gul"
+   ],
+   "zegel": [
+    "Zee",
+    "gul"
+   ],
+   "kegel": [
+    "Kee",
+    "gul"
+   ],
+   "regel": [
+    "Ree",
+    "gul"
+   ],
+   "vlegel": [
+    "Vlee",
+    "gul"
+   ],
+   "vogel": [
+    "Voo",
+    "gul"
+   ],
+   "tafel": [
+    "Taa",
+    "ful"
+   ],
+   "wafel": [
+    "Waa",
+    "ful"
+   ],
+   "kamer": [
+    "Kaa",
+    "mur"
+   ],
+   "hamer": [
+    "Haa",
+    "mur"
+   ],
+   "adder": [
+    "Ad",
+    "dur"
+   ],
+   "ladder": [
+    "Lad",
+    "dur"
+   ],
+   "kermis": [
+    "Ker",
+    "mis"
+   ],
+   "echte": [
+    "Ech",
+    "tuh"
+   ]
+  }
+ }
+}

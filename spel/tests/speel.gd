@@ -99,8 +99,10 @@ func _speel(r: Node, oor: Node) -> void:
 					else: l.getikt.emit(l)
 		"schrijf": if r.vlak != null and is_instance_valid(r.vlak) and r.vlak._fase == "schrijft": _schrijf(r.vlak)
 		"letter": if r.rek != null and is_instance_valid(r.rek):
-			r.rek.kies("m")
-			r.rek.klaar()
+			if r.rek.mag_klaar and r._wacht["wat"].length() > 2: r.rek.af.emit()      # een eigen woord van drie letters
+			else:
+				r.rek.kies("m")
+				r.rek.klaar()
 		"lees", "kies":
 			for k in r.paneel.kaarten: if k.veegt: k.uitgeveegd.emit()
 			if r.bord != null and r.bord.veegt: r.bord.uitgeveegd.emit()

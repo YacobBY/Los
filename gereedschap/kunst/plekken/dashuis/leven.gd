@@ -37,7 +37,6 @@ static func klok(p := {}):
 			if d < 4.4: Vorm.bx(v, x, 6 + y, 4, 1, 1, 1, WIT[0] if d < 3.5 else Palet.GEEL[3])
 	Vorm.bx(v, 0, 6, 5, 1, 3, 1, OOG)
 	Vorm.bx(v, 0, 6, 5, 3 if k < 5 else 1, 1, 1, OOG)
-	for q in [[-7, 2], [7, 2], [-7, 9], [7, 9]]: Vorm.ell(v, q[0], q[1], 2, 1.5, 2.0, 1.2, Palet.LOOF[3], {"e": 2.0})
 	var open := k >= 2
 	Vorm.bx(v, -2, 13, 4, 5, 6, 1, Color("#54403E") if open else Palet.ROOD[2])
 	if open:

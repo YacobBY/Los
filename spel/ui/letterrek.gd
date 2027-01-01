@@ -6,9 +6,11 @@ extends Control
 ##   var q := LetterRek.new(); add_child(q); q.size = ...      q.geraakt.connect(func(k): ...)      q.gekozen.connect(func(k): ...)
 signal geraakt(letter: String)          ## klein geschreven: "m"
 signal gekozen(letter: String)
+signal af()                             ## het woord is klaar: het vinkje (alleen als mag_klaar)
 const ALLE := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 const PER_RIJ := 6
 var letter := ""
+var mag_klaar := false                   ## er staat al wat op het bordje: naast het potlood ligt dan een vinkje
 var _t := 0.0
 
 func _init() -> void:
@@ -22,7 +24,9 @@ func vak_van(k: String) -> Rect2:
 	var v := _vak(ALLE.find(k.to_upper()))
 	return Rect2(global_position + v.position, v.size)
 ## Het potlood ligt rechtsonder, waar de rij ophoudt (na de Z), over vier vakken.
-func _potlood() -> Rect2: return _vak(26).merge(_vak(29))
+func _potlood() -> Rect2: return _vak(26).merge(_vak(29 if not mag_klaar else 27))
+func _vinkje() -> Rect2: return _vak(28).merge(_vak(29))
+func vinkje() -> Rect2: return Rect2(global_position + _vinkje().position, _vinkje().size)
 func potlood() -> Rect2: return Rect2(global_position + _potlood().position, _potlood().size)
 
 func _gui_input(e: InputEvent) -> void:
@@ -30,6 +34,9 @@ func _gui_input(e: InputEvent) -> void:
 	accept_event()
 	var p: Vector2 = e.position
 	if letter != "" and _potlood().grow(3.0).has_point(p): return klaar()
+	if mag_klaar and _vinkje().grow(3.0).has_point(p):
+		af.emit()
+		return
 	for i in ALLE.length(): if _vak(i).grow(3.0).has_point(p): return kies(ALLE[i].to_lower())
 
 func kies(k: String) -> void:
@@ -61,6 +68,14 @@ func _draw() -> void:
 		draw_rect(Rect2(v.position + Vector2(0, v.size.y - 3.0), Vector2(v.size.x, 3.0)), Color("d9b985"))
 		var b := Stijl.LEES.get_string_size(ALLE[i], HORIZONTAL_ALIGNMENT_LEFT, -1, m).x
 		draw_string(Stijl.LEES, Vector2(v.get_center().x - b * 0.5, v.get_center().y + m * 0.35), ALLE[i], HORIZONTAL_ALIGNMENT_LEFT, -1, m, Stijl.INKT)
+	if mag_klaar:
+		var w := _vinkje()
+		var groen := StyleBoxFlat.new()
+		groen.bg_color = Color("6fb56a")
+		groen.set_corner_radius_all(10)
+		draw_style_box(groen, w.grow(-1.0))
+		var h := minf(w.size.y * 0.3, 15.0)
+		draw_polyline(PackedVector2Array([w.get_center() + Vector2(-h, 0), w.get_center() + Vector2(-h * 0.2, h * 0.8), w.get_center() + Vector2(h * 1.1, -h * 0.8)]), Color.WHITE, 5.0)
 	if letter == "": return
 	var p := _potlood()                                          # een knop met een potlood: daarmee ga je schrijven
 	var knop := StyleBoxFlat.new()

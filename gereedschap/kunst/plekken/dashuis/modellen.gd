@@ -427,29 +427,27 @@ static func deur(p := {}) -> Array:
 
 # ------------------------------------------------------------------ aan de muur en ertegenaan
 
-## Een rek met vijf lepels, van heel groot tot heel klein. beeld 1 en 2: ze zwaaien.
-static func lepels(p := {}) -> Array:
-	var v: Array = []
+## Een rek met vijf lepels, van heel groot tot heel klein, om en om van hout en van koper. Plat getekend, schuin mee met de muur. beeld 1 en 2: ze zwaaien.
+static func lepels(p := {}) -> Art.Plaat:
 	var b := int(p.get("beeld", 0))
-	Vorm.bx(v, -2, 22, 0, 18, 4, 1, HOUT[3])
-	Vorm.verf(v, -2, 15, 25, 25, 0, 0, HOUT[2])
-	Vorm.bx(v, -3, 26, 0, 20, 1, 3, HOUT[2])
+	var t := Penseel.new(56, 84)
+	const LANG := [39.0, 34.0, 29.0, 23.0, 17.0]
+	const BAK := [[5.8, 8.0], [4.6, 6.6], [4.2, 6.0], [3.5, 5.0], [2.7, 3.9]]
+	t.vh([[2, 3], [42, 23], [42, 29], [2, 9]], HOUT, {"toon": 3})
+	t.vh([[0, 1], [4, 0], [46, 21], [44, 24.5], [41, 24]], HOUT, {"toon": 1})
 	for i in 5:
-		var x: int = [0, 4, 8, 11, 14][i]
-		var lang: int = [20, 16, 15, 11, 9][i]
-		var r: float = [2.6, 1.9, 1.7, 1.4, 1.0][i]
-		var koper: bool = i in [1, 3]
-		var rij: Array = KOPER if koper else [HOUT[0], HOUT[1], HOUT[2], HOUT[3]]
-		var zwaai: int = 0 if b == 0 else ((1 if (i + b) % 2 else -1) if i < 4 else -1)
-		Vorm.bx(v, x, 23, 1, 1, 2, 1, IJZER[1])
-		for y in lang: Vorm.bx(v, x + (zwaai if y > lang / 2 else 0), 22 - y, 1, 1, 1, 1, rij[2])
-		var m := Vector2(x + zwaai * 1.5, 22 - lang - r)
-		for yy in range(-4, 5):
-			for xx in range(-4, 5):
-				var d := Vector2(xx / r, yy / (r * 1.25)).length()
-				if d > 1.08: continue
-				Vorm.bx(v, m.x + xx, roundi(m.y) + yy, 1, 1, 1, 1, rij[3] if d < 0.55 and r > 1.6 else rij[1])
-	return v
+		var haak := Vector2(7.5 + i * 7.7, 8.2 + i * 3.85)
+		var h := 0.0 if b == 0 else deg_to_rad((7.0 if (i + b) % 2 else -7.0) * (1.0 + i * 0.15))
+		var om := func(x: float, y: float) -> Vector2: return haak + Vector2(x, y).rotated(h)
+		var rij: Array = KOPER if i % 2 else HOUT
+		var eind: Vector2 = om.call(0, LANG[i])
+		var bak: Vector2 = om.call(0, LANG[i] + BAK[i][1] * 0.8)
+		t.st([[haak.x, haak.y - 1], [eind.x, eind.y]], 2.5 if i < 3 else 2.0, rij, {"toon": 2})
+		t.ov(bak.x, bak.y, BAK[i][0], BAK[i][1], rij, {"hoek": rad_to_deg(h), "toon": 1})
+		t.ov(bak.x - 0.4, bak.y + 0.3, BAK[i][0] * 0.66, BAK[i][1] * 0.68, rij, {"hoek": rad_to_deg(h), "toon": 3 if i % 2 == 0 else 2, "lijn": false, "glad": true})
+		t.ov(bak.x + BAK[i][0] * 0.16, bak.y + BAK[i][1] * 0.22, BAK[i][0] * 0.36, BAK[i][1] * 0.36, rij, {"hoek": rad_to_deg(h), "toon": 2 if i % 2 == 0 else 1, "lijn": false, "glad": true})
+		t.bk(haak.x - 1.5, haak.y - 3, haak.x + 1.5, haak.y, IJZER, {"toon": 1})
+	return Art.Plaat.new(t.klaar(), -6, -52)
 
 ## De toog onder het raam: een blad met een spoelbak, een gordijntje van geruite stof ervoor, en wat er zoal op blijft staan. beeld: het gordijntje (zie leven.gd, muis).
 static func toog(_p := {}) -> Array:
@@ -473,10 +471,10 @@ static func toog(_p := {}) -> Array:
 		for z in range(2, 10):
 			var rand := x in [2, 13] or z in [2, 9]
 			v.append({"x": x, "y": 18 if rand else 17, "z": z, "k": Palet.WITHOUT[0] if rand else (Palet.WATER[2] if (x + z) % 5 else Palet.WATER[1])})
-	Vorm.bx(v, 7, 18, 1, 2, 8, 1, KOPER[2])
-	Vorm.bx(v, 7, 25, 2, 2, 1, 4, KOPER[1])
-	Vorm.bx(v, 7, 23, 5, 2, 2, 1, KOPER[2])
-	Vorm.bx(v, 5, 21, 1, 6, 1, 1, KOPER[1])
+	Vorm.bx(v, 7, 18, 1, 1, 8, 1, KOPER[2])
+	Vorm.bx(v, 7, 25, 1, 1, 1, 5, KOPER[1])
+	Vorm.bx(v, 7, 23, 5, 1, 2, 1, KOPER[2])
+	for q in [[5, Palet.ROOD[2]], [9, Palet.BLAUW[3]]]: Vorm.bx(v, q[0], 18, 1, 1, 2, 1, q[1])
 	# een stapel kommen, en een pot met een plantje
 	for i in 3:
 		Vorm.cil(v, 18, 18 + i * 2, 5, 3.0, 1, Palet.WITHOUT[2])
@@ -580,27 +578,33 @@ static func ton(p := {}) -> Array:
 			Vorm.bx(v, q[0] + 3, y + 2, q[1] + 3, 1, 1, 1, OOG)
 	return v
 
-## Bosjes die boven het raam aan de balk te drogen hangen: uien, lavendel, groen blad en een koperen pannetje.
-static func bosjes(_p := {}) -> Array:
-	var v: Array = []
-	for i in 4:
-		var x := i * 7
-		Vorm.bx(v, x, -1, 1, 1, 2, 1, HOUT[1])
-		match i:
-			0:
-				for q in [[-1, -4], [1, -4], [-2, -7], [1, -7], [0, -10]]: Vorm.ell(v, x + q[0], q[1], 2, 1.6, 1.8, 1.4, Palet.HERFST[1] if (q[0] + q[1]) % 2 else Palet.HERFST[2], {"e": 2.0})
-			1:
-				for j in 4:
-					Vorm.tak(v, Vector3(x, -1, 2), Vector3(x - 2 + j * 1.3, -6, 2), 0.2, Palet.GRAS[5])
-					Vorm.tak(v, Vector3(x - 2 + j * 1.3, -6, 2), Vector3(x - 2.6 + j * 1.7, -9 - (j % 2), 2), 0.4, Palet.LILA[3 if j % 2 else 2])
-				Vorm.bx(v, x - 1, -3, 3, 3, 1, 1, Palet.WITHOUT[1])
-			2:
-				for yy in range(-4, 5):
-					for xx in range(-4, 5):
-						var d := Vector2(xx, yy).length()
-						if d < 3.9: Vorm.bx(v, x + xx, -8 + yy, 1, 1, 1, 2 if d > 2.6 else 1, KOPER[1] if d > 2.6 or xx > yy else KOPER[2])
-				Vorm.bx(v, x, -4, 1, 1, 3, 1, IJZER[2])
-			3:
-				Vorm.loof(v, x, -6, 2, 2.8, 4.2, 1.8, Palet.WILG, {"zaad": 4, "ruw": 0.8})
-				Vorm.bx(v, x - 1, -2, 2, 3, 1, 1, Palet.ROOD[2])
-	return v
+## Wat er boven het raam aan de balk te drogen hangt, plat getekend en schuin mee met de muur: een streng uien, een bos lavendel, een koperen pannetje en een takje laurier.
+static func bosjes(_p := {}) -> Art.Plaat:
+	var t := Penseel.new(72, 62)
+	const UI := [Color("#FCE2AE"), Color("#F3BE78"), Color("#E29F58"), Color("#C37F45"), Color("#9C6238")]
+	t.st([[8, 0], [8, 24]], 1.4, HOUT, {"toon": 2})                         # uien
+	for q in [[4.5, 9], [11, 11], [4, 16.5], [11.5, 18.5], [7.5, 24]]:
+		t.ov(q[0], q[1], 4.2, 3.9, UI, {"bol": true, "toon": 1})
+		t.stip([[int(q[0]), int(q[1]) - 4], [int(q[0]), int(q[1]) - 5]], UI[3])
+	var x := 25.0                                                           # lavendel
+	var y := 8.0
+	t.st([[x, y], [x, y + 5]], 1.3, HOUT, {"toon": 2})
+	for i in 5:
+		var d := (i - 2) * 1.0
+		t.st([[x + d * 0.5, y + 5], [x + d * 2.1, y + 14]], 1.2, Palet.GRAS, {"toon": 5, "lijn": false})
+		for j in 4: t.ov(x + d * (2.1 + j * 0.42), y + 14 + j * 2.0 + absf(d) * -0.6, 1.5, 1.4, Palet.LILA, {"toon": 2 + (i + j) % 2, "lijn": false})
+	t.bk(x - 2.5, y + 5, x + 2.5, y + 8, Palet.PLEISTER, {"toon": 1})
+	x = 41.0                                                                # een pannetje
+	y = 16.0
+	t.st([[x, y], [x, y + 12]], 2.0, IJZER, {"toon": 2})
+	t.ov(x, y + 17, 7.6, 7.2, KOPER, {"toon": 1})
+	t.ov(x, y + 17, 5.4, 5.0, KOPER, {"toon": 2, "lijn": false, "glad": true})
+	t.ring(x, y + 17, 4.6, 4.2, 1.2, KOPER, {"van": -80, "tot": 10, "toon": 0, "lijn": false, "glad": true})
+	x = 58.0                                                                # laurier
+	y = 24.0
+	t.st([[x, y], [x, y + 20]], 1.4, Palet.GRAS, {"toon": 5})
+	for i in 5:
+		for kant in [-1.0, 1.0]: t.ov(x + kant * 3.4, y + 5 + i * 3.6 + (1.2 if kant > 0 else 0.0), 3.7, 1.8, Palet.LOOF, {"hoek": kant * 32.0, "toon": 3 if (i + int(kant > 0)) % 2 else 2, "lijn": false})
+	t.ov(x, y + 24, 1.9, 3.2, Palet.LOOF, {"toon": 2, "lijn": false})
+	t.bk(x - 2, y + 1, x + 2, y + 3.4, Palet.ROOD, {"toon": 2})
+	return Art.Plaat.new(t.klaar(), -6, 0)

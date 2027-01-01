@@ -12,6 +12,7 @@ static func gloei() -> Dictionary:
 	return uit
 
 static func minder(plek, hoeveel := 250) -> void:
+	if plek.avond: return                                            # de tweede keer bakken is alleen voor avond.png: de losse platen komen uit de eerste
 	var gloei := gloei()
 	var tel := {}
 	var namen: Array = plek.platen.keys()

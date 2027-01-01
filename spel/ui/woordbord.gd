@@ -28,6 +28,19 @@ var woord := ""
 var klanken := PackedStringArray()
 var stand: Array[String] = []           ## per blokje: "vast", "los", "gat" of "goud"
 var aan := -1
+var aan_tot := -1                       ## tot en met dit blokje is het licht: een stuk van een lang woord (e - gel)
+var plakt := false                      ## en deze plakt: met een tik krijg je hem er niet af (een zegel)
+var _trek := 0.0                        ## zo ver rekt hij nu uit
+func trek() -> void:
+	if Hoofd.rust: return
+	var t := create_tween()
+	t.tween_method(func(w: float) -> void:
+		_trek = w
+		queue_redraw(), 0.0, 1.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(w: float) -> void:
+		_trek = w
+		queue_redraw(), 1.0, 0.0, 0.16).set_trans(Tween.TRANS_BACK)
+var hurkt := -1                         ## deze letter sprong ervoor en hoort er niet: hij zit gehurkt en wiebelt (Regie.tik_eraf)
 var gelezen := false:
 	set(w):
 		gelezen = w
@@ -73,6 +86,9 @@ func zet(woord_: String) -> void:
 		stand.append("vast")
 		_hup.append(0.0)
 	aan = -1
+	aan_tot = -1
+	hurkt = -1
+	plakt = false
 	gelezen = false
 	wijs = 0.0
 	spleet = -1
@@ -119,7 +135,7 @@ func _blokken() -> Array[Rect2]:
 	som += tussen * (klanken.size() - 1)
 	var x := (size.x - som) * 0.5
 	var hoog := m * 1.22
-	var y := (size.y - hoog) * 0.5 + 3.0
+	var y := (size.y - hoog) * 0.5 + (3.0 if not Klanken.GREPEN.has(woord) else -m * 0.08)      # onder een lang woord komen nog boogjes
 	if blad:                                                     # "een" en dan de blokjes, samen in het midden van de bovenste regel
 		x = (size.x - som - _voor_breed(m)) * 0.5 + _voor_breed(m)
 		y = size.y * 0.5 - hoog - 1.0
@@ -154,12 +170,45 @@ func vak(i: int) -> Rect2:
 	var r := _blokken()[i]
 	return get_global_transform() * r
 
-func licht_op(i: int) -> void:
+func licht_op(i: int, tot := -1) -> void:
 	aan = i
-	if i >= 0 and i < _hup.size() and not Hoofd.rust:
+	aan_tot = tot if i >= 0 else -1
+	for n in range(i, maxi(i, tot) + 1):
+		if n < 0 or n >= _hup.size() or Hoofd.rust: continue
 		var t := create_tween()
-		t.tween_method(_zet_hup.bind(i), 0.0, 1.0, 0.1)
-		t.tween_method(_zet_hup.bind(i), 1.0, 0.0, 0.16)
+		t.tween_method(_zet_hup.bind(n), 0.0, 1.0, 0.1)
+		t.tween_method(_zet_hup.bind(n), 1.0, 0.0, 0.16)
+	queue_redraw()
+
+## Er komt een letter bij, vooraan (of op plaats `i`): de blokjes schuiven op, en daar zit hij, gehurkt.
+func erbij(i: int, klank: String) -> void:
+	klanken.insert(i, klank)
+	stand.insert(i, "los")
+	_hup.insert(i, 0.0)
+	woord = "".join(klanken)
+	hurkt = i
+	_anders()
+## En hij springt er weer af: het lege vak wordt smal, tot het er niet meer is.
+func eraf(i: int) -> void:
+	hurkt = -1
+	klanken[i] = ""
+	stand[i] = "gat"
+	if not Hoofd.rust:
+		var t := create_tween()
+		t.tween_property(self, "_gat", 0.0, 0.35).from(0.7).set_trans(Tween.TRANS_QUAD)
+		await t.finished
+	if i >= klanken.size(): return
+	klanken.remove_at(i)
+	stand.remove_at(i)
+	_hup.remove_at(i)
+	_gat = 1.0
+	woord = "".join(klanken)
+	_anders()
+func _anders() -> void:
+	aan = -1
+	aan_tot = -1
+	gelezen = false
+	wijs = 0.0
 	queue_redraw()
 func _zet_hup(w: float, i: int) -> void:
 	if i < _hup.size(): _hup[i] = w
@@ -373,8 +422,16 @@ func _teken_blokken() -> void:
 			var bb := Stijl.LEES.get_string_size(dik_klank, HORIZONTAL_ALIGNMENT_LEFT, -1, m).x
 			draw_string(Stijl.LEES, Vector2(w.end.x - bb - m * 0.06, w.position.y + w.size.y * 0.5 + m * 0.26), dik_klank, HORIZONTAL_ALIGNMENT_LEFT, -1, m, Color(Stijl.INKT, 0.75))
 			if not Hoofd.rust: v.position += Vector2(sin(_t * 11.0) * 1.8, 0)
-		if stand[i] == "los" and not Hoofd.rust: v.position += Vector2(sin(_t * 9.0) * 2.5, -4.0 + sin(_t * 7.0) * 2.0)
-		var licht := i == aan
+		if i == hurkt:                                           # hij zakt door zijn poten, en wiebelt met zijn achterste
+			var zak := 0.10 + 0.05 * sin(_t * 6.0) if not Hoofd.rust else 0.1
+			v = Rect2(v.position.x + (sin(_t * 12.0) * 2.2 if not Hoofd.rust else 0.0), v.position.y + v.size.y * zak, v.size.x, v.size.y * (1.0 - zak))
+			if _trek > 0.0:                                          # hij springt omhoog, en er rekt een draad lijm uit
+				var onder := Vector2(v.get_center().x, v.end.y)
+				v.position -= Vector2(14, 40) * _trek
+				draw_line(onder, Vector2(v.get_center().x, v.end.y - 4.0), Color("fffdf4"), 9.0 - 5.0 * _trek)
+				draw_circle(onder, 7.0, Color("fffdf4"))
+		elif stand[i] == "los" and not Hoofd.rust: v.position += Vector2(sin(_t * 9.0) * 2.5, -4.0 + sin(_t * 7.0) * 2.0)
+		var licht := i == aan or i > aan and i <= aan_tot
 		draw_rect(v.grow(p), HOUT_DIEP)
 		draw_rect(v, BLOK_AAN if licht else BLOK)
 		draw_rect(Rect2(v.position + Vector2(0, v.size.y - p * 2.0), Vector2(v.size.x, p * 2.0)), Color("d9b985"))
@@ -389,6 +446,25 @@ func _teken_blokken() -> void:
 		draw_set_transform(Vector2(v.get_center().x, v.position.y + v.size.y * 0.5 + m * 0.26), 0.0, Vector2(maxf(0.05, knijp) * maat_, maat_))
 		draw_string(f, Vector2(-b2 * 0.5 / maat_, 0), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, m, kleur)
 		draw_set_transform(Vector2.ZERO)
+		if i == hurkt: for k: float in [-1.0, 1.0]:              # en hij heeft ogen, net als de letters die rondspringen
+			var c := Vector2(v.get_center().x + k * v.size.x * 0.22, v.position.y)
+			draw_circle(c, m * 0.15, HOUT_DIEP)
+			draw_circle(c, m * 0.12, Color.WHITE)
+			draw_circle(c + Vector2(m * 0.04, 0), m * 0.06, Stijl.INKT)
+	_teken_boogjes(b, m)
+
+## Onder een lang woord staat een boogje per stuk: e - gel. Zo ziet een kind waar het mag knippen.
+func _teken_boogjes(b: Array[Rect2], m: int) -> void:
+	if not Klanken.GREPEN.has(woord) or "gat" in stand or hurkt >= 0 or blad: return
+	var i := 0
+	for n: int in Klanken.GREPEN[woord]:
+		var links := b[i].position.x + 2.0
+		var rechts := b[i + n - 1].end.x - 2.0
+		var y := b[i].end.y + m * 0.06
+		var l := PackedVector2Array()
+		for q in 9: l.append(Vector2(lerpf(links, rechts, q / 8.0), y + sin(q / 8.0 * PI) * m * 0.13))
+		draw_polyline(l, HOUT_DIEP, maxf(2.0, m * 0.045))
+		i += n
 
 func _stippel(r: Rect2, kleur: Color, sterk: float) -> void:
 	var hoeken := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]

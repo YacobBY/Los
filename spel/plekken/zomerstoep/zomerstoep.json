@@ -1,0 +1,6 @@
+{
+ "uitleg": "Punten die hoofdstukje 16 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). tegel = waar Punt als tegel tussen de andere tegels ligt. bord = het midden van het kleine bordje. stenen = de andere tegels: een tik, en ze zeggen tik.",
+ "geluid": "straat", "grond": "steen",
+ "tegel": [97, 252, 76, 60], "bord": [104, 326], "vos": [192, 280], "erop": [132, 292], "speler": [62, 330], "zegel": [135, 232],
+ "stenen": [[86, 230], [135, 230], [184, 230], [51, 253], [219, 253], [70, 283], [200, 283], [20, 323], [173, 323]]
+}

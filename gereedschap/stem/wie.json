@@ -56,5 +56,12 @@
   "toon": "extremely deep, soft bass voice",
   "voorlopig": "1 januari 2027, luiaard-1 uit Vlot: nog niet door de eigenaar gekozen",
   "wie": "A very large, sleepy man with an extremely deep, soft, rumbling bass voice, playing a sloth in an audio drama for children. Endlessly slow, warm, half asleep, long pauses, completely honest. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays low the whole time, never high, never shrill. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
+ },
+ "slak": {
+  "voorbeeld": "ankers/slak.flac",
+  "cfg": 1.9,
+  "toon": "nasal, dry, slightly high male voice",
+  "voorlopig": "1 januari 2027, krul-3 uit Vlot (Krul uit Hup): nog niet door de eigenaar gekozen",
+  "wie": "A droll man of about forty with a dry, nasal, rather high, pinched voice and a lazy drawl, playing a snail in a comic audio play for young children. Slow, deadpan, never surprised by anything, secretly very kind. He keeps his own voice from the reference the whole time, also when he is sad or excited. The voice stays high and light the whole time. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
  }
 }

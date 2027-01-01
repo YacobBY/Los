@@ -347,6 +347,30 @@
   "snuif": [
    "dier",
    1
+  ],
+  "sis": [
+   "ding",
+   1
+  ],
+  "orgel": [
+   "ding",
+   1
+  ],
+  "trompet": [
+   "ding",
+   1
+  ],
+  "ratel": [
+   "grap",
+   1
+  ],
+  "letter_au": [
+   "dier",
+   4
+  ],
+  "tjilp": [
+   "dier",
+   2
   ]
  },
  "sfeer": {
@@ -357,7 +381,11 @@
   "sneeuw": 9.0,
   "binnen": 11.0,
   "windgat": 6.0,
-  "tikken": 4.0
+  "tikken": 4.0,
+  "straat": 17.0,
+  "beek": 15.0,
+  "kermis_ver": 17.0,
+  "krekels": 16.0
  },
  "sfeer_db": -13.0
 }

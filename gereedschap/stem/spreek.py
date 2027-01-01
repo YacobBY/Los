@@ -11,7 +11,7 @@ import sys, os, re, json, glob, hashlib, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); WORTEL = os.path.abspath(HIER + "/../.."); STEM = WORTEL + "/spel/stem"; LOG = HIER + "/gesproken.json"; RUW = os.environ.get("RUW", WORTEL + "/tmp/stem-ruw")
 lees = lambda p, anders=None: json.load(open(p)) if os.path.exists(p) else anders
-WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest mest kip ei bak klein boem bloem ruikt punt kast kwast maakt streep deur geel groen wie blaast daar spook zegt au spoor trein stopt kijk kist hoor wel wind kind hij lees fijn heel rind mind pind zind je".split()
+WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest mest kip ei bak klein boem bloem ruikt punt kast kwast maakt streep deur geel groen wie blaast daar spook zegt au spoor trein stopt kijk kist hoor wel wind kind hij lees fijn heel rind mind pind zind je plakt niet vlug naar kermis wij gaan langs slaat kamer aai en rij nu weer echte egel jij bent fles gaat voor jou".split()
 LEES = "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
 def lang(t, f=1.0):
     """Zo lang duurt een stukje ongeveer: het programma wil het van tevoren weten."""
@@ -75,7 +75,7 @@ def kies(U):
         ogg(even_hard(w, sr), sr, f"{STEM}/{n}.ogg")
         L[n] = {"merk": merk(u), "poging": best["zaad"], "gehoord": best["tekst"]} | ({"wer": best["wer"]} if best["wer"] else {}) | ({"mens": True} if n in K else {})
         if best["wer"]: print("KIJK", n, "|", best["doel"], "|", best["tekst"])
-    [os.remove(p) for m in ("nl", "woord") for p in glob.glob(f"{STEM}/{m}/*.ogg") if f"{m}/{os.path.basename(p)[:-4]}" not in U and os.path.basename(p)[:-4] not in lees(WORTEL + "/spel/verhaal/zinnen.json")["zinnen"]]      # weg met wat niemand meer zegt
+    [os.remove(p) for m in ("nl", "woord") for p in glob.glob(f"{STEM}/{m}/*.ogg") if f"{m}/{os.path.basename(p)[:-4]}" not in U and not re.search(r"_\d$", os.path.basename(p)[:-4]) and os.path.basename(p)[:-4] not in lees(WORTEL + "/spel/verhaal/zinnen.json")["zinnen"]]      # weg met wat niemand meer zegt
     json.dump({k: L[k] for k in sorted(L) if k in U}, open(LOG, "w"), ensure_ascii=False, indent=0); print(len(U) - len(mis), "goed gezet;", len(mis), "nog in te spreken")
 def main():
     U = alles(); L = lees(LOG, {}); werk = [u for n, u in U.items() if L.get(n, {}).get("merk") != merk(u) or not os.path.exists(f"{STEM}/{n}.ogg")]

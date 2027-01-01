@@ -18,16 +18,16 @@ func gegevens() -> Dictionary:
 		"staan": {"speler": [100, 84, 2], "maatje": [106, 62, 3], "das": [46, 36, 0], "mat": [75, 15, 3], "vos": [98, 32, 3]},
 		"uitgangen": [{"id": "deur", "naar": "dorpstuin", "vlak": [226, 145, 36, 86], "loop": [75, 15], "richting": "deur"}],
 		"grapjes": [
-			{"id": "lepels", "ding": "lepels", "geluid": "belletje", "doet": b_("lepels", [[1, 150], [2, 150], [1, 170], [2, 200], [1, 240], [0, 100]]) + [{"deeltjes": "noot"}]},
-			{"id": "klok", "ding": "klok", "geluid": "koekoek", "doet": b_("klok", [[2, 700], [3, 900], [2, 300], [0, 100]]),
+			{"id": "lepels", "ding": "lepels", "vlak": [180, 96, 38, 60], "geluid": "belletje", "doet": b_("lepels", [[1, 150], [2, 150], [1, 170], [2, 200], [1, 240], [0, 100]]) + [{"deeltjes": "noot"}]},
+			{"id": "klok", "ding": "klok", "vlak": [223, 70, 42, 70], "geluid": "koekoek", "doet": b_("klok", [[2, 700], [3, 900], [2, 300], [0, 100]]),
 				"derde": [{"geluid": "koekoek"}] + b_("klok", [[2, 500], [3, 900], [4, 1100], [5, 1600], [4, 700], [3, 500], [2, 300], [0, 100]])},
 			{"id": "laarzen", "ding": "laarzen", "geluid": "kwaak", "doet": b_("laarzen", [[1, 420], [2, 400], [3, 360], [2, 200], [3, 420], [2, 260], [1, 240], [0, 100]]),
 				"derde": b_("laarzen", [[1, 260], [2, 260]]) + [{"geluid": "boing"}] + b_("laarzen", [[4, 420], [2, 300], [3, 600], [1, 260], [0, 100]])},
-			{"id": "gordijn", "ding": "gordijn", "geluid": "piep", "doet": b_("gordijn", [[1, 500], [2, 420], [3, 260], [2, 200], [3, 260], [2, 380], [1, 260], [0, 100]])},
+			{"id": "gordijn", "ding": "gordijn", "vlak": [132, 160, 38, 46], "geluid": "piep", "doet": b_("gordijn", [[1, 500], [2, 420], [3, 260], [2, 200], [3, 260], [2, 380], [1, 260], [0, 100]])},
 			{"id": "ketel", "ding": "ketel", "geluid": "fluitketel", "doet": b_("ketel", [[1, 140], [2, 140], [1, 140], [2, 140], [1, 140], [2, 180], [0, 100]])},
 			{"id": "mand", "ding": "mand", "geluid": "ritsel", "doet": b_("mand", [[1, 500], [2, 800], [1, 260], [0, 100]]),
 				"derde": b_("mand", [[1, 400], [2, 500], [3, 1300], [2, 400], [1, 240], [0, 100]])},
-			{"id": "ton", "ding": "ton", "geluid": "boing", "doet": b_("ton", [[1, 140], [2, 700], [1, 160], [0, 100]])}],
+			{"id": "ton", "ding": "ton", "vlak": [175, 162, 42, 60], "geluid": "boing", "doet": b_("ton", [[1, 140], [2, 700], [1, 160], [0, 100]])}],
 		"verstop": [
 			{"id": "bij_haard", "x": 30, "z": 44, "y": 0, "achter": ""},
 			{"id": "onder_tafel", "x": 68, "z": 82, "y": 0, "achter": ""},
@@ -64,8 +64,8 @@ func bouw() -> void:
 	zet("toog", 21, 1, {"los": false})
 	ding("gordijn", "gordijntje", 37, 10, 4, {"als": "gordijn", "y": 1, "d": 12, "lus": false, "blok": false, "schaduw": false})
 	ding("lepels", "lepels", 51, 1, 3, {"y": 25, "ver": true, "lus": false})
-	zet("bosjes", 25, 1, {"y": 65, "ver": true})
-	ding("klok", "klok", DEUR + 9, 1, 2, {"y": 52, "ver": true, "ms": 620})
+	zet("bosjes", 23, 1, {"y": 64, "ver": true})
+	ding("klok", "klok", DEUR + 10, 1, 2, {"y": 52, "ver": true, "ms": 620})
 	for i in [2, 3, 4, 5]: beeldje("klok#%d" % i, "klok", {"beeld": i})
 	ding("deur", "deur", DEUR, 0, 1, {"d": 1, "als": "deur", "blok": false, "schaduw": false})
 	platen["deur#dicht"] = platen["deur#0"]

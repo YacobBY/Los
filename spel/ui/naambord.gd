@@ -8,6 +8,8 @@ var woord := ""
 var _t := randf() * 6.0
 var _schud := 0.0
 var spat := -1                          ## op deze letter zit een spat soep: dan zie je dat de letters van plaats ruilen, ook al staat er weer hetzelfde
+var volgt: Node2D                      ## om de nek van dit dier: loopt het weg, dan gaat het bordje mee ...
+var af := Vector2.ZERO                 ## ... zo ver van zijn voet
 var op_zijn_kop := 0.0                  ## zo ver gedraaid (PI = helemaal op zijn kop): zo houdt iemand het vast die nog niet kan lezen
 var rol := 0.0:                         ## 0 tot 1: de letters rollen over elkaar heen, de laatste komt vooraan en de eerste achteraan
 	set(w):
@@ -27,6 +29,7 @@ func schud() -> void: _schud = 1.0
 func breed() -> float: return Stijl.LEES_VET.get_string_size(woord, HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT).x + 10.0
 func vlak() -> Rect2: return Rect2(position - Vector2(breed() * 0.5, 9), Vector2(breed(), 18))
 func _process(delta: float) -> void:
+	if volgt != null and is_instance_valid(volgt): position = (volgt.voet() + af).round()
 	_t += delta
 	_schud = maxf(0.0, _schud - delta)
 	rotation = op_zijn_kop if Hoofd.rust else op_zijn_kop + sin(_t * 1.6) * 0.03 + sin(_t * 30.0) * 0.12 * _schud

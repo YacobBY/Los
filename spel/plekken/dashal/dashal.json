@@ -1,0 +1,5 @@
+{
+ "uitleg": "Punten die het eind van hoofdstukje 17 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360): bij Das voor de deur, in de nacht.",
+ "geluid": "krekels", "grond": "gras",
+ "das": [89, 268], "das_stoep": [104, 284], "slak": [146, 300], "speler": [186, 322], "punt": [132, 322], "bord": [132, 342]
+}

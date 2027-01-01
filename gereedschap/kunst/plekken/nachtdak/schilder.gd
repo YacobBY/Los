@@ -150,6 +150,7 @@ static func _dorp(img: Image) -> void:
 	_toren(img)
 	_huis(img, 176, 30, 252, 18, a, e, [[12, 250, 6, 7]])
 	_huis(img, 200, 28, 260, 14, c, d, [[6, 261, 5, 6], [17, 261, 5, 6]])
+	_huis(img, 246, 34, 256, 15, a, d, [[14, 256, 6, 7]])
 	# schoorstenen
 	for q in [[90, 238, 5, 10], [194, 234, 5, 10], [10, 224, 6, 11], [160, 240, 5, 8]]: for y in q[3]: for x in q[2]: _mengkleur(img, int(q[0]) + x, int(q[1]) + y, Color("#6E5B80") if x == int(q[2]) - 1 or y == 0 else Color("#4C4169"))
 

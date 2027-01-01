@@ -27,7 +27,7 @@ func gegevens() -> Dictionary:
 			{"id": "raam", "ding": "raam", "geluid": "klop", "doet": b_("raam", [[1, 600], [3, 500], [1, 260], [2, 1300], [0, 100]])},
 			{"id": "ster", "ding": "ster", "vlak": [20, 30, 78, 52], "geluid": "glinster", "doet": b_("ster", [[1, 90], [2, 90], [3, 100], [4, 120], [5, 900], [0, 100]])},
 			{"id": "dakpan", "ding": "dakpan", "vlak": [96, 312, 44, 44], "geluid": "klik", "doet": b_("dakpan", [[1, 700], [2, 600], [3, 300], [2, 220], [3, 300], [1, 300], [0, 100]])},
-			{"id": "rook", "ding": "rook", "vlak": [52, 88, 40, 62], "geluid": "poef", "doet": [{"beeld": "rook#kring", "ms": 900}, {"beeld": "rook#0", "ms": 100}, {"deeltjes": "stof"}]}],
+			{"id": "rook", "ding": "rook", "vlak": [63, 88, 38, 62], "geluid": "poef", "doet": [{"beeld": "rook#kring", "ms": 900}, {"beeld": "rook#0", "ms": 100}, {"deeltjes": "stof"}]}],
 		"verstop": [
 			{"id": "bij_schoorsteen", "x": v(86, 284)[0], "z": v(86, 284)[1], "y": 0, "achter": ""},
 			{"id": "midden", "x": v(140, 290)[0], "z": v(140, 290)[1], "y": 0, "achter": ""},

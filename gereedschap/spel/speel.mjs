@@ -45,6 +45,7 @@ while (Date.now() - begin < max) {
   else if (w.soort === 'tik' && k.doel) { await tik(k.doel); await slaap(300); }
   else if (w.soort === 'vang' && k['letter_' + w.wat]) await tik(k['letter_' + w.wat]);
   else if (w.soort === 'schrijf' && k.vlak && bezigMet !== r.stap + w.wat + r.schreef) { bezigMet = r.stap + w.wat + r.schreef; await schrijf(k.vlak, r.pen); await slaap(900); }
+  else if (w.soort === 'letter' && k.vinkje && (w.wat ?? '').length > 2) { await maakFoto('eigen-woord'); await tik(k.vinkje); await slaap(600); }      // een eigen woord van drie letters is genoeg
   else if (w.soort === 'letter' && k.kies_m) { await tik(k.kies_m); await slaap(900); await tik(k.potlood); await slaap(500); }
   else if (['lees', 'kies'].includes(w.soort)) {
     if (oor === 'nep') await p.evaluate((kies) => window.nepOor.lees(kies ? window._lees : 1).catch(() => {}), w.soort === 'kies');

@@ -23,6 +23,7 @@ const GEWOON := {
 	"vent": {"naam": "Vent", "ding": ["waslijntuin", "vent#0"]},      # hij hangt aan de lijn: een ding dat praat
 	"kip": {"naam": "Kip", "portret": "kip", "plaat": "kip"},
 	"vosje": {"naam": "Vosje", "portret": "vosje", "plaat": "vosje"},
+	"slak": {"naam": "Slak", "portret": "krul@post", "plaat": "krul@post"},      # Krul uit Hup, het spel voor groep 2
 	"spook": {"naam": "Spook", "ding": ["spoorlijn", "spook#0", Rect2(0, 110, 88, 74)]},      # alleen zijn gezicht: hij is zo lang als het beeld breed is
 }
 static var figuren: Dictionary = GEWOON.duplicate(true)

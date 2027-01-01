@@ -23,6 +23,7 @@ const KERN_5_EN_6: Array[String] = ["l", "f", "g", "eu", "ie", "uu", "ui", "ou",
 ##   8   en vanaf hier ook allebei (staart)
 ##   11  en een woord dat uit een klank bestaat (ei, au)
 ##   13  verhaal 3 is halverwege E3: drie medeklinkers naast elkaar (streep), ch (lacht), en eer, oor, eur (deur, spoor)
+##   16  verhaal 4, E3: woorden van twee stukken, maar alleen die uit GREPEN (e-gel, lad-der), en hoogstens acht woorden in een zin. mag = kleine woorden die nu ook gewoon mogen
 const FASEN := [
 	{"vanaf": 1, "letters": TOT_KERN_4, "vormen": ["mk", "km", "mkm"], "woorden": 5, "achteraan": ["b", "d", "g", "v", "z", "w", "j"], "niet": []},
 	{"vanaf": 6, "letters": TOT_KERN_4 + KERN_5_EN_6, "vormen": ["mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm"], "woorden": 6, "achteraan": ["b", "d", "v", "z", "w", "j"],
@@ -33,13 +34,18 @@ const FASEN := [
 		"niet": ["sch", "ng", "nk", "ch", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"]},
 	{"vanaf": 13, "letters": TOT_KERN_4 + KERN_5_EN_6 + ["ch", "ng"], "vormen": ["k", "mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm", "mmmk", "mmmkm", "mkmmm"], "woorden": 7, "achteraan": ["b", "d", "v", "z", "w", "j"],
 		"niet": ["sch", "nk", "eeuw", "ieuw", "uw", "aai", "ooi", "oei"], "oor": true},
+	{"vanaf": 16, "letters": TOT_KERN_4 + KERN_5_EN_6 + ["ch", "ng"], "vormen": ["k", "mk", "km", "mkm", "mmk", "kmm", "mmkm", "mkmm", "mmkmm", "mmmk", "mmmkm", "mkmmm"], "woorden": 8, "achteraan": ["b", "d", "v", "z", "w", "j"],
+		"niet": ["eeuw", "ieuw", "uw", "ooi", "oei"], "oor": true, "mag": ["nu", "aai"]},
 ]
+## Woorden van twee stukken (verhaal 4): zoveel blokjes zitten er in elk stuk. Het bord zet er een boogje onder, en zegt ze stuk voor stuk: stem/woord/tegel_1.ogg en tegel_2.ogg.
+const GREPEN := {"egel": [1, 3], "tegel": [2, 3], "zegel": [2, 3], "kegel": [2, 3], "regel": [2, 3], "vlegel": [3, 3], "vogel": [2, 3], "tafel": [2, 3], "wafel": [2, 3], "kamer": [2, 3], "hamer": [2, 3],
+	"adder": [2, 3], "ladder": [3, 3], "kermis": [3, 3], "echte": [2, 2]}
 ## Deze eindigen op een d die als een t klinkt. Ze staan in het hart van verhaal 3: het bord zegt ze heel, hakt ze niet, en niemand rekt ze uit.
 const MET_D := ["wind", "kind"]
 ## Mag het bord dit woord in klanken hakken? Niet als je dan iets anders hoort dan het woord: de oo in spoor is een andere dan die in boot.
 static func heel(woord: String) -> bool:
 	var w := kaal(woord)
-	return w in MET_D + ["rind", "mind", "pind", "zind"] or w.ends_with("eer") or w.ends_with("oor") or w.ends_with("eur")
+	return w in MET_D + ["rind", "mind", "pind", "zind", "nu", "aai"] or GREPEN.has(w) or w.ends_with("eer") or w.ends_with("oor") or w.ends_with("eur")
 static func fase(hoofdstuk: int) -> Dictionary:
 	var uit: Dictionary = FASEN[0]
 	for f: Dictionary in FASEN: if hoofdstuk >= f["vanaf"]: uit = f
@@ -70,7 +76,7 @@ static func mis(zin: String, hoofdstuk := 1) -> PackedStringArray:
 	if woorden.size() > 1 and not zin.right(1) in [".", "?", "!"]: uit.append("'%s' heeft geen punt" % zin)
 	for w in woorden:
 		var k := van(w)
-		if kaal(w) in VAST: continue
+		if kaal(w) in VAST or kaal(w) in f.get("mag", []) or hoofdstuk >= 16 and GREPEN.has(kaal(w)): continue
 		for l in k: if not l in f["letters"]: uit.append("de klank '%s' in '%s' is nog niet aan de beurt" % [l, w])
 		for stuk: String in f["niet"]: if kaal(w).contains(stuk): uit.append("'%s' in '%s' is nog te moeilijk" % [stuk, w])
 		var soort := "".join(Array(k).map(func(l: String) -> String: return "k" if l in KLINKERS else "m"))

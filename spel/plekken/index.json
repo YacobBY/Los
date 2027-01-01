@@ -1,5 +1,8 @@
 {"plekken":{
+ "beekweg":{"naam":"Het weggetje langs de beek","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
+ "dashal":{"naam":"De voordeur van Das","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
  "dashuis":{"naam":"Het huis van Das","gebied":"dorp","binnen":true,"maat":[270,360],"uitgangen":[],"avond":true,"voor":false,"dingen":true},
+ "dorpskermis":{"naam":"De kermis","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":false,"dingen":true},
  "dorpsplein":{"naam":"Het plein","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
  "dorpstuin":{"naam":"De tuin van Das","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
  "erf":{"naam":"Het erf","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
@@ -9,5 +12,6 @@
  "plas":{"naam":"De plas","gebied":"water","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
  "spoorlijn":{"naam":"Het spoor","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
  "waslijntuin":{"naam":"De tuin met de waslijn","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":false,"voor":true,"dingen":true},
- "weg":{"naam":"De bushalte","gebied":"heuvels","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true}
+ "weg":{"naam":"De bushalte","gebied":"heuvels","binnen":false,"maat":[270,360],"uitgangen":[],"avond":true,"voor":true,"dingen":true},
+ "zomerstoep":{"naam":"De stoep in de zomer","gebied":"dorp","binnen":false,"maat":[270,360],"uitgangen":[],"avond":false,"voor":true,"dingen":true}
 }}

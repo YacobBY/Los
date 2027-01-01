@@ -10,7 +10,7 @@ signal gewisseld(naam: String)
 signal randen_veranderd()
 
 const OVERGANG := 0.16
-const LAATSTE := 15                     ## zoveel hoofdstukjes zijn er: vijf per verhaal
+const LAATSTE := 20                     ## zoveel hoofdstukjes zijn er: vijf per verhaal
 
 static var nu: Hoofd
 static var net_uit := 0                 ## dit hoofdstukje is net uit: het beginscherm laat dat zien

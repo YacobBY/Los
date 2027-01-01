@@ -2,5 +2,6 @@
  "uitleg": "Punten die hoofdstukje 5 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van het kleine bordje. maan = het midden van de maan. weg = wat er bij het begin nog niet staat.",
  "staan": {"das": [122.5, 68.5, 3], "schoorsteen": [10.25, 46.75, 0]},
  "weg": ["maan", "letters", "sneeuw", "adder"],
- "bord_haan": [184, 174], "maan": [184, 92]
+ "bord_haan": [184, 174], "maan": [184, 92],
+ "zomer": {"speler": [64, 350], "maatje": [108, 356], "vos": [250, 356], "adder": [186, 228, 44, 136], "adder_nul": [206, 264], "onder_aan": [206, 352], "kat_boven": [150, 288], "punt_boven": [108, 288], "schoorsteen": [44, 168], "bij_schoorsteen": [80, 288]}
 }

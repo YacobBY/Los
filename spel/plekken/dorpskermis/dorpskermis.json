@@ -1,0 +1,9 @@
+{
+ "uitleg": "Punten die hoofdstukje 18 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). prijs_ = het midden van het kleine bordje onder die prijs. uit = waar Punt staat als hij van de baan gestapt is.",
+ "geluid": "kermis_ver", "grond": "gras",
+ "weg": ["bord1", "vlag", "tafel", "wafel_hap"],
+ "speler": [60, 330], "das": [244, 312], "vos_gooit": [44, 306], "vos_eet": [166, 336], "punt": [241, 268], "uit": [214, 300], "kraam": [228, 250],
+ "bord": [241, 280], "bord_vos": [120, 344], "bord_naast": [52, 344],
+ "prijs_regel": [187, 180], "prijs_vlegel": [208, 192], "prijs_zegel": [229, 180], "prijs_vogel": [250, 192],
+ "letters": [150, 320, 100, 24], "molen": [6, 96, 72, 88]
+}

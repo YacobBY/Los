@@ -1,0 +1,7 @@
+{
+ "uitleg": "Punten die hoofdstukje 17 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). start = daar begint de slak. splits = waar de weg splitst. bij_put, over, heuvel, huis = de stukken weg, steeds verder weg en dus kleiner.",
+ "geluid": "beek", "grond": "gras",
+ "weg": ["plas", "spoor"],
+ "start": [56, 308], "stuk": [[86, 312], [118, 300]], "bij_put": [[150, 318], [180, 322]], "stenen": [[109, 245], [133, 235], [157, 223], [179, 212], [201, 201], [214, 186]], "over": [214, 186], "heuvel": [[196, 168], [158, 152]], "huis": [[150, 136], [196, 118]],
+ "busje": [88, 260, 22, 33], "put": [188, 210, 84, 96], "das_huis": [184, 72, 48, 44], "letters": [26, 322, 96, 26], "schoorsteen": [205, 84], "bord_spoor": [150, 284]
+}

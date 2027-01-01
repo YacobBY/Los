@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
 ## Het beginscherm: de plas in de ochtend, met de naam van het spel op een groot bord, Kat en Punt ervoor, en een plankje per verhaal met vijf knopjes erop. De eerste keer vraagt Punt of hij mag luisteren.
-## Is verhaal 1 uit, dan is het hier ook winter: het plein in de sneeuw; en na verhaal 2 is het lente.
+## Is verhaal 1 uit, dan is het hier ook winter: het plein in de sneeuw; na verhaal 2 is het lente, en na verhaal 3 zomer.
 var _bord := WoordBord.new()
 var _speel := Button.new()
 var _ouder := Button.new()
@@ -70,7 +70,8 @@ func _vier(nr: int) -> void:
 		if not is_inside_tree(): return
 
 ## Wie er op het plankje van een verhaal staat: een kind dat nog niet kan lezen ziet zo welk verhaal het is. [vel in beeld/dieren, houding, welk stuk ervan (vanaf zijn voetpunt), kleur]
-const VERHALEN := [["haan", "rust", Rect2(-15, -44, 30, 30), Color("ffe9a8")], ["beest", "rust", Rect2(-21, -50, 42, 42), Color("cfe3f5")], ["vosje", "rust", Rect2(-10, -32, 30, 30), Color("cfeab8")]]
+const VERHALEN := [["haan", "rust", Rect2(-15, -44, 30, 30), Color("ffe9a8")], ["beest", "rust", Rect2(-21, -50, 42, 42), Color("cfe3f5")], ["vosje", "rust", Rect2(-10, -32, 30, 30), Color("cfeab8")],
+	["krul@post", "rust", Rect2(-12, -32, 34, 34), Color("ffe0b0")]]
 
 ## Een plankje met een plaatje en vijf knopjes. Wat uit is, is paars; het knopje dat nu aan de beurt is heeft een gouden rand.
 class Plank extends Control:
@@ -170,7 +171,7 @@ func _staan() -> float: return (_speel.position.y - 6.0) / maxf(1.0, size.y)
 
 func _draw() -> void:
 	var nu := _waar()
-	var a := Platen.beeld("plas" if nu <= 5 or not Hoofd.is_er(nu) else "dorpsplein" if nu <= 10 else "lentewei")
+	var a := Platen.beeld("plas" if nu <= 5 or not Hoofd.is_er(nu) else "dorpsplein" if nu <= 10 else "lentewei" if nu <= 15 else "zomerstoep")
 	if a == null: return
 	var f := maxf(size.x / a.get_width(), size.y / a.get_height())
 	var waar := Vector2((size.x - a.get_width() * f) * 0.5, minf(0.0, size.y - a.get_height() * f))
