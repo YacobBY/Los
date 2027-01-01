@@ -56,7 +56,7 @@
 },
 "nl/boot_weg": {
 "merk": "0a7c83409cff",
-"poging": 1,
+"poging": 4,
 "gehoord": "Mijn boot! Mijn boot is weg!"
 },
 "nl/bord_al_thuis": {
@@ -156,7 +156,7 @@
 },
 "nl/bos_op_de_weg": {
 "merk": "8b25bf9f8f0f",
-"poging": 22,
+"poging": 2,
 "gehoord": "Maar er staat een bos op de weg."
 },
 "nl/bos_wordt_bus": {
@@ -620,12 +620,12 @@
 },
 "nl/het_wordt_donker": {
 "merk": "e569d51bd498",
-"poging": 4,
+"poging": 3,
 "gehoord": "Het wordt al donker."
 },
 "nl/hier_in_het_water": {
 "merk": "d61aff896088",
-"poging": 123,
+"poging": 122,
 "gehoord": "Hier, hier, in het water."
 },
 "nl/hier_is_het_op": {
@@ -1704,7 +1704,7 @@
 },
 "nl/van_wie_is_die_jas": {
 "merk": "4b8733d320fc",
-"poging": 2,
+"poging": 4,
 "gehoord": "Van wie is die jas?"
 },
 "nl/van_wie_is_het": {
@@ -2038,7 +2038,7 @@
 },
 "nl/wie_past_erin": {
 "merk": "693457b97c8b",
-"poging": 24,
+"poging": 23,
 "gehoord": "Wie gaat er in de doos? Lees maar!"
 },
 "nl/wie_roept_daar": {
@@ -3526,11 +3526,6 @@
 "merk": "06a46e33a271",
 "poging": 2,
 "gehoord": "Daar staat plein."
-},
-"woord/poep": {
-"merk": "247ca8b14e3e",
-"poging": 1,
-"gehoord": "Daar staat poep."
 },
 "woord/poes": {
 "merk": "327226e7cf67",

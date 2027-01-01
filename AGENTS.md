@@ -11,6 +11,8 @@ Lees eerst `docs/ONTWERP.md` (wat een kind leert, en alle regels) en `docs/KEUZE
 - Geen varkens, geen kerstmutsen, geen verjaardagen (de eigenaar, bij Leesspel en Baab).
 - Leesspel en Baab zijn eigen projecten: daar alleen lezen. Neem over wat je nodig hebt, met de licentieregel erboven.
 - Geluid van een kind blijft op het toestel, en komt nooit in git. Er gaat niets online voor de eigenaar ja zegt.
+- **Wat online mag** (de eigenaar, 1 januari 2027): hoofdstukje 1 tot en met 5 en de spelletjes. Dat is de tak `uitgave`; die staat als `main` op GitHub. Hoofdstukje 6 tot en met 15 staan alleen hier, op `main`: push `main` dus niet voor hij ja zegt. Iets voor online: maak het op `uitgave` (`git worktree add tmp/tak-uitgave uitgave`), `git push origin uitgave:main`, `gereedschap/spel/zet-online.sh` in die map, en voeg `uitgave` daarna samen in `main`.
+- **Geen poep** in de spellen, ook niet als grapje (de eigenaar, 1 januari 2027).
 
 ## Hoe het werkt
 - Een hoofdstukje is `spel/verhaal/hoofdstuk<nr>.gd` met `func speel(r: Regie)`. Alles wat een kind doet gaat via `r` (`spel/kern/regie.gd`): `r.zeg`, `r.tik`, `r.lees`, `r.lees_bord`, `r.kies`, `r.wissel_letter`, en voor een letter die ertussenuit viel `r.schuif_open` en `r.vul_letter`. Hoofdstukje 6 tot en met 10 delen `spel/verhaal/winter.gd` (`docs/VERHAAL-6-10.md`), en 11 tot en met 15 ook `spel/verhaal/lente.gd` (`docs/VERHAAL-11-15.md`).
