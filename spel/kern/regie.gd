@@ -1240,15 +1240,16 @@ func _dan(f: Callable) -> void: await f.call()
 
 # ------------------------------------------------------------------ het eind
 
-func klaar() -> void:
+## `zacht` = iedereen slaapt: dan juicht er niemand.
+func klaar(zacht := false) -> void:
 	if gestopt: return
 	stap("klaar")
 	Staat.uit(nummer)
 	hoor("einde")
-	_boven.add_child(SlotFeest.maak(nummer))                 # dit is uit: dat mag je zien
-	for id: String in ["speler", "maatje"]: doe(id, "juich", 2200)
+	_boven.add_child(SlotFeest.maak(nummer, zacht))          # dit is uit: dat mag je zien
+	if not zacht: for id: String in ["speler", "maatje"]: doe(id, "juich", 2200)
 	await pauze(0.5)
-	hoor("juich", -5.0)
+	if not zacht: hoor("juich", -5.0)
 	await pauze(2.1)
 	if gestopt: return
 	Hoofd.nu.naar_titel()
