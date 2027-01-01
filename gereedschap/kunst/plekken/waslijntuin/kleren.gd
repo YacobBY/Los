@@ -84,11 +84,12 @@ static func vest(p := {}) -> Art.Plaat:
 
 # ------------------------------------------------------------------ de vent
 
-## Een platte man van stof, en hij is het er niet mee eens. 0 handen in de zij; 1 hij praat; 2 hij schudt zijn vuist; 3 praat en schudt.
+## Een platte man van stof, en hij is het er niet mee eens. 0 handen in de zij; 1 hij praat; 2 hij schudt zijn vuist; 3 praat en schudt; 4 is 0, met zijn benen de andere kant op.
 static func vent(p := {}) -> Art.Plaat:
 	var k: int = p.get("beeld", 0)
 	var d := Doek.new(B, H)
-	var z: float = [0.0, 1.0, -1.5, 1.5][k]
+	var z: float = [0.0, 1.0, -1.5, 1.5, 1.6][k]
+	if k == 4: k = 0
 	# zijn benen bungelen: ze zijn plat, met een naad langs de rand, en zijn schoenen wijzen omlaag
 	for s: float in [-1.0, 1.0]:
 		var w: float = z * (2.0 if s > 0.0 else 1.4)

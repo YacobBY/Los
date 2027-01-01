@@ -62,6 +62,7 @@ func stop() -> void:
 	_wacht = {"soort": "", "wat": ""}
 	Oor.stop()
 	Geluid.zwijg()
+	Geluid.lus("")                                           # wat er tikte of floot houdt op, ook als het kind halverwege teruggaat
 	get_tree().create_timer(4.0).timeout.connect(queue_free)      # wie nog op een tel wacht ziet dan dat het klaar is
 
 func stand() -> Dictionary: return {"hoofdstuk": nummer, "stap": _stap, "wacht": _wacht, "zin": _spreekt, "gelezen": gelezen, "pen": _pen(), "schreef": _geschreven, "vindt": _vindt, "vondsten": _vondsten.keys()}

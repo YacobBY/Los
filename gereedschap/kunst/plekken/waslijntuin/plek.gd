@@ -2,8 +2,10 @@
 extends "res://kern/plekbouw.gd"
 ## De waslijntuin (Los, verhaal 2, hoofdstukje 4): een achtertuin in de winter. Aan de lijn hangt wat er op het bordje staat: een vent, plat en verontwaardigd, of een vest waar een heel
 ## groot beest in past. Rechts het huis met ijspegels aan de goot, erachter de schutting en het dorp, en links een sneeuwpop die nog geen gezicht heeft.
+## Van de lijn af is het vest opgevouwen: zet_beeld("vestpak", "vestpak#0").
 ## In de sneeuw staan pootafdrukken die te groot zijn om een kuil te lijken. `vent` en `vest` hangen op dezelfde plek; `knijpers` horen bij allebei. Waar alles staat: maten.gd.
 const M := preload("maten.gd")
+const Doek := preload("res://plekken/torenhal/doek.gd")
 
 static func heel(px: float, py: float) -> Array: return M.heel(px, py)
 static func b_(naam: String, rij: Array) -> Array: return rij.map(func(q): return {"beeld": "%s#%d" % [naam, q[0]], "ms": q[1]})
@@ -17,12 +19,13 @@ func gegevens() -> Dictionary:
 		"uitgangen": [{"id": "deur", "naar": "dorpsplein", "vlak": [232, 126, 38, 76], "loop": heel(240, 236), "richting": "deur"}],
 		"grapjes": [
 			{"id": "vent", "ding": "vent", "vlak": [86, 72, 56, 112], "geluid": "wapper", "doet": b_("vent", [[1, 220], [3, 220], [2, 260], [3, 220], [1, 240], [0, 100]])},
-			{"id": "vest", "ding": "vest", "vlak": [70, 128, 88, 84], "geluid": "wapper", "doet": b_("vest", [[1, 200], [2, 120], [3, 200], [2, 120], [1, 200], [0, 100]])},
+			{"id": "vest", "ding": "vest", "vlak": [70, 128, 88, 74], "geluid": "wapper", "doet": b_("vest", [[1, 200], [2, 120], [3, 200], [2, 120], [1, 200], [0, 100]])},
 			{"id": "sneeuwpop", "ding": "sneeuwpop", "vlak": [34, 214, 64, 102], "geluid": "plof", "doet": [{"schud": 2}, {"deeltjes": "sneeuw"}, {"wacht": 240}, {"schud": 1}]},
 			{"id": "ijspegels", "ding": "ijspegels", "vlak": [176, 88, 56, 36], "geluid": "tinkel", "doet": b_("ijspegels", [[1, 160], [2, 160], [1, 160], [0, 120], [3, 260], [0, 100]])},
 			{"id": "mand", "ding": "mand", "geluid": "plof", "doet": [{"hop": 5}, {"deeltjes": "sneeuw"}, {"hop": 2}]},
 			{"id": "kat", "ding": "kat", "vlak": [0, 150, 40, 44], "geluid": "miauw", "doet": b_("kat", [[1, 380], [2, 700], [3, 130], [2, 400], [4, 500], [2, 300], [3, 130], [1, 220]]) + [{"beeld": "niets", "ms": 100}]},
-			{"id": "vogel", "ding": "vogel", "vlak": [12, 98, 38, 36], "geluid": "noot", "doet": b_("vogel", [[1, 300], [2, 260], [1, 160], [2, 420]]) + [{"deeltjes": "noot"}] + b_("vogel", [[3, 120], [4, 120], [3, 120], [0, 100]])}],
+			{"id": "vogel", "ding": "vogel", "vlak": [12, 98, 38, 36], "geluid": "noot", "doet": b_("vogel", [[1, 300], [2, 260], [1, 160], [2, 420]]) + [{"deeltjes": "noot"}] + b_("vogel", [[3, 120], [4, 120], [3, 120], [0, 100]]),
+				"derde": [{"geluid": "vleugels"}] + b_("vogel", [[3, 110], [4, 110], [3, 110]]) + [{"schuif": [60, -70], "ms": 700}, {"weg": true}, {"wacht": 1300}, {"terug": true}] + b_("vogel", [[1, 300], [0, 100]])}],
 		"verstop": [
 			{"id": "bij_mand", "x": heel(196, 272)[0], "z": heel(196, 272)[1], "y": 0, "achter": "mand"},
 			{"id": "bij_pop", "x": heel(104, 300)[0], "z": heel(104, 300)[1], "y": 0, "achter": ""},
@@ -57,6 +60,7 @@ func aan_lijn(ding_id: String, x: float, beeld := 1, op := {}) -> void:
 	ding(ding_id, ding_id, w[0], w[1], beeld, {"als": ding_id, "y": 0, "d": 236 - y, "blok": false, "schaduw": false}.merged(op, true))
 
 func bouw() -> void:
+	Doek.glad = true
 	maat(270, 360, M.O)
 	lucht(LUCHT_W, M.EINDER + 4, {"zon": Vector2i(150, 36)})
 	wolk(74, 30, 54, 2)
@@ -83,7 +87,8 @@ func bouw() -> void:
 	# --- aan de lijn
 	aan_lijn("sok", M.SOK)
 	aan_lijn("vest", M.HANG, 4, {"ms": 420})
-	aan_lijn("vent", M.HANG, 4, {"lus": false})
+	aan_lijn("vent", M.HANG, 5, {"ms": 620})
+	dingen[-1]["beeld"] = ["vent#0", "vent#4"]                     # hij bungelt; de andere drie zijn om te praten
 	aan_lijn("knijpers", M.HANG, 1, {"d": 238 - roundi(M.lijn_y(M.HANG))})
 	# --- op de grond
 	los("sneeuwpop", "sneeuwpop", Vector2(58, 312), 2, {"lus": false, "schaduw": false})
@@ -91,11 +96,13 @@ func bouw() -> void:
 	los("kat", "kat", Vector2(19, 231), 5, {"y": 30, "lus": false, "blok": false, "schaduw": false, "d": -6})
 	los("vogel", "vogel", Vector2(M.PAAL.x, M.PAAL.y), 5, {"lus": false, "y": 64, "d": 4, "blok": false, "schaduw": false})
 	ding("rook", "rook", 55, 1, 4, {"y": M.MUUR + 31, "ms": 380, "blok": false, "schaduw": false})
+	ding("schitter", "schitter", 0, 0, 4, {"y": 0, "ms": 420, "ver": true})
+	los("vestpak", "vestpak", Vector2(140, 300), 1, {"lus": false, "blok": false, "schaduw": false})
 	# --- vooraan
 	vooraan("voorhoop", 16, 370, {"breed": 96, "hoog": 30, "zaad": 3})
 	vooraan("voorhoop", 262, 372, {"breed": 84, "hoog": 30, "zaad": 8})
 	beeldje("niets", "niets")
-	for d in dingen: if d.id == "kat": d.merge({"plaat": "niets", "beeld": ["niets"]}, true)
+	for d in dingen: if d.id in ["kat", "vestpak"]: d.merge({"plaat": "niets", "beeld": ["niets"]}, true)
 
 ## De toren van het plein, van ver.
 func _toren(x0: int, voet: int) -> void:

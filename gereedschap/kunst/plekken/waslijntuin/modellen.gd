@@ -18,7 +18,7 @@ const WIT := Palet.WITHOUT
 const SN := Palet.SNEEUW
 
 static func tabel() -> Dictionary:
-	return {"huis_": huis_, "huislicht": huislicht, "voorhoop": voorhoop, "schutting": schutting, "paal_": paal_, "mand_": mand_, "pegels": pegels, "sneeuwpop": sneeuwpop, "lijn": lijn, "kat": kat, "rook": rook,
+	return {"huis_": huis_, "huislicht": huislicht, "voorhoop": voorhoop, "schutting": schutting, "paal_": paal_, "mand_": mand_, "pegels": pegels, "sneeuwpop": sneeuwpop, "lijn": lijn, "kat": kat, "rook": rook, "schitter": schitter, "vestpak": vestpak,
 		"vest": Kleren.vest, "vent": Kleren.vent, "knijpers": Kleren.knijpers, "sok": Kleren.sok,
 		"vogel": func(p := {}): return Beestjes.plaat("vogeltje@mees", ["rust", "kijk", "zingt", "vliegA", "vliegB"][p.get("beeld", 0)], 0),
 		"niets": func(_p := {}) -> Art.Plaat: return Art.Plaat.new(Image.create_empty(1, 1, false, Image.FORMAT_RGBA8), 0, 0)}
@@ -315,6 +315,32 @@ static func kat(p := {}) -> Art.Plaat:
 		kop[7] = "ngnnnggggnnnggn"
 	if k == 4: kop[7] = "nggkyggggkygggn"
 	return Teken.vel(kop, KAT)
+
+## De zon op de sneeuw: hier en daar een glinstering, om de beurt. 4 beeldjes. Voetpunt: voxel nul.
+static func schitter(p := {}) -> Art.Plaat:
+	var k: int = p.get("beeld", 0)
+	var img := Image.create_empty(270, 360, false, Image.FORMAT_RGBA8)
+	for q: Array in [[118, 232, 0], [216, 272, 1], [104, 286, 2], [176, 302, 3], [232, 318, 0], [134, 344, 2], [88, 262, 3], [252, 250, 2], [22, 346, 1], [204, 214, 3], [246, 74, 1], [214, 46, 2], [188, 78, 0]]:
+		var t := posmod(k - int(q[2]), 4)
+		if t > 2: continue
+		var kl := Color("#FFFFFF") if t != 2 else Color("#DCEBFB")
+		img.set_pixel(q[0], q[1], kl)
+		if t == 1: for a: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2)]: img.set_pixel(q[0] + a.x, q[1] + a.y, Color("#FFFFFF") if absi(a.x + a.y) < 2 else Color("#FFF1C4"))
+		elif t == 0: for a: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: img.set_pixel(q[0] + a.x, q[1] + a.y, Color("#FFF6DA"))
+	var r := img.get_used_rect()
+	return Art.Plaat.new(img.get_region(r), r.position.x - M.O.x, r.position.y - M.O.y)
+
+## Het vest van de lijn: opgevouwen, met de knoop bovenop, om mee te nemen naar het plein.
+static func vestpak(_p := {}) -> Art.Plaat:
+	var d := Doek.new(70, 50)
+	for i in 3:
+		var y := 40.0 - i * 9.0
+		d.vorm(Rect2i(8 - i, int(y) - 11, 56, 13), Kleren.WOL, func(x: int, py: int) -> bool: return Vector2(maxf(0.0, absf(x + 0.5 - 35.0) - 21.0 + i * 1.5) / 5.0, (py + 0.5 - y + 4.5) / 5.6).length() <= 1.0, func(x: int, py: int) -> float: return 2.8 + (0.6 if posmod(x + py, 4) < 2 else 0.0) + (1.2 if py > y - 2 else 0.0) - (0.8 if x > 48 else 0.0), 1.8)
+	d.blok(29, 11, 41, 20, Kleren.BOORD, func(x: int, _y: int) -> float: return 1.9 + (1.0 if x % 3 == 0 else 0.0))
+	d.ovaal(35, 15.5, 5.0, 4.4, Kleren.STOF, 1.4, 2.2)
+	for q: Vector2i in [Vector2i(33, 14), Vector2i(36, 14), Vector2i(33, 17), Vector2i(36, 17)]: d.zet(q.x, q.y, Kleren.STOF, 5.5)
+	var q_ := Spul.snij(Spul.rand(d.klaar(func(_x: int, _y: int) -> float: return 0.0), 0.56))
+	return Art.Plaat.new(q_.img, q_.dx - 35, q_.dy - 42)
 
 const ROOK: Array = [Color("#FFFFFF"), Color("#F1F1F6"), Color("#DEDFEA")]
 ## Rook uit de schoorsteen; hij gaat boven het beeld door. 4 beeldjes.
