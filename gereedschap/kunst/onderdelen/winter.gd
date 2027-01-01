@@ -115,10 +115,10 @@ static func bril() -> Art.Plaat:
 	var t := Penseel.new(34, 18)
 	for x in [10, 24]:
 		t.ov(x, 9, 6.6, 6.6, Color("#CFEAF7", 0.45), {"glad": true, "lijn": false})
-		t.ring(x, 9, 7.6, 7.6, 2.4, Palet.GEEL, {"toon": 3, "glad": true, "lijn": false})
-	t.st([[16, 8], [18, 8]], 2, Palet.GEEL, {"toon": 4, "glad": true, "lijn": false})
+		t.ring(x, 9, 7.6, 7.6, 2.2, Palet.ROOD, {"toon": 3, "glad": true, "lijn": false})
+	t.st([[16, 8], [18, 8]], 2, Palet.ROOD, {"toon": 3, "glad": true, "lijn": false})
 	for q in [[7, 6], [8, 5], [21, 6], [22, 5], [7, 7], [21, 7]]: t.stip([q], Color.WHITE)
-	return _voet(t, 17, 9)
+	return _voet(t, 17, 9, false)
 
 static func klokje(k: int) -> Art.Plaat:
 	var t := Penseel.new(28, 30)

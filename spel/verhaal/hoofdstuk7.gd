@@ -165,7 +165,7 @@ class Glazen extends Control:
 	func _draw() -> void:
 		if straal < 2.0: return
 		var kleur := Color(0.16, 0.13, 0.22, 0.86 * donker)
-		var ver := straal * 0.74                                 # de glazen staan dicht bij elkaar: waar het om gaat zie je door allebei
+		var ver := straal * 0.82                                 # de glazen staan dicht bij elkaar: waar het om gaat zie je door allebei
 		var l := midden - Vector2(ver, 0)
 		var q := midden + Vector2(ver, 0)
 		var stap := 3.0
@@ -179,12 +179,11 @@ class Glazen extends Control:
 				draw_rect(Rect2(l.x + h, y, maxf(0.0, (q.x - h) - (l.x + h)), stap), kleur)
 				draw_rect(Rect2(q.x + h, y, maxf(0.0, size.x - q.x - h), stap), kleur)
 			y += stap
-		var knik := acos(clampf(ver / straal, -1.0, 1.0))        # het montuur loopt om de twee glazen samen heen
-		for c: Array in [[l, knik, TAU - knik], [q, PI + knik, PI + TAU - knik]]:
-			draw_circle(c[0], straal, Color(0.8, 0.93, 1.0, 0.07))
-			draw_arc(c[0], straal + 5.0, c[1], c[2], 72, Color("8a6038"), 15.0)
-			draw_arc(c[0], straal + 4.0, c[1], c[2], 72, Color("edb952"), 10.0)
-			draw_arc(c[0], straal - 13.0, -2.5 if c[0] == l else -1.4, -1.75 if c[0] == l else -0.65, 12, Color(1, 1, 1, 0.7), 6.0)
+		for c: Vector2 in [l, q]:                                # twee hele ringen: zo zie je dat het een bril is
+			draw_circle(c, straal, Color(0.8, 0.93, 1.0, 0.07))
+			draw_arc(c, straal + 4.0, 0.0, TAU, 72, Color("7c3f49"), 12.0)
+			draw_arc(c, straal + 3.0, 0.0, TAU, 72, Color("be5555"), 7.0)
+			draw_arc(c, straal - 11.0, -2.5 if c == l else -1.4, -1.75 if c == l else -0.65, 12, Color(1, 1, 1, 0.7), 5.0)
 
 func _door_de_glazen() -> void:
 	if not r.op_plek(): return
