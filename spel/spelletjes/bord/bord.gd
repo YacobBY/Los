@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends "res://spelletjes/gemeen/spelletje.gd"
-## Het lege bord. Het kind legt zelf letters neer (tikken of slepen); elke letter zegt zijn klank als je hem pakt. Een tik op het bord en het zegt wat er ligt.
+## Het lege bord. Het kind legt zelf letters neer (tikken of slepen); elke letter zegt zijn klank als je hem pakt. Een tik op het bord, of een veeg over de letters, en het zegt wat er ligt.
+## Een letter eraf: trek hem van het bord. Alles eraf: het wolkje. Dat hangt in de lucht, en komt naar het bord toe als het woord gelezen is.
 ## Wat er op een bord staat, dat is het: een woord met een plaatje staat er, met een poef. Is het geen woord, dan komt er een pluizig beestje dat zo heet, en dat blijft hier wonen
 ## (Bewoners: hoogstens twaalf, en dan gaat de oudste op reis). Een paar woorden doen iets (DOET): "hup", "slaap", "boe", "uit". Bij een scheldwoord wordt het beestje rood en rent weg.
 const KLANKEN: Array[String] = ["b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "r", "s", "t", "v", "w", "x", "y", "z", "a", "e", "i", "o", "u", "aa", "ee", "oo", "uu", "oe", "ie", "ij", "ei", "ui", "eu", "ou", "ng", "ch"]
@@ -20,7 +21,7 @@ const SCHELDT := ["kut", "lul", "hoer", "slet", "pik", "neuk", "fuk", "fok", "sj
 ## Een naam die ook een woord is: wie zo heet wil een beestje. (Roos krijgt een roos.)
 const NAMEN := ["bas", "lot", "ben", "noor", "koen", "jet", "kees", "loes", "tom", "teun", "sam", "sem", "lars", "bram", "max", "storm", "mees", "toon", "leen", "rik", "rob", "bob", "klaas", "kaat", "tim", "pim", "wim", "kim", "don", "ron", "jan", "piet", "roel", "rein", "mies", "miep", "anna", "lisa", "emma", "bo", "jip", "rens", "sil", "hugo", "nina", "lina", "mila", "saar", "daan", "fien", "pien", "siem", "ties", "guus", "gijs", "luuk", "tijn", "stijn", "jens", "sven", "isa", "eva", "evi", "liv", "noa", "yara", "iris", "rosa", "vera", "tara", "sara", "nora"]
 ## Dit zijn er geen, en een kind vindt ze grappig: ze krijgen gewoon een beestje, met rode wangen van het lachen.
-const GIEBELT := ["poep", "pies", "plas", "scheet", "kont", "bil", "piemel", "drol", "kak", "pis", "snot", "boer"]
+const GIEBELT := ["pies", "plas", "scheet", "kont", "bil", "piemel", "drol", "kak", "pis", "snot", "boer"]
 
 class Voor extends Control:                  ## het bord, het rek en de letter in je hand, over het toneel heen
 	var spel: Control
@@ -29,13 +30,15 @@ class Voor extends Control:                  ## het bord, het rek en de letter i
 var _letters: Array[Dictionary] = []      ## {k, p: waar hij nu is, h: hoe hoog hij hupt}
 var _weg_wind: Array[Dictionary] = []     ## letters die wegwaaien {k, p, v, d, t}
 var _aait: Node2D                         ## dit beestje wordt nu geaaid
-var _hand := {}                           ## {k, p, begin, van: "rek" | "bord", raakte}
+var _hand := {}                           ## {k, p, begin, van: "rek" | "bord", nr: de letter waar je op begon, over: de letters waar je overheen veegde}
 var _rek: Array[String] = []
 var _voor := Voor.new()
 var _bord := Rect2()
 var _rekvak := Rect2()
-var _blaas := Rect2()
+var _blaas := Rect2()                     ## waar het wolkje nu is
+var _lucht := Rect2()                     ## en zijn plek in de lucht
 var _blaast := 0.0
+var _weer := 0                            ## zo vaak is dit woord al nog eens gezegd
 var _aan := -1                            ## dit blokje licht op
 var _heel := false                        ## het hele woord klinkt
 var _schud := 0.0
@@ -84,7 +87,8 @@ func leg() -> void:
 	_rekvak = Rect2(Vector2((size.x - stap.x * n) * 0.5, v.end.y - stap.y * rijen - 8.0), Vector2(stap.x * n, stap.y * rijen))
 	var b := minf(v.size.x - 20.0, 480.0)
 	_bord = Rect2((size.x - b) * 0.5, _rekvak.position.y - 104.0 - 14.0, b, 104.0)
-	_blaas = Rect2(v.end.x - 96.0, v.position.y + 10.0, 88.0, 68.0)
+	_lucht = Rect2(v.end.x - 96.0, v.position.y + 10.0, 88.0, 68.0)
+	_blaas = _wolkplek()
 	_rij0 = clampf(226.0 - _bord.position.y / _f, 0.0, 70.0)
 	toneel.scale = Vector2(_f, _f)
 	toneel.position = Vector2(0, -_rij0 * _f)
@@ -97,6 +101,9 @@ func leg() -> void:
 	for l in _letters: l["p"] = _vak(_letters.find(l)).get_center()
 	queue_redraw()
 
+## Is het woord gelezen, dan komt het wolkje bij het bord hangen: je ziet dat je opnieuw kunt beginnen.
+func _wolkplek() -> Rect2: return Rect2(_bord.end.x - 74.0, _bord.position.y - 50.0, 88.0, 68.0) if _gelezen() and not _bezig else _lucht
+func _gelezen() -> bool: return _letters.size() >= 2 and _klaar_voor == _woord()
 func _voorrand() -> float: return (_bord.position.y - 12.0) / _f + _rij0          ## de laatste rij van de wei die je boven het bord ziet
 func _wei() -> Rect2: return Rect2(22, 112, 226, maxf(20.0, _voorrand() - 112.0 - 26.0))
 func _gastplek(w: String) -> Vector2: return Vector2(176, _voorrand() - 8.0) if w != "maan" else Vector2(196, _rij0 + 62.0)
@@ -209,7 +216,7 @@ func _neer(p: Vector2) -> void:
 	if _blaas.grow(4.0).has_point(p): return blaas()
 	for i in _rek.size(): if _rekvlak(i).grow_individual(2.0, 2.0, 2.0, 3.0).has_point(p): return _pak(_rek[i], p, "rek")
 	if _bord.grow_individual(0.0, 8.0, 0.0, 8.0).has_point(p):
-		_hand = {"k": "", "p": p, "begin": p, "van": "bord", "nr": -1}
+		_hand = {"k": "", "p": p, "begin": p, "van": "bord", "nr": -1, "over": []}
 		for i in _letters.size(): if _vak(i).grow(3.0).has_point(p): _hand["nr"] = i
 		return
 	_tik_toneel(p)
@@ -237,14 +244,30 @@ func klank(k: String) -> void:
 func _sleep(p: Vector2) -> void:
 	stil = 0.0
 	_hand["p"] = p
-	if _hand["k"] == "" and _hand["nr"] >= 0 and p.distance_to(_hand["begin"]) > 14.0:      # een letter van het bord af slepen
-		var l: Dictionary = _letters.pop_at(_hand["nr"])
-		_hand["k"] = l["k"]
-		_klaar_voor = ""
-		_zegt += 1
-		_laat_horen(l["k"])
+	if _hand["k"] == "":
+		if _hand["nr"] >= 0 and (p.y < _bord.position.y - 10.0 or p.y > _bord.end.y + 10.0):      # een letter van het bord af trekken
+			var l: Dictionary = _letters.pop_at(_hand["nr"])
+			_hand["k"] = l["k"]
+			_klaar_voor = ""
+			_aan = -1
+			_zegt += 1
+			_laat_horen(l["k"])
+		elif absf(p.x - _hand["begin"].x) > 10.0: _veeg(p.x)          # over het bord heen: dan lees je
 	var hier := op_toneel(p)
 	for q in _bewoners: if is_instance_valid(q): q.kijk_naar(hier)
+
+## De vinger gaat over de letters: elke letter waar hij komt zegt zijn klank. Er verschuift niets.
+func _veeg(x: float) -> void:
+	for i in _letters.size():
+		if i in _hand["over"] or x < _vak(i).position.x - 3.0 or x > _vak(i).end.x + 3.0: continue
+		if _hand["over"].is_empty():                                # hier begint hij: wat er nog klonk houdt op
+			_zegt += 1
+			if praat() and not helpt: hou_op()
+			geen_vinger()
+		_hand["over"].append(i)
+		_aan = i
+		_letters[i]["h"] = 1.0
+		_laat_horen(_letters[i]["k"])
 
 func _op(p: Vector2) -> void:
 	if _hand.is_empty(): return
@@ -252,11 +275,14 @@ func _op(p: Vector2) -> void:
 	_hand = {}
 	stil = 0.0
 	for q in _bewoners: if is_instance_valid(q): q.kijk = Vector2.ZERO
-	if h["k"] == "":                                                     # een tik op het bord
-		zeg_het()
+	if h["k"] == "":                                                     # een tik op het bord, of een veeg eroverheen
+		_aan = -1
+		var heel: bool = h["over"].size() == _letters.size() and _letters.size() > 1
+		if heel: await pauze(0.3)                                       # de laatste klank mag uitklinken
+		if not gestopt: zeg_het(heel)
 		return
 	if h["van"] == "rek" and p.distance_to(h["begin"]) < 14.0: return _erbij(h["k"], h["begin"], _letters.size())
-	if _bord.grow(34.0).has_point(p) or h["van"] == "rek" and p.y < _rekvak.position.y and p.y > _bord.position.y - 80.0:
+	if _bord.grow(8.0 if h["van"] == "bord" else 34.0).has_point(p) or h["van"] == "rek" and p.y < _rekvak.position.y and p.y > _bord.position.y - 80.0:      # trok je hem eraf, dan blijft hij eraf
 		var i := 0
 		while i < _vakken() - 1 and p.x > _vak(i).end.x + 3.0: i += 1
 		_erbij(h["k"], p, i, h["van"] == "rek")
@@ -334,7 +360,8 @@ func _naambordje(p: Node2D) -> void:
 
 # ------------------------------------------------------------------ wat er staat, dat is het
 
-func zeg_het() -> void:
+## `geveegd`: het kind veegde zelf over alle letters, en heeft de klanken dus al gehoord.
+func zeg_het(geveegd := false) -> void:
 	if _letters.is_empty():
 		_schud = 0.4
 		Geluid.speel("boing", -10.0)
@@ -348,7 +375,8 @@ func zeg_het() -> void:
 	hou_op()
 	geen_vinger()
 	var w := _woord()
-	for i in _letters.size():
+	_weer = _weer + 1 if w == _klaar_voor else 0
+	for i in _letters.size() if not geveegd else 0:
 		if z != _zegt or gestopt: break
 		_aan = i
 		_letters[i]["h"] = 1.0
@@ -368,8 +396,8 @@ func zeg_het() -> void:
 		_klaar_voor = w
 		if _letters.size() > 1: await kom(w)
 		elif not gestopt: zeg("bord_nog_een")
-	if z == _zegt: _bezig = false
-	else: _bezig = false
+	_bezig = false
+	if z == _zegt and not gestopt and _weer >= 1 and _gelezen() and not praat(): vinger(PackedVector2Array([_wolkplek().get_center()]), 2, true)      # steeds hetzelfde woord: wijs het wolkje aan
 
 func kom(w: String) -> void:
 	_keer += 1
@@ -629,6 +657,8 @@ func _process(delta: float) -> void:
 		l["p"] += l["v"] * delta
 		l["v"] += Vector2(-240, 120) * delta
 	_weg_wind = _weg_wind.filter(func(l: Dictionary) -> bool: return l["t"] < 1.6)
+	var plek := _wolkplek()
+	_blaas.position = _blaas.position.lerp(plek.position, 1.0 - exp(-5.0 * delta)) if not Hoofd.rust else plek.position
 	queue_redraw()
 	_voor.queue_redraw()
 
@@ -682,7 +712,7 @@ func _teken_voor(c: Control) -> void:
 		for i in 3: c.draw_rect(b.grow(4.0 + i * 4.0 + sin(_t * 5.0) * 2.0), Color(1.0, 0.9, 0.45, 0.30 - i * 0.08), false, 4.0)
 	# de vakjes
 	var boven_vak := -1
-	if not _hand.is_empty() and _hand["k"] != "" and _bord.grow(34.0).has_point(_hand["p"]):
+	if not _hand.is_empty() and _hand["k"] != "" and _bord.grow(8.0 if _hand["van"] == "bord" else 34.0).has_point(_hand["p"]):
 		boven_vak = 0
 		while boven_vak < _vakken() - 1 and _hand["p"].x > _vak(boven_vak).end.x + 3.0: boven_vak += 1
 	for i in _vakken():

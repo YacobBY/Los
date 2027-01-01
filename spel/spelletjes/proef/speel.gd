@@ -107,7 +107,7 @@ func _bord(s: Node, staat: Node) -> void:
 	await leg.call(PackedStringArray(["z", "oo", "t"]))
 	eis("beestje:zoot" in s.gedaan and "zoot" in staat.instelling("pluizen", []), "zoot wordt een beestje, en blijft")
 	await leg.call(PackedStringArray(["p", "oe", "p"]))
-	eis(s.gedaan.any(func(q: String) -> bool: return q.ends_with(":poep")), "poep werkt gewoon")
+	eis("beestje:poep" in s.gedaan, "poep is gewoon een beestje: het spel heeft er geen plaatje of stem bij (de eigenaar, 1 januari 2027)")
 	await leg.call(PackedStringArray(["k", "u", "t"]))
 	eis("scheldt" in s.gedaan and not "kut" in staat.instelling("pluizen", []), "een scheldwoord rent weg, en blijft niet")
 	await leg.call(PackedStringArray(["h", "u", "p"]))

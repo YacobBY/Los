@@ -20,7 +20,7 @@ const WAAR := [
 	{"t": "in de doos.", "w": "doos", "achter": ["wei", 60], "d": ["dorpstuin", "doos#0"], "maal": 1.5, "p": Vector2(138, 188), "op": Vector2(0, -38), "knip": 16.0},
 	{"t": "op de kaas.", "w": "kaas", "achter": ["plas", 100], "d": ["plas", "kaas#0"], "maal": 2.3, "p": Vector2(138, 180), "op": Vector2(0, -12), "knip": 0.0},
 	{"t": "op de ton.", "w": "ton", "achter": ["dashuis", 130], "d": ["dashuis", "ton#0"], "maal": 1.4, "p": Vector2(140, 180), "op": Vector2(0, -36), "knip": 0.0},
-	{"t": "op de poep.", "w": "poep", "achter": ["wei", 60], "d": ["woorden1", "poep"], "maal": 2.0, "p": Vector2(138, 180), "op": Vector2(0, -30), "knip": 0.0},
+	{"t": "in de soep.", "w": "soep", "achter": ["wei", 60], "d": ["woorden1", "soep"], "maal": 2.3, "p": Vector2(138, 186), "op": Vector2(0, -12), "knip": 15.0},
 	{"t": "in de put.", "w": "put", "achter": ["wei", 60], "d": ["woorden1", "put"], "maal": 1.9, "p": Vector2(138, 184), "op": Vector2(0, -16), "knip": 14.0},
 	{"t": "op de wolk.", "w": "wolk", "achter": ["lucht", 0], "d": ["spul", "wolk#2"], "maal": 2.4, "p": Vector2(138, 140), "op": Vector2(0, -2), "knip": 0.0},
 	{"t": "in het bos.", "w": "bos", "achter": ["weg", 96], "d": ["weg", "bos#0"], "maal": 1.0, "p": Vector2(140, 172), "op": Vector2(2, -4), "knip": 0.0}]
@@ -252,7 +252,7 @@ func zet_neer(wie: Array, _wat: Array, waar: Dictionary) -> void:
 	_achter = waar["achter"]
 	_ding = Pop.ding([Plaatjes._stuk(waar["d"][0], waar["d"][1])], waar["p"] + NAAST)
 	_ding.scale = Vector2.ONE * float(waar["maal"])
-	_ding.schaduw = not waar["w"] in ["maan", "wolk", "poep", "put"]
+	_ding.schaduw = not waar["w"] in ["maan", "wolk", "put"]
 	toneel.add_child(_ding)
 	var p: Vector2 = waar["p"] + NAAST + waar["op"] * float(waar["maal"])
 	if str(wie[1]).begins_with("pluis:"):

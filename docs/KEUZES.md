@@ -17,6 +17,15 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **De plekken worden getekend in de Leesreeks** | daar tekenen we voor alle spellen tegelijk; `gereedschap/kunst/neem.py` haalt een plek hierheen | zelf tekenen kan ook, zoals `plas` en `weg` |
 | **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 
+## Uit de antwoorden van de eigenaar (1 januari 2027)
+
+- **Online mag:** hoofdstukje 1 tot en met 5 en de vier spelletjes.
+- **Geen poep.** Het woord is uit de spelletjes: in de gekke molen zit het dier nu *in de soep*. Legt een kind het zelf op het lege bord, dan is het een beestje zoals elk ander, zonder plaatje en zonder stem.
+
+## Het lege bord, na de proefspeler
+- Vegen over de letters leest ze voor; er verschuift niets meer. Een letter eraf: trek hem van het bord.
+- Is een woord gelezen, dan komt het wolkje naar het bord toe: zo zie je dat je opnieuw kunt beginnen. Leest het kind steeds hetzelfde woord, dan wijst de hand het wolkje aan.
+
 ## Wat er nog niet zeker is
 
 - **De losse klanken.** De eigenaar vond "mmm, aa, nnn" goed (31 december 2026). De andere koos de bouwer met twee luisterprogramma's, niet met oren. De v (soms een f) en de p (een heel klein plofje) zijn het minst zeker. Een andere: `gereedschap/stem/klank.py zet`.
