@@ -18,7 +18,7 @@ func _zet_klaar() -> void:
 	for q: String in ["speler", "maatje"]: if _dier(q) != null: _dier(q).zet_neer(_voxel(_punt(q)))
 	r.aanwijs["spook"] = _vak("spook")
 	r.hang_bordje("spook", "spook", _punt("bord_spook"))
-	_spul("vos_loco#0", r.wereld.ding_px("trein"), r.wereld.ding("treinrijdt")["s"].z_index + 1, "vosloco")
+	_spul("vos_loco#0", r.wereld.ding_px("trein"), maxi(r.wereld.ding("treinrijdt")["s"].z_index, r.wereld.ding("stoom")["s"].z_index) + 1, "vosloco")
 	r.vondst("fluit", _vak("fluit"), _fluit)
 	r.vondst("sein", "sein", func() -> void:                # de arm gaat omhoog en weer omlaag: Vos remt, rijdt, remt
 		for i in 3:
