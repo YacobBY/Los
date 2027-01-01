@@ -8,7 +8,7 @@ In dit dorp is alles wat er op zijn bordje staat. Vannacht waaiden de letters lo
 
 **[Speel Los](https://yacobby.github.io/Los/)** op een telefoon, tablet of computer.
 
-**Stand (31 december 2026):** hoofdstukje 1 en 2 zijn te spelen, naar schatting vier tot vijf minuten per stuk. Een probeerversie: er heeft nog geen kind mee gespeeld.
+**Stand (1 januari 2027):** hoofdstukje 1 tot en met 10 zijn te spelen, naar schatting vier tot vijf minuten per stuk. Van 6 tot en met 10 (de winter) moeten de stemmen nog ingesproken worden. Een probeerversie: er heeft nog geen kind mee gespeeld.
 
 ```
 gereedschap/spel/test.sh              # alle proeven, tien tellen

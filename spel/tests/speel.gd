@@ -4,6 +4,7 @@ extends SceneTree
 ##   godot --headless --path spel --script res://tests/speel.gd -- goed 1    het oor verstaat alles; hoofdstukje 1
 ##   ... -- stem     het oor hoort een stem en verstaat niets        ... -- stil    het kind zegt niets
 ##   ... -- vinger   er is geen microfoon: het kind leest met zijn vinger
+##   ... -- traag    als goed, maar het kind wacht steeds lang voor het iets doet: zo komt elke hint aan de beurt
 ##   ... -- vind     als goed, en het tikt onderweg alle kleine dingen aan die er te vinden zijn
 ## Eindigt met UIT en code 0, of met VAST en code 1.
 var hoe := "goed"
@@ -53,8 +54,16 @@ func _initialize() -> void:
 
 var gelezen := []
 var gevonden := {}
+var _wacht_op := ""
+var _wachtte := 0
 func _speel(r: Node, oor: Node) -> void:
 	if r.gelezen.size() > gelezen.size(): gelezen = r.gelezen.duplicate()
+	if hoe == "traag" and r._wacht["soort"] in ["tik", "vang", "schrijf", "letter"]:
+		if str(r._wacht) != _wacht_op:
+			_wacht_op = str(r._wacht)
+			_wachtte = 0
+		_wachtte += 1
+		if _wachtte < 120: return                            # een tel telt hier voor vier beelden: dat is een halve minuut niets doen
 	if r._vindt != "" and not r._wacht["soort"] in ["lees", "vang", "schrijf"]: return
 	if hoe == "vind" and r._vindt == "" and r._spreekt == "" and not r._helpt and r._wacht["soort"] in ["tik", "lees", "kies"]:
 		for v: String in r._vondsten.keys():
@@ -105,5 +114,5 @@ func _lees_voor(oor: Node) -> void:
 	await process_frame
 	if hoe != "stil": oor._op_bericht("tussen", {"nr": beurt, "praat": true, "sterkte": 0.3, "zinnen": maak.call(false)})
 	await process_frame
-	oor._op_bericht("uitslag", {"nr": beurt, "praat": false, "zinnen": maak.call(hoe in ["goed", "vind"]), "keuze": 0 if hoe in ["goed", "vind"] else -1, "reden": "alles" if hoe in ["goed", "vind"] else "stilte"})
+	oor._op_bericht("uitslag", {"nr": beurt, "praat": false, "zinnen": maak.call(hoe in ["goed", "vind", "traag"]), "keuze": 0 if hoe in ["goed", "vind", "traag"] else -1, "reden": "alles" if hoe in ["goed", "vind", "traag"] else "stilte"})
 	oor_bezig = false
