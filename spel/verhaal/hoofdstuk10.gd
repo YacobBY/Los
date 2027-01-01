@@ -182,6 +182,7 @@ func _tweede_bord() -> void:
 	await r.toon_blad("een", "feest", "op het plein.", [0, 1])
 	r.hoor("rommel", -6.0)
 	await r.vul_letter(0, "f", _in_de_zak("f"), {"moet": "feest", "hoor": false, "vang": ["letter_in_je_zak", "pak_hem_maar"], "zak": true, "ander": "luister_nog_eens", "vast": ["gevangen"], "nu": ""})
+	Staat.geef("letter/f")                                  # hij staat nu op het bord, en niet meer in je zak
 	r.stap("schrijf_ee")
 	await r.vul_letter(1, "ee", ["oe", "aa", "eu", "o"], {"moet": "feest", "vraag": "welke_midden", "vast": ["schrijf_ze_allebei"], "nu": ""})
 	if not r.op_plek(): return
@@ -203,19 +204,33 @@ func _in_de_zak(goed: String) -> Array:
 func _feest_staat_er() -> void:
 	_hang_tweede("feest")
 	r.wereld.zet_beeld("slinger", "slinger#aan")
+	_dek_de_tafel()
 	_koe(_punt("koe_feest"), 0)
 	_zet_soep()
 
+## Er staat feest, dus er is feest: een lange tafel met een kom voor iedereen, en iedereen schuift aan.
+func _dek_de_tafel() -> void:
+	if not r.op_plek(): return
+	r.wereld.toon_ding("slee", false)
+	var z: int = r.wereld.laag(_punt("tafel"))
+	_plaat("tafel", _punt("tafel"), z)
+	for i in p["kommen"].size(): _plaat("kom", Vector2(p["kommen"][i][0], p["kommen"][i][1]), z + 1, "kom%d" % i)
+	for q: Array in [["speler", "kat_feest", 0], ["maatje", "punt_feest", 0], ["vos", "vos_feest", 3], ["das", "das_feest", 3]]:
+		var n := _dier(q[0])
+		if n == null: continue
+		n.zet_neer(_voxel(_punt(q[1])))
+		n.draai(q[2])
+
 func _zet_soep() -> void:
-	_plaat("kar", _punt("kar_feest"))
-	_plaat("karpan", _punt("kar_feest") + Vector2(0, -36), r.wereld.laag(_punt("kar_feest")) + 1)
-	var d := _plaat("damp#0", _punt("kar_feest") + Vector2(0, -52), r.wereld.laag(_punt("kar_feest")) + 2, "damp")
+	var z: int = r.wereld.laag(_punt("tafel")) + 2
+	_plaat("karpan", _punt("pan_feest"), z)
+	var d := _plaat("damp#0", _punt("pan_feest") + Vector2(-2, -15), z + 1, "damp")
 	d.set_script(Damp)
 	d.set_process(true)
 	r.vondst("pan", "karpan", func() -> void:               # de deksel wipt omhoog, en er kijkt een wortel uit
-		var w := _plaat("wortel_op", r.eigen["karpan"].position + Vector2(0, -4), r.eigen["karpan"].z_index - 1)
+		var w := _plaat("wortel_op", r.eigen["karpan"].position + Vector2(-2, -2), r.eigen["karpan"].z_index - 1)
 		r.hoor("plop")
-		await _vlieg(w, w.position - Vector2(0, 12), 0.3, 4.0)
+		await _vlieg(w, w.position - Vector2(0, 13), 0.3, 4.0)
 		await r.pauze(1.0)
 		await _vlieg(w, w.position + Vector2(0, 14), 0.3, 0.0)
 		r.haal_weg("wortel_op"))
@@ -233,21 +248,24 @@ func _feest() -> void:
 		r.wereld.deeltjes().strooi("ster", Vector2(50 + i * 84, 130), 8, 30.0)
 		Geluid.toon("tinkel", [0, 4, 7][i], -6.0)
 		await r.pauze(0.45)
+	r.hoor("poef")
+	for i in 5: r.wereld.deeltjes().strooi("ster", Vector2(50 + i * 44, 320), 6, 16.0)
+	await r.pauze(0.2)
+	_dek_de_tafel()
 	r.hoor("juich", -4.0)
 	r.doe("beest", "blij", 1600)
 	r.doe("vos", "juich", 1200)
 	_koe(Vector2(-70, _punt("koe_feest").y), 0)
 	_ga("koe", _punt("koe_feest"), 0)
-	r.hoor("kar_kraakt")
 	_zet_soep()
-	var af := Vector2(-70, _punt("koe_feest").y) - _punt("koe_feest")
-	if not Hoofd.rust:
-		for n: String in ["kar", "karpan", "damp"]:
+	if not Hoofd.rust:                                       # zij komt binnen met de pan, en zet hem op tafel
+		for n: String in ["karpan", "damp"]:
 			var s: Node2D = r.eigen[n]
 			var naar := s.position
-			s.position += af
+			s.position -= Vector2(120, 0)
 			s.create_tween().tween_property(s, "position", naar, 1.9)
 		await r.pauze(2.0)
+		r.hoor("klop")
 	_wissel_lampjes()
 	await r.zeg("soep_in_een_pan")
 	if not r.op_plek(): return

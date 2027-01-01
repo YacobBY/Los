@@ -182,8 +182,8 @@ class Glazen extends Control:
 		var knik := acos(clampf(ver / straal, -1.0, 1.0))        # het montuur loopt om de twee glazen samen heen
 		for c: Array in [[l, knik, TAU - knik], [q, PI + knik, PI + TAU - knik]]:
 			draw_circle(c[0], straal, Color(0.8, 0.93, 1.0, 0.07))
-			draw_arc(c[0], straal + 5.0, c[1], c[2], 72, Color("7c3f49"), 15.0)
-			draw_arc(c[0], straal + 4.0, c[1], c[2], 72, Color("be5555"), 10.0)
+			draw_arc(c[0], straal + 5.0, c[1], c[2], 72, Color("8a6038"), 15.0)
+			draw_arc(c[0], straal + 4.0, c[1], c[2], 72, Color("edb952"), 10.0)
 			draw_arc(c[0], straal - 13.0, -2.5 if c[0] == l else -1.4, -1.75 if c[0] == l else -0.65, 12, Color(1, 1, 1, 0.7), 6.0)
 
 func _door_de_glazen() -> void:
@@ -197,11 +197,13 @@ func _door_de_glazen() -> void:
 	r.wereld.hang_op(g)
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var s: float = r.wereld.maat()
-	var hier: Vector2 = r.wereld.op_scherm(_punt("kuil") - Vector2(0, 34))
+	var straal := 50.0 * s                                     # hij past er helemaal in, ook van onderen: anders is het een hartje
+	var hier: Vector2 = r.wereld.op_scherm(_punt("kuil") - Vector2(-4, 42))
+	hier.y = minf(hier.y, r.paneel.position.y - straal - 10.0)
 	var daar: Vector2 = r.wereld.op_scherm(Vector2(144, 226))
 	g.midden = hier
 	var t := g.create_tween()
-	t.tween_property(g, "straal", 62.0 * s, 0.7).from(20.0 * s).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(g, "straal", straal, 0.7).from(20.0 * s).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(g, "donker", 1.0, 0.5)
 	t.tween_callback(func() -> void:
 		r.hoor("ster")
