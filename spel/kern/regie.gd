@@ -881,16 +881,20 @@ func blaas_letter(goed: String, anderen: Array, i: int, moet: String, blaast: Ca
 	_leg_bord()
 	_leg_wind()
 	hoor("knars", -6.0)
-	var keus: Array = [null]
+	var keus: Array = [null, false]                          # de letter, en: hoorde het oor een stem die het niet verstond?
 	k.getikt.connect(func(l: LetterDier, _ja: bool) -> void: if keus[0] == null: keus[0] = l)
 	k.gemist.connect(func() -> void: if _spreekt == "" and keus[0] == null and zinnen.has("leeg"): zeg(zinnen["leeg"]))
 	_wacht = {"soort": "vang", "wat": goed}
 	while not gestopt:
 		_klank_gehoord(moet, goed, k, keus)
-		var nr := 0
+		var tikken: int = zinnen["hints"].size() - 1          # de laatste hint: of tik er een aan
+		var nr := 0 if Oor.kan() else tikken
 		while not gestopt and keus[0] == null:
-			if await tot(func() -> bool: return keus[0] != null, HINT_S): break
+			await tot(func() -> bool: return keus[0] != null or keus[1] and nr < 3, HINT_S)
 			if gestopt: return
+			if keus[0] != null: break
+			if keus[1]: nr = maxi(nr, tikken)                 # het kind zei een klank, en het oor verstaat er geen een los: zeg dan meteen dat tikken ook mag
+			keus[1] = false
 			await zeg(zinnen["hints"][mini(nr, zinnen["hints"].size() - 1)])
 			nr += 1
 			if nr >= 3: k.wijs()
@@ -934,7 +938,8 @@ func _klank_gehoord(moet: String, goed: String, k: LetterZak, keus: Array) -> vo
 			for l in k.letters: if l.klank == goed: keus[0] = l
 			return
 		if u["soort"] == "geen": return
-		await tot(func() -> bool: return _spreekt == "" or keus[0] != null)
+		if u["soort"] == "stem": keus[1] = true
+		await tot(func() -> bool: return _spreekt == "" and not keus[1] or keus[0] != null)
 		await pauze(0.6)
 
 ## Een leeg bordje: het bord zegt het woord, en het kind schrijft het helemaal zelf, klank voor klank. Dan leest het wat er staat.
