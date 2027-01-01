@@ -234,14 +234,14 @@ static func poortje(p := {}) -> Array:
 
 # ------------------------------------------------------------------ wie er rondspringt
 
-## Een dikke hommel. 0 en 1: vleugels op en neer.
+## Een dikke hommel. 0 en 1: vleugels op en neer; zijn strepen blijven altijd te zien.
 static func hommel(p := {}) -> Art.Plaat:
 	var kl := {"y": Color("#FBD673"), "Y": Color("#E9B650"), "k": Color("#5B4A55"), "K": Color("#473A48"), "w": WIT[0], "W": Color("#DCEAF6"), "r": Color("#4A3B45"), "o": WIT[0]}
 	if int(p.get("beeld", 0)) % 2 == 0:
 		return Teken.vel([
 			"....WWW..WWW......", "...WwwwWWwwwW.....", "...WwwwwWwwwwW....", "....WwwwWWwwwW....", ".....rrrrrrrrr....", "...rrwwkkyyykkrr..", "..rwwwkkkyyykkkyr.", ".rwwwWkkyyyykkyyyr", ".rwwWkkkyyyykkyykr", ".rWWWkkkyyYkkkyoKr", "..rWWKKKYYYKKKYKr.", "...rrKKYYYYKKYrr..", ".....rrrrrrrrr....", "......r..r..r....."], kl, -9, -8)
 	return Teken.vel([
-		"..................", "..................", "..................", ".....rrrrrrrrr....", "...rrwwkkyyykkrr..", "..rwwwWWWWyWWWWyr.", ".rwwWWwwwwWwwwwWyr", ".rwwWwwwwwWwwwwWkr", ".rWWWWwwwWWWwwWoKr", "..rWWKWWWYYKWWYKr.", "...rrKKYYYYKKYrr..", ".....rrrrrrrrr....", "......r..r..r.....", ".................."], kl, -9, -8)
+		"..................", "..................", "..................", ".WWWW.......WWWW..", "WwwwwWrrrrrWwwwwW.", ".WWrrwwkkyyykkWW..", "..rwwwkkkyyykkkyr.", ".rwwwWkkyyyykkyyyr", ".rwwWkkkyyyykkyykr", ".rWWWkkkyyYkkkyoKr", "..rWWKKKYYYKKKYKr.", "...rrKKYYYYKKYrr..", ".....rrrrrrrrr....", "......r..r..r....."], kl, -9, -8)
 
 ## Een wit lammetje met een donker kopje. 0 staat, 1 graast, 2 springt met alle pootjes, 3 roept.
 static func lam(p := {}) -> Art.Plaat:

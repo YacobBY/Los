@@ -241,7 +241,8 @@ func dichtbij(waar := Vector2.INF) -> void:
 		wereld.van_dichtbij(1.0)
 		return
 	var hoog: float = paneel.position.y / wereld.maat() if wereld.maat() > 0.0 else 320.0      # zoveel rijen zijn er vrij, op gewone grootte
-	wereld.van_dichtbij(2.0, waar.x, maxf(0.0, waar.y + wereld._meer - hoog * 0.25))
+	var meer: float = wereld._meer
+	wereld.van_dichtbij(2.0, waar.x, clampf(waar.y + meer * 0.5 - hoog * 0.25, 0.0, maxf(0.0, 360.0 + meer * 0.5 - hoog * 0.5)))      # nooit voorbij de onderrand
 
 # ------------------------------------------------------------------ praten
 
