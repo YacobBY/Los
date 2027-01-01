@@ -4,7 +4,7 @@ De tekst staat zin voor zin in de Leesreeks (`verhalen/uitgeschreven/los-3.md`; 
 
 | | plek | wissel | leest | schrijft |
 |---|---|---|---|---|
-| 11 | `erf` | **v**est - **n**est | **nest** · **vest** · **kip zit op het vest.** · **nest** · **ei** · **kip zit op het ei.** / **kip zit op de bak.** · **poot** · **de poot is klein.** | N, en het woord EI |
+| 11 | `erf` | *est* - **n**est (de n waait weg) | **nest** · **kip zit op niks.** · **nest** · **ei** · **kip zit op het ei.** / **kip zit op de bak.** · **poot** · **de poot is klein.** | N, en het woord EI |
 | 12 | `lentewei` | boem - b**l**oem | **boem** · **bloem** · **vos ruikt aan de bloem.** / **das ruikt aan de bloem.** · **muts** · **de muts is van vos.** / **de muts is van punt.** | L |
 | 13 | `molenberg` | kast - k**w**ast | **kast** · **kwast** · **de kwast maakt een streep.** · **de deur is geel.** / **de deur is groen.** · **wie blaast daar?** | W |
 | 14 | `spoorlijn` | spoo**k** - spoo**r** | **spook** · **het spook zegt au.** · **spoor** · **de trein stopt.** · **ik kijk in de kist.** / **ik kijk in de zak.** · **ik hoor je wel.** | R |

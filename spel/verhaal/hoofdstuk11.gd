@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Lente
-## Hoofdstukje 11, het begin van verhaal 3 (lente). Het nest van Kip wordt een vest, want een vlaag met een giechel erin blies er een letter vanaf. En wie heeft er zulke kleine pootjes?
-## Wat het kind leest: nest · vest · kip zit op het vest. · nest · ei · kip zit op het ei. / kip zit op de bak. · poot · de poot is klein.
+## Hoofdstukje 11, het begin van verhaal 3 (lente). Een vlaag met een giechel erin blaast de n van het bordje: het nest is weg, en Kip zit op niks. En wie heeft er zulke kleine pootjes?
+## Wat het kind leest: nest · kip zit op niks. · nest · ei · kip zit op het ei. / kip zit op de bak. · poot · de poot is klein.
 ## Het schrijft de N, en zelf een heel woord: EI. De punten van de plek staan in plekken/erf/erf.json.
 func speel(regie: Regie) -> void:
 	r = regie
 	p = Platen.punten("erf")
-	var delen: Array[Callable] = [_haan, _vest, _nest, _ei, _zitten, _pootjes, _boem]
+	var delen: Array[Callable] = [_haan, _niks, _nest, _ei, _zitten, _pootjes, _boem]
 	var van := r.vanaf()                                # voor proeven en foto's: ?vanaf=3 begint bij het ei
 	await r.begin("erf", {"staplek": "speler"}, _zet_klaar)
-	if van == 2 and r.op_plek(): _het_is_een_vest()
+	if van == 2 and r.op_plek(): _het_is_niks()
 	if van > 4 and r.op_plek(): _er_ligt_een_ei()
 	await r.speel_delen(delen, van)
 	await r.klaar()
 
-func _z() -> int: return r.wereld.ding("vest")["s"].z_index
+func _z() -> int: return r.wereld.ding("nest")["s"].z_index
 
 func _zet_klaar() -> void:
 	_lente(p["weg"])
@@ -83,7 +83,7 @@ func _haan() -> void:
 
 # ------------------------------------------------------------------ een vlaag, en er staat iets anders
 
-func _vest() -> void:
+func _niks() -> void:
 	if not r.op_plek(): return
 	r.stap("vlaag")
 	_naar_huis()
@@ -93,46 +93,48 @@ func _vest() -> void:
 	b.schud()
 	r.hoor("plop_los")
 	b.zet("est")
-	_letter("n", b.position - Vector2(14, 0), b.position + Vector2(120, -170))
-	await r.pauze(0.7)
-	await _letter("v", Vector2(-10, 120), b.position - Vector2(16, 0), 0.8)
+	await _letter("n", b.position - Vector2(14, 0), b.position + Vector2(120, -170))
 	if not r.op_plek(): return
-	b.zet("vest")
-	r.hoor("plof")
-	_het_is_een_vest()
+	_het_is_niks()
 	r.doe("maatje", "schrik", 900)
-	await r.zeg(["zag_je_dat", "niks_aan_de_hand"])
-	await r.lees_bord("vest", "wat_staat_er")
-	await r.sluit_bord()
-	await r.zeg("nu_een_zin")
-	await r.lees("kip zit op het vest.")
-	await r.zeg("het_is_lekker_warm")
+	await r.zeg(["zag_je_dat", "niks_aan_de_hand", "kip_je_zit_op_niks", "lees_maar_wat_ik_zie"])
+	await r.lees("kip zit op niks.")
 	r.doe("maatje", "sip", 1200)
-	await r.zeg(["en_het_kriebelt", "een_beetje"])
+	await r.zeg("het_tocht")
 
-func _het_is_een_vest() -> void:
+## Het nest is weg, en Kip blijft zitten waar ze zat: in de lucht. Ze wiebelt er een beetje bij.
+func _het_is_niks() -> void:
 	if not r.op_plek(): return
 	r.hoor("poef")
 	r.wereld.deeltjes().strooi("stof", _punt("nest") - Vector2(0, 20), 14, 36.0)
 	r.eigen["nest"].self_modulate.a = 0.0                    # het nest is er niet, maar wie ernaar wijst wijst er nog naar
-	r.wereld.toon_ding("vest", true)
-	r.borden["nest"].zet("vest")
-	_hop("kip", _punt("kip_vest"), _z() + 1, 6.0, 0.25)
+	r.borden["nest"].zet("est")
+	_zweeft = true
+	_zweef()
 
-# ------------------------------------------------------------------ vest -> nest: de letters hebben zich verstopt
+var _zweeft := false
+func _zweef() -> void:
+	var k := _dier("kip")
+	if k == null: return
+	var hier: Vector2 = k.position
+	while _zweeft and is_instance_valid(k) and r.op_plek() and not Hoofd.rust:
+		k.position = hier + Vector2(0, -7.0 + sin(Time.get_ticks_msec() * 0.004) * 2.5)
+		await r.get_tree().process_frame
+
+# ------------------------------------------------------------------ est -> nest: de letters hebben zich verstopt
 
 func _nest() -> void:
 	if not r.op_plek(): return
 	r.stap("ruil_n")
-	await r.toon_bord("vest")
-	await r.wissel_letter(0, "n", ["k", "z", "h", "j"], {"los": ["letter_hoort_niet", "begin_is_anders"], "vraag": "welke_begin", "vang": ["letters_verstopt", "zie_je_hun_ogen"],
+	await r.toon_bord("est")
+	await r.vul_letter(0, "n", ["k", "z", "h", "j"], {"open": ["hier_zit_een_gat"], "vraag": "welke_begin", "vang": ["letters_verstopt", "zie_je_hun_ogen"],
 		"schuil": _schuil(), "ander": "kiekeboe", "vast": ["gevangen"], "bordje": "nest", "moet": "nest"})
 	r.sluit_bord()
 	if r.gestopt: return
 	r.stap("nest")
+	_zweeft = false
 	r.hoor("poef")
 	r.wereld.deeltjes().strooi("ster", _punt("nest") - Vector2(0, 26), 16, 40.0)
-	r.wereld.toon_ding("vest", false)
 	r.eigen["nest"].self_modulate.a = 1.0
 	r.borden["nest"].zet("nest")
 	await _hop("kip", _punt("kip_nest"), _z() + 1, 10.0, 0.3)

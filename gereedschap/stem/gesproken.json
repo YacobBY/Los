@@ -622,11 +622,6 @@
 "poging": 3,
 "gehoord": "Een beest? Op het plein?"
 },
-"nl/een_beetje": {
-"merk": "9636a87e7a1d",
-"poging": 1,
-"gehoord": "Een beetje."
-},
 "nl/een_bus_eindelijk": {
 "merk": "2e59003906e4",
 "poging": 4,
@@ -676,11 +671,6 @@
 "merk": "6c6c64cf53bd",
 "poging": 223,
 "gehoord": "Nu is het eind anders."
-},
-"nl/en_het_kriebelt": {
-"merk": "08b746a1fab5",
-"poging": 2,
-"gehoord": "En het kriebelt!"
 },
 "nl/en_ik_wil_het_beest": {
 "merk": "49359ab70a9d",
@@ -909,11 +899,6 @@
 "poging": 4,
 "gehoord": "Dat is geen soep, dat is inkt van de pen."
 },
-"nl/het_is_lekker_warm": {
-"merk": "29f10e2b9029",
-"poging": 322,
-"gehoord": "Het is lekker warm."
-},
 "nl/het_is_nacht_haan": {
 "merk": "207bb4cd5ef4",
 "poging": 3,
@@ -940,6 +925,11 @@
 "merk": "e142f28ea7d9",
 "poging": 3,
 "gehoord": "En het tikt overal."
+},
+"nl/het_tocht": {
+"merk": "2e7941feea09",
+"poging": 3,
+"gehoord": "Het tocht wel een beetje."
 },
 "nl/het_wordt_donker": {
 "merk": "e569d51bd498",
@@ -1596,6 +1586,11 @@
 "poging": 1,
 "gehoord": "Kijk, van mij!"
 },
+"nl/kip_je_zit_op_niks": {
+"merk": "b4bc33187304",
+"poging": 3,
+"gehoord": "Kip, je nest is weg!"
+},
 "nl/kom_mee_kat": {
 "merk": "feeedfee8d73",
 "poging": 4,
@@ -1661,6 +1656,11 @@
 "merk": "3a60bbf4b5aa",
 "poging": 121,
 "gehoord": "Lees maar hardop!"
+},
+"nl/lees_maar_wat_ik_zie": {
+"merk": "09bb75b61200",
+"poging": 21,
+"gehoord": "Lees maar waar ze nu op zit!"
 },
 "nl/lees_nog_eens": {
 "merk": "193f4bd17c12",
@@ -4338,6 +4338,11 @@
 "merk": "06fb69670bfb",
 "poging": 2,
 "gehoord": "Daar staat niet."
+},
+"woord/niks": {
+"merk": "fe1782211ae3",
+"poging": 2,
+"gehoord": "Daar staat... niks!"
 },
 "woord/noot": {
 "merk": "008d61ece0d2",
