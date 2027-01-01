@@ -7,16 +7,17 @@ Nodig: een python met torch, transformers, soundfile en scipy, en espeak-ng (zie
 import sys, os, json, glob, re
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER); import spreek
-ZO = {"een": "un"}      # een andere spelling voor de stem, als dat helpt
+ZO = {"een": ["un", "'n", "uhn"]}      # andere spellingen voor de stem, als dat helpt
 KLINKT = {"een": list("ən")}      # zo moet het klinken, als espeak het anders leest: een is hier het lidwoord, niet het getal (de eigenaar, 1 januari 2027)
+ZAAD = int(os.environ.get("WOORDJE_ZAAD", 0))      # WOORDJE_ZAAD=20: andere pogingen dan de vorige keer
 def plan(m, woorden):
     W = spreek.lees(HIER + "/wie.json")["punt"]; P = []
     for w in woorden:
         lang = bool(re.search("aa|ee|oo|uu|ie|oe|eu|ui|ij|ei|ou|au", w))
         for n, k in enumerate((.62, .75) if lang else (.36, .46)):
             na = lambda x: re.sub(r"(?<=[aeiou])r(?![aeiou])", x, w)                  # een r na een klinker slikt hij in: een van deze spellingen haalt hem terug
-            for v, t in enumerate(dict.fromkeys([ZO.get(w, w), na("р"), na("rr"), na("r'r"), na("ŕ"), na("rĕ")])):
-                P.append(spreek.regel(f"w-{w}-{n}{v}", spreek.LEES, [["calm, clear and warm", "Ik lees:"], .5, ["reading one short word aloud, crisp and quick, not stretched, falling tone", t[0].upper() + t[1:] + ".", k]], 1.4, f"{HIER}/{W['voorbeeld']}") | {"zaden": list(range(1, 9 if na("р") == w else 7)), "doel": w})
+            for v, t in enumerate(dict.fromkeys([*ZO.get(w, [w]), na("р"), na("rr"), na("r'r"), na("ŕ"), na("rĕ")] if w not in ZO else ZO[w])):
+                P.append(spreek.regel(f"w-{w}-{n}{v}", spreek.LEES, [["calm, clear and warm", "Ik lees:"], .5, ["reading one short word aloud, crisp and quick, not stretched, falling tone", t[0].upper() + t[1:] + ".", k]], 1.4, f"{HIER}/{W['voorbeeld']}") | {"zaden": [ZAAD + z for z in range(1, 9 if na("р") == w else 7)], "doel": w})
     os.makedirs(m, exist_ok=True); json.dump(P, open(m + "/plan.json", "w"), ensure_ascii=False, indent=1); print(sum(len(q["zaden"]) for q in P), "opnamen")
 MAG = {"a": "aɑʌɐ", "e": "ɛæ", "i": "ɪ", "o": "ɔʊ", "u": "ʏøəʌœɵ"}      # zo klinkt een korte klinker. klankoor.ver() let niet op lang en kort, en daar gaat het hier juist om
 def klinker(w, h):
@@ -63,7 +64,7 @@ def kies(m, alleen=()):
     if os.path.basename(m.rstrip("/")) == "ruw" or os.environ.get("WOORDJE_RUW"): P += [(q["naam"][6:], q["pad"]) for r in sorted(glob.glob(spreek.RUW + "/*/luister.json")) for q in spreek.lees(r) if q["naam"].startswith("woord-") and os.path.exists(q["pad"])]      # wat spreek.py al insprak ("Daar staat: kat."), opnieuw geknipt
     for w, p in P:
         if alleen and w not in alleen: continue
-        x, sr = sf.read(p, dtype="float64"); x = spreek.laatste(x, sr)
+        x, sr = sf.read(p, dtype="float64"); x = x if os.path.basename(p).startswith("w-") and "-heel" in p else spreek.laatste(x, sr)      # -heel in de naam: het woord is al uitgeknipt
         if x is None: continue
         y = spreek.even_hard(x, sr); h = hoor1(y, sr); H.setdefault(w, []).append((K.ver(doel(w, K), K.kaal(h)) + klinker(w, h) + eind(w, h, K) + begin(w, h, K), abs(len(y) / sr - (.42 if re.fullmatch(r"[^aeiou]*[aeiou][^aeiou]+", w) else .55)), p, h, y, sr))
     L = spreek.lees(spreek.LOG, {}); U = spreek.alles()
@@ -72,6 +73,15 @@ def kies(m, alleen=()):
         if os.path.exists(q): x, sr = sf.read(q, dtype="float64", always_2d=True); x = x.mean(1); h = hoor1(x, sr); R.append((K.ver(doel(w, K), K.kaal(h)) + klinker(w, h) + eind(w, h, K) + begin(w, h, K), 0.0, "NU", h, x, sr))
         R.sort(key=lambda q: q[:2])
     del M; torch.cuda.empty_cache() if OP == "cuda" else None; tweede(H, K)
+    if os.environ.get("WOORDJE_KAND"):                                                # niet kiezen maar voorleggen: de eigenaar hoorde dat de gekozene raar klinkt. Vier verschillende, de beste eerst
+        d = os.environ["WOORDJE_KAND"]; os.makedirs(d, exist_ok=True); uit = spreek.lees(d + "/kand.json", {})
+        for w, R in H.items():
+            nu = L.get("woord/" + w, {}).get("poging", ""); nl_w = lambda q: w[0] == "w" and q[3].split(" /")[0][:1] in ("ʋ", "v"); R = sorted([q for q in R if q[2] != "NU" and os.path.basename(os.path.dirname(q[2]))[:8] + "/" + os.path.basename(q[2])[:-4] != nu], key=lambda q: (q[0] - (1.2 if nl_w(q) else 0), q[1])); G = []
+            for q in R:
+                if len(G) < int(os.environ.get("WOORDJE_KAND_N", 4)) and not any(g[3].split(" /")[0] == q[3].split(" /")[0] and abs(len(g[4]) / g[5] - len(q[4]) / q[5]) < .05 for g in G): G.append(q)
+            for i, q in enumerate(G, 1): spreek.ogg(q[4], q[5], f"{d}/{w}-{i}.ogg")
+            uit[w] = [{"nr": i, "van": q[2], "hoort": q[3], "cijfer": round(q[0], 2), "duur": round(len(q[4]) / q[5], 2)} for i, q in enumerate(G, 1)]; print(w, [(x["hoort"], x["duur"]) for x in uit[w]])
+        json.dump(uit, open(d + "/kand.json", "w"), ensure_ascii=False, indent=1); return
     for w, R in H.items():
         R.sort(key=lambda q: (q[0] - (.3 if q[2] == "NU" else 0), q[1])); v, _, p, h, y, sr = R[0]; doel_ = "".join(doel(w, K))
         if p == "NU": print(f"{w:8} moet {doel_:8} blijft zoals hij was {v:.1f} [{h}] | daarna", [f"{q[0]:.1f} [{q[3]}]" for q in R[1:4]]); continue

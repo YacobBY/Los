@@ -3386,8 +3386,10 @@
 },
 "woord/den": {
 "merk": "00d408d44534",
-"poging": 3,
-"gehoord": "Daar staat den..."
+"poging": "woordje8/w-den-10_21",
+"gehoord": "d ɛ n / Den.",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/deur": {
 "merk": "13d9c3b8054b",
@@ -3487,9 +3489,10 @@
 },
 "woord/een": {
 "merk": "792276b4934b",
-"poging": "woordje5/w-een-00_7",
-"gehoord": "ə5 n / Een...",
-"vast": "woordje.py"
+"poging": "woordje8/w-een-12_23",
+"gehoord": "ɪ n / Een.",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/eet": {
 "merk": "89f47aff1498",
@@ -3581,9 +3584,10 @@
 },
 "woord/haal": {
 "merk": "b1392253430b",
-"poging": "woordje5/w-haal-00_5",
-"gehoord": "h a l / Haal.",
-"vast": "woordje.py"
+"poging": "woordje8/w-haal-10_24",
+"gehoord": "h a l / Hoe?",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/haan": {
 "merk": "d7854e34e247",
@@ -3744,9 +3748,10 @@
 },
 "woord/hoor": {
 "merk": "9bd4bc3a89f9",
-"poging": "w-hoor-03_2",
+"poging": "woordje8/w-hoor-13_24",
 "gehoord": "h oː r / Hoor.",
-"vast": "woordje.py"
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/hoorn": {
 "merk": "d1e7c940920b",
@@ -4454,9 +4459,10 @@
 },
 "woord/niet": {
 "merk": "06fb69670bfb",
-"poging": "a6080fb6/woord-niet_1",
-"gehoord": "n i t / Niet.",
-"vast": "woordje.py"
+"poging": "woordje8/w-niet-10_3",
+"gehoord": "n iː t / Niet.",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/niks": {
 "merk": "fe1782211ae3",
@@ -4959,9 +4965,10 @@
 },
 "woord/staat": {
 "merk": "e88696510049",
-"poging": "498de6ea/woord-staat_2",
-"gehoord": "s t a / Staat...",
-"vast": "woordje.py"
+"poging": "woordje8/w-staat-00_1",
+"gehoord": "s t a t / Staat.",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/steen": {
 "merk": "74f92509b1eb",
@@ -5154,9 +5161,10 @@
 },
 "woord/top": {
 "merk": "2a1659a9cefc",
-"poging": "woordje7/w-top-10_3",
-"gehoord": "t ɔ p / Top.",
-"vast": "woordje.py"
+"poging": "woordje8/w-top-10_24",
+"gehoord": "t ɔ p / Top!",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/tor": {
 "merk": "a086eef9d79a",
@@ -5564,9 +5572,10 @@
 },
 "woord/wortel": {
 "merk": "6838c9316f32",
-"poging": "w-wortel-10_2",
-"gehoord": "w uː t ə l / wortel",
-"vast": "woordje.py"
+"poging": "woordje8/w-wortel-04_22",
+"gehoord": "v oː t ə l / Wortel",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/zaag": {
 "merk": "6bd9600db28d",
@@ -5601,8 +5610,10 @@
 },
 "woord/zeef": {
 "merk": "34e691368779",
-"poging": 1,
-"gehoord": "Daar staat zeef."
+"poging": "woordje8/w-zeef-10_23",
+"gehoord": "z eː f / Zeef",
+"vast": "woordje.py",
+"mens": "gekozen door de eigenaar, 1 januari 2027"
 },
 "woord/zeep": {
 "merk": "a5466c89459c",
