@@ -8,10 +8,10 @@ In dit dorp is alles wat er op zijn bordje staat. Vannacht waaiden de letters lo
 
 **[Speel Los](https://yacobby.github.io/Los/)** op een telefoon, tablet of computer.
 
-**Stand (31 december 2026):** hoofdstukje 1 en 2 zijn te spelen, naar schatting vier tot vijf minuten per stuk. Een probeerversie: er heeft nog geen kind mee gespeeld.
+**Stand (1 januari 2027):** hoofdstukje 1 tot en met 5 zijn te spelen, naar schatting vier tot vijf minuten per stuk, en er zijn vier losse spelletjes: het lege bord, de woordtrap, de gekke molen en letters vissen. Een probeerversie: er heeft nog geen kind mee gespeeld.
 
 ```
-gereedschap/spel/test.sh              # alle proeven, tien tellen
+gereedschap/spel/test.sh              # alle proeven, een halve minuut
 gereedschap/spel/bouw.sh              # de webversie, in tmp/uit
 node gereedschap/spel/serveer.js      # en die op http://localhost:8655/ (met --lan ook op een telefoon in huis)
 ```
