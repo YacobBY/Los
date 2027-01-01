@@ -17,10 +17,12 @@ De tekst staat zin voor zin in de Leesreeks (`verhalen/uitgeschreven/los-3.md`; 
 - **Woorden die het bord alleen heel zegt** (`Klanken.heel`): *wind* en *kind* (de d klinkt als een t), en alles op eer, oor en eur (*spoor, deur*).
 - **Moeilijker lezen vanaf hoofdstukje 13:** halverwege E3 (`Klanken.FASEN`): drie medeklinkers naast elkaar (*streep*), ch, en eer, oor, eur.
 - **Wie iets op heeft of een zwarte snuit:** `PratendPortret.kleed("das", "das@roet")` voor zijn hoofd in de balk; op de plek is het een eigen dier (`das@roet`). Elk hoofdstukje begint weer gewoon.
+- **Een liggend tablet** laat niet de hele molen zien. Gaat het om het bord op het dak, dan `_kijk_op()`; daarna weer `_kijk_neer()`, naar wie er op de grond staat. Op een telefoon verandert er niets.
 - De kleur die het kind de molendeur geeft in hoofdstukje 13 is in hoofdstukje 15 nog zo (`Staat.gegevens["deur"]`).
 - De spullen staan in `beeld/los_spul3.json` (getekend in de Leesreeks, `productie/gaten-los.md`). Wat de hoofdstukjes delen staat in `spel/verhaal/lente.gd`.
 
 ## Wat er nog moet
 - **De stemmen:** Kip, het spook en het vosje hebben nog geen stem in `wie.json`, en van de lente is nog niets ingesproken. De nieuwe leeswoorden staan in `spreek.py`; *rind, mind, pind, zind* zegt alleen het bord.
 - **Losse klanken** die er nog niet zijn: f, g, ui, eu en ch.
+- **Kleine dingen die anders zijn dan in de tekst:** op `lentewei` is geen vijver en geen schuurtje. Het eind van de lange sjaal glipt daar weg achter de boom; de vis is er niet.
 - De spelletjes uit de tekst (de woordtrap, de zinnenmolen) zijn niet gebouwd.

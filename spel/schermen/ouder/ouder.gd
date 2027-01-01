@@ -19,7 +19,7 @@ func begin(_g: Dictionary) -> void:
 	k.add_theme_constant_override("separation", 10)
 	rol.add_child(k)
 	_tekst(k, "Voor grote mensen", 24)
-	_tekst(k, "Los is een leesspel voor groep 3, op het niveau van AVI-1 (nu AVI-Start en een beetje M3). Je kind leest korte woorden en zinnen hardop voor, en het spel luistert mee.")
+	_tekst(k, "Los is een leesspel voor groep 3. Het begint op AVI-Start (vroeger AVI-1) en wordt per verhaal een stapje moeilijker, tot halverwege E3. Je kind leest korte woorden en zinnen hardop voor, en het spel luistert mee.")
 	_tekst(k, "Het geluid van je kind wordt op dit toestel verwerkt. Het wordt niet bewaard en gaat nergens heen.")
 	_tekst(k, "Letters heten hier zoals op school: de m is \"mmm\" en niet \"em\". Een tik op een woord en Punt helpt.")
 	_knop(k, "mic", "Microfoon: " + ("aan" if Oor.kan() else "uit, tik om het te vragen"), func(b: Button) -> void:
