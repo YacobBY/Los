@@ -17,7 +17,7 @@ var _kleur := "geel"
 
 func _zet_klaar() -> void:
 	_lente(p["weg"])
-	r.wereld.kijk_omhoog(true, true, 20.0)                  # op een liggend tablet valt het bord boven op de molen anders buiten beeld
+	_kijk_neer()
 	r.wereld.zet_beeld("deur", "deur#hout")
 	r.wereld.zet_beeld("verf", "verf#half")
 	for q: Array in [["speler", "speler"], ["maatje", "maatje"]]: if _dier(q[0]) != null: _dier(q[0]).zet_neer(_voxel(_punt(q[1])))
@@ -193,6 +193,7 @@ func _wie_blaast() -> void:
 	await r.zeg("gras_staat_stil")
 	if not r.op_plek(): return
 	r.stap("schaduw")
+	_kijk_op()
 	r.wereld.toon_ding("sjaal", true)
 	r.wereld.zet_beeld("schaduw", "schaduw#blaast")
 	r.wereld.toon_ding("schaduw", true)
@@ -217,7 +218,8 @@ func _wie_blaast() -> void:
 		t.tween_property(s["s"], "modulate:a", 0.0, 0.35)
 		await t.finished
 	r.wereld.toon_ding("sjaal", false)
-	await r.pauze(0.5)
+	_kijk_neer()
+	await r.pauze(0.8)
 	if not r.op_plek(): return
 	var d := _spul("neusdruppel_" + _kleur, _dier("das").voet() + Vector2(8, -150), 3150, "druppel")
 	_dier("das").draai(0)

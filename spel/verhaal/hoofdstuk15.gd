@@ -10,6 +10,7 @@ func speel(regie: Regie) -> void:
 	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=3 begint bij het woord wind
 	await r.begin("molenberg", {"staplek": "speler"}, _zet_klaar)
 	if van > 1 and r.op_plek(): _zet("vos", "vos@hoed", _punt("vos"), 0)
+	if van in [1, 5, 6, 7]: _kijk_neer()
 	if van == 4 and r.op_plek(): r.borden["wind"].zet(" ind")
 	if van > 4 and r.op_plek(): _met_muts()
 	if van > 5 and r.op_plek(): _eigen_bordje()
@@ -21,7 +22,7 @@ var _slag := 0
 
 func _zet_klaar() -> void:
 	_lente(["kwast", "kast", "sokken", "sok", "stapjes", "schaduw", "verfpot", "sjaal", "wolk"])
-	r.wereld.kijk_omhoog(true, true, 20.0)
+	_kijk_op()
 	var kleur: String = Staat.gegevens.get("deur", "")
 	r.wereld.zet_beeld("deur", "deur#" + (kleur if kleur in ["geel", "groen"] else "geel"))
 	r.wereld.zet_beeld("verf", "verf#streep")
@@ -111,6 +112,7 @@ func _gevonden() -> void:
 	await r.pauze(0.6)
 	await r.zeg("daar_zit_hij")
 	await r.tik("vosje", ["hint_op_de_wagon", "tik_op_die_kleine"], "tik_op_die_kleine")
+	_kijk_neer()
 	await _pfff(1300, 1.0)
 	r.doe("maatje", "schrik", 1200)                          # al zijn stekels plat naar achteren
 	r.wereld.beef(Vector2(1, 0), 0.5)
@@ -174,6 +176,8 @@ func _staat_er_iets() -> void:
 	if not r.op_plek(): return
 	r.stap("letters")
 	await r.zeg("was_jij_dat")
+	_kijk_op()
+	await r.pauze(0.5)
 	await _pfff(900, 0.4)
 	r.borden["wind"].schud()
 	r.hoor("wapper")
@@ -235,6 +239,7 @@ func _kind() -> void:
 	await r.pauze(0.7)
 	await r.zeg("dat_ben_ik")
 	if not r.op_plek(): return
+	_kijk_neer()
 	# Vos zegt niets. Hij haalt de kleine muts uit de kist, en zet hem die op.
 	await _ga("vos", Vector2(166, 334), 0)
 	r.wereld.zet_beeld("kist", "kist#mutsje")

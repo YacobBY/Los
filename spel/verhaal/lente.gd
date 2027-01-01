@@ -28,6 +28,10 @@ func _lente(weg: Array, geluid := "wind") -> void:
 	PratendPortret.kleed("das", "das@bril")
 	for d: String in weg: r.wereld.toon_ding(d, false)
 
+## Op een liggend tablet past de molen niet in zijn geheel in beeld. Kijk dan omhoog, naar het bord op het dak, of naar de grond, waar iedereen staat. Op een telefoon zie je alles, en verandert er niets.
+func _kijk_op() -> void: if r.op_plek(): r.wereld.kijk_omhoog(true, true, 20.0)
+func _kijk_neer() -> void: if r.op_plek(): r.wereld.kijk_omhoog(true, true, 360.0)
+
 ## Een vlaag wind, met een giechel erin. Je ziet niemand.
 func _vlaag(hard := 1.0) -> void:
 	r.hoor("windvlaag", -3.0 + 5.0 * hard)
