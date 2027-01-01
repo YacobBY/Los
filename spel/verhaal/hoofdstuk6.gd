@@ -3,7 +3,7 @@ extends Winter
 ## Hoofdstukje 6, het begin van verhaal 2 (winter). Op het plein staat Vos tot zijn enkels in een plas soep, want op het bordje van de stoep viel een letter tussenuit.
 ## Wat het kind leest: een beest op het plein. · soep · kok · vos eet met een pen. / vos eet uit een pan. · ik eet soep. · de soep is op. · stoep
 ## De punten van de plek staan in plekken/dorpsplein/dorpsplein.json.
-const KAR := Vector2(42, 58)            ## waar de kar staat, vanaf de voet van Koe
+const KAR := Vector2(52, 62)            ## waar de kar staat, vanaf de voet van Koe
 
 func speel(regie: Regie) -> void:
 	r = regie
@@ -166,6 +166,8 @@ func _soep() -> void:
 	await r.schuif_open(1, ["hier_zit_een_gat", "letter_uit_gevallen"], "soep")
 	await r.pauze(0.4)
 	await r.sluit_bord()
+	_ga("speler", _thuis("speler"), 0)                       # opzij, want daar komt iemand aan
+	_ga("maatje", _thuis("maatje"), 3)
 
 # ------------------------------------------------------------------ de kok, met haar kar en haar lepel
 

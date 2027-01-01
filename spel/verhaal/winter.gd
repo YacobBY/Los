@@ -49,6 +49,7 @@ func _later(s: float, f: Callable) -> void:
 ## Het plein zoals het in elk hoofdstukje staat: wat er nu niet hoort is weg, en het eerste vel hangt op het aanplakbord.
 func _plein(weg: Array) -> void:
 	Geluid.sfeer("sneeuw")
+	r.wereld.deeltjes().winter = true
 	for d: String in weg: r.wereld.toon_ding(d, false)
 	r.wereld.zet_beeld("slinger", "slinger#uit")
 	r.aanwijs["lantaarn"] = _vak("lantaarn")
@@ -126,11 +127,11 @@ func _rij_kar(naar: Vector2, af: Vector2, kijkt := -1) -> void:
 
 ## De kar met wat erop ligt.
 func _kar_op(px: Vector2) -> void:
-	for q: Array in [["kar", Vector2.ZERO, 0], ["karpan", Vector2(-20, -36), 1], ["karpen", Vector2(18, -36), 1], ["karsoep", Vector2(2, -36), 1]]:
+	for q: Array in [["kar", Vector2.ZERO, 0], ["karpan", Vector2(-12, -36), 1], ["karpen", Vector2(20, -37), 1], ["karsoep", Vector2(2, -36), 1]]:
 		if not r.eigen.has(q[0]) or not is_instance_valid(r.eigen[q[0]]): continue
 		r.eigen[q[0]].position = (px + q[1]).round()
 		r.eigen[q[0]].z_index = r.wereld.laag(px) + q[2]
-	for q: Array in [["karpan", Vector2(-20, -18)], ["karpen", Vector2(20, -18)]]: if r.borden.has(q[0]): r.borden[q[0]].position = px + q[1]
+	for q: Array in [["karpan", Vector2(-19, -18)], ["karpen", Vector2(19, -18)]]: if r.borden.has(q[0]): r.borden[q[0]].position = px + q[1]
 
 ## Een staplek van de plek, in kunstpixels.
 func _thuis(staplek: String) -> Vector2:
