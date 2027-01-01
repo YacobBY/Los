@@ -247,6 +247,98 @@
   "klop": [
    "ding",
    1
+  ],
+  "bong": [
+   "ding",
+   1
+  ],
+  "tingting": [
+   "ding",
+   1
+  ],
+  "oe": [
+   "dier",
+   1
+  ],
+  "pfft": [
+   "grap",
+   1
+  ],
+  "slurp": [
+   "ding",
+   1
+  ],
+  "dreun": [
+   "ding",
+   1
+  ],
+  "krak": [
+   "ding",
+   1
+  ],
+  "klok_tik": [
+   "ding",
+   1
+  ],
+  "lepel_tinkt": [
+   "ding",
+   1
+  ],
+  "kar_kraakt": [
+   "ding",
+   1
+  ],
+  "giechel": [
+   "dier",
+   2
+  ],
+  "tiktak": [
+   "ding",
+   1
+  ],
+  "bel": [
+   "ding",
+   1
+  ],
+  "hee": [
+   "dier",
+   1
+  ],
+  "schuif": [
+   "ding",
+   1
+  ],
+  "bonk": [
+   "grap",
+   1
+  ],
+  "blub": [
+   "ding",
+   1
+  ],
+  "sneeuwbal": [
+   "natuur",
+   1
+  ],
+  "stap_sneeuw": [
+   "stap",
+   2
+  ],
+  "zucht": [
+   "dier",
+   1
+  ],
+  "ting": [
+   "ding",
+   1
+  ],
+  "doek": [
+   "ding",
+   1
+  ],
+  "knip": [
+   "ding",
+   1
   ]
  },
  "sfeer": {
@@ -255,7 +347,9 @@
   "wind": 13.0,
   "vuur": 15.0,
   "sneeuw": 9.0,
-  "binnen": 11.0
+  "binnen": 11.0,
+  "windgat": 6.0,
+  "tikken": 4.0
  },
  "sfeer_db": -13.0
 }

@@ -11,7 +11,7 @@ import sys, os, re, json, glob, hashlib, subprocess
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); WORTEL = os.path.abspath(HIER + "/../.."); STEM = WORTEL + "/spel/stem"; LOG = HIER + "/gesproken.json"; RUW = os.environ.get("RUW", WORTEL + "/tmp/stem-ruw")
 lees = lambda p, anders=None: json.load(open(p)) if os.path.exists(p) else anders
-WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe".split()
+WOORDEN = "kat boom boot tak zak haan ik ben vos eet kaas zit in de een het is los das bos bus tas jas mat van op pen pan vis doos roos maan aan moe ook boek toe beest plein soep kok met uit stoep bil bril zet poot groot wil mee weg klok tikt vlok mijn neus staart trek klim vent vest pak sok muts dag feest dat was best nest".split()
 LEES = "A young, bright, warm female voice in an audio book for young children who learn to read, showing them how words and speech sounds are said: very clear, friendly, close by. Native Dutch from the Netherlands. Clean close-mic studio recording, no music."
 def lang(t, f=1.0):
     """Zo lang duurt een stukje ongeveer: het programma wil het van tevoren weten."""

@@ -18,6 +18,9 @@ static var figuren := {
 	"vos": {"naam": "Vos", "portret": "vos", "plaat": "vos"},
 	"das": {"naam": "Das", "portret": "das", "plaat": "das"},
 	"haan": {"naam": "Haan", "portret": "", "plaat": "haan"},
+	"koe": {"naam": "Koe", "portret": "koe", "plaat": "koe"},
+	"beest": {"naam": "Beest", "portret": "beest", "plaat": "beest"},
+	"vent": {"naam": "Vent", "ding": ["waslijntuin", "vent#0"]},      # hij hangt aan de lijn: een ding dat praat
 }
 const INVAL := "egel@punt"         ## wie nog geen eigen plaat heeft
 
@@ -64,7 +67,8 @@ func _init() -> void:
 func zet(wie_: String, gevoel_ := "neutraal") -> void:
 	wie = wie_
 	gevoel = gevoel_
-	_ding = null
+	var d: Array = figuren.get(wie_, {}).get("ding", [])
+	_ding = Platen.ding(d[0], d[1]) if d.size() == 2 and Platen.heeft_ding(d[0], d[1]) else null
 	_teken()
 
 func zet_ding(q: Platen.Plaat) -> void:
