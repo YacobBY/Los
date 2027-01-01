@@ -101,8 +101,8 @@ class Wolkje extends Node2D:
 		draw_style_box(v, Rect2(-b * 0.5, -26, b, 21))
 		draw_string(Stijl.LEES_VET, Vector2(-b * 0.5 + 6.0, -10), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("4b3f52"))
 
-## Het beest zegt zacht "oe": een geluid, geen woord. `waar` = waar het wolkje hangt.
-func _oe(id: String, waar: Vector2) -> void:
+## Het beest zegt zacht "oe": een geluid, geen woord. `waar` = waar het wolkje hangt. `zolang` = wat er klinkt zolang er geen opname is.
+func _oe(id: String, waar: Vector2, zolang := "oe") -> void:
 	if not r.op_plek(): return
 	var w := Wolkje.new()
 	w.tekst = Zinnen.tekst(id).to_lower().trim_suffix(".")
@@ -110,8 +110,8 @@ func _oe(id: String, waar: Vector2) -> void:
 	r.wereld.toneel().add_child(w)
 	if ResourceLoader.exists("res://stem/nl/%s.ogg" % id): await r._klink("nl/" + id)
 	else:
-		r.hoor("oe")
-		await r.pauze(1.2)
+		r.hoor(zolang)
+		await r.pauze(1.2 if zolang == "oe" else 0.5)
 
 ## Koe met haar koksmuts, en haar lepel in haar bek.
 func _koe(px: Vector2, kijkt := 0) -> Node2D:

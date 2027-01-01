@@ -21,16 +21,18 @@ func gegevens() -> Dictionary:
 	return {
 		"naam": "Het spoor", "gebied": "dorp", "geluid": "wind", "avond": true,
 		"vloer": vv([[76, 292], [150, 255], [214, 223], [262, 200], [262, 346], [14, 346], [14, 328]]),
-		"staan": {"speler": v(128, 322) + [1], "maatje": v(180, 334) + [3], "vos": v(232, 306) + [3], "bij_spook": v(84, 312) + [2], "bij_wagon": v(190, 247) + [1]},
+		"staan": {"speler": v(150, 318) + [1], "maatje": v(204, 329) + [3], "vos": v(242, 298) + [3], "bij_spook": v(84, 312) + [2], "bij_wagon": v(190, 247) + [1]},
 		"eigen_zit": ["bij_spook", "bij_wagon"],
 		"uitgangen": [{"id": "berg", "naar": "molenberg", "vlak": [236, 236, 34, 64], "loop": v(252, 268), "richting": "rechts"}],
 		"grapjes": [
 			{"id": "trein", "ding": "trein", "vlak": [70, 176, 74, 72], "geluid": "toeter", "doet": [{"hop": 2}, {"deeltjes": "stof"}, {"wacht": 200}, {"hop": 2}]},
 			{"id": "wagon", "ding": "wagon", "vlak": [192, 110, 76, 76], "geluid": "giechel", "doet": [{"schud": 2}, {"wacht": 300}, {"schud": 2}]},
-			{"id": "sein", "ding": "sein", "vlak": [220, 48, 46, 56], "geluid": "klik", "doet": [{"beeld": "sein#groen", "ms": 900}, {"geluid": "klik"}, {"beeld": "sein#rood", "ms": 100}]},
+			{"id": "sein", "ding": "sein", "vlak": [220, 48, 46, 56], "geluid": "klik", "doet": [{"beeld": "sein#groen", "ms": 900}, {"geluid": "klik"}, {"beeld": "sein#rood", "ms": 100}],
+				"derde": [{"beeld": "sein#groen", "ms": 260}, {"beeld": "sein#rood", "ms": 260}, {"beeld": "sein#groen", "ms": 260}, {"geluid": "toeter"}, {"beeld": "sein#rood", "ms": 260}, {"beeld": "sein#groen", "ms": 700}, {"beeld": "sein#rood", "ms": 100}]},
 			{"id": "klokje", "ding": "klokje", "vlak": [52, 124, 40, 40], "geluid": "koekoek", "doet": b_("klokje", [[1, 140], [2, 140], [3, 140], [1, 120], [2, 120], [3, 120], [0, 100]])},
 			{"id": "spook", "ding": "spook", "vlak": [4, 228, 60, 62], "geluid": "plop", "doet": b_("spook", [[1, 700], [0, 300], [2, 900], [0, 100]])},
-			{"id": "koffer", "ding": "koffer", "vlak": [224, 192, 40, 38], "geluid": "kwaak", "doet": b_("koffer", [[1, 700], [0, 200], [1, 400], [2, 1100], [1, 240], [0, 100]])}],
+			{"id": "koffer", "ding": "koffer", "vlak": [224, 192, 40, 38], "geluid": "kwaak", "doet": b_("koffer", [[1, 700], [0, 200], [1, 400], [2, 1100], [1, 240], [0, 100]]),
+				"derde": b_("koffer", [[1, 300], [2, 300]]) + [{"geluid": "kwaak"}, {"hop": 5}] + b_("koffer", [[2, 300]]) + [{"hop": 5}] + b_("koffer", [[2, 500], [1, 240], [0, 100]])}],
 		"verstop": [plekje("bij_bankje", 236, 282), plekje("langs_de_baan", 190, 246), plekje("voor_links", 64, 334), plekje("voor_rechts", 216, 340)],
 	}
 
@@ -98,7 +100,7 @@ func bouw() -> void:
 	dingen.append({"id": "rookring", "plaat": "niets", "x": X + 2, "z": LOCO + 9, "y": 46, "d": 30, "ver": false, "beeld": ["niets"], "ms": 200, "lus": false})      # met zet_beeld("rookring", "rookring") is hij er
 	ding("treinrijdt", "rijdt", X, LOCO, 4, {"als": "treinrijdt", "ms": 130, "d": 1, "blok": false})
 	# --- aan onze kant: de overweg, een struik, het bankje
-	los("slagboom", "slagboom_", Vector2(130, 276), 2, {"lus": false})
+	los("slagboom", "slagboom_", Vector2(120, 280), 2, {"lus": false})
 	platen["slagboom#dicht"] = platen["slagboom#0"]
 	platen["slagboom#open"] = platen["slagboom#1"]
 	los("struik", "struikje", Vector2(26, 322), 1, {"lus": false})
@@ -116,47 +118,30 @@ func bouw() -> void:
 	for z in [STATION - 11, STATION + 11]: lichtje(PERRON + 3, z, 14, 30)
 	lichtje(X, LOCO + 22, 22, 40)
 	if not avond:
-		_gloed("trein", "trein_", {"nacht": true}, Vector3(-999, -999, 0))
-		_helder("spook", 0.52)
-		_lamp("sein", [Palet.ROOD[2]])
+		for i in 4: _avondplaat("spook#%d" % i, platen["spook#%d" % i], 0.52)
+		_avondplaat("sein#0", platen["sein#0"], 0.0, [Palet.ROOD[2]])
+		_avondplaat("sein#rood", platen["sein#0"], 0.0, [Palet.ROOD[2]])
+		_avondplaat("sein#groen", platen["sein#groen"], 0.0, [Color("#6CCB8A")])
+		_avondplaat("trein#0", _plaat("trein_", {"nacht": true}))
+		for i in 4: _avondplaat("treinrijdt#%d" % i, _plaat("rijdt", {"beeld": i, "nacht": true}))
 
-## Wat 's avonds licht geeft krijgt een eigen avondplaat; alleen het lichtje op `bij` (x, z, y) schijnt erop. Uit plekken/station van Leesspel.
-func _gloed(ding_id: String, naam: String, p: Dictionary, bij: Vector3) -> void:
-	for d in dingen:
-		if d.id != ding_id: continue
-		var alle := lichtjes
-		lichtjes = alle.filter(func(l): return l[0] == pixel(bij.x, bij.y, bij.z))
-		platen[d.plaat + "@avond"] = uitsnede(_plaat(naam, p), pixel(d.x, d.z, d.y))
-		lichtjes = alle
-		d["avond"] = d.plaat + "@avond"
-
-## Een gekleurde lamp die 's avonds brandt: die kleur blijft helder.
-func _lamp(ding_id: String, kleuren: Array) -> void:
-	for d in dingen:
-		if d.id != ding_id: continue
-		var bron: Art.Plaat = platen[d.plaat]
-		var q := uitsnede(bron, pixel(d.x, d.z, d.y))
-		var aan := kleuren.map(func(k: Color) -> int: return Art._donker(Art.rgb(k), Art.P_RECHTS))
-		for y in range(30, q.img.get_height()): for x in q.img.get_width():
-			var c := bron.img.get_pixel(x, y)
-			if c.a > 0.0 and aan.has(Art.rgb(c)): q.img.set_pixel(x, y, c.lightened(0.18))
-		platen[d.plaat + "@avond"] = q
-		d["avond"] = d.plaat + "@avond"
-
-## Het spook is ook in het donker wit: zijn avondplaat is maar half zo donker.
-func _helder(ding_id: String, hoe: float) -> void:
-	for d in dingen:
-		if d.id != ding_id: continue
-		var bron: Art.Plaat = platen[d.plaat]
-		var alle := lichtjes
-		lichtjes = []
-		var q := uitsnede(bron, pixel(d.x, d.z, d.y))
-		lichtjes = alle
+## Avondplaten voor wat zelf licht geeft of in het donker wit blijft. Het spel neemt voor elk beeldje vanzelf <plaat>@avond.
+## `hoe` 0 = gewoon donker (de ramen branden), 0,5 = maar half zo donker. `aan`: kleuren van lampen die helder blijven.
+func _avondplaat(naam: String, bron: Art.Plaat, hoe := 0.0, aan: Array = []) -> void:
+	var d: Dictionary = dingen.filter(func(q: Dictionary) -> bool: return naam in q.beeld or naam.begins_with(q.id + "#"))[0]
+	var alle := lichtjes
+	lichtjes = []                                       # zonder lantaarn erop: dat scheelt honderd kleuren
+	var q := uitsnede(bron, pixel(d.x, d.z, d.y))
+	lichtjes = alle
+	var helder := aan.map(func(k: Color) -> int: return Art._donker(Art.rgb(k), Art.P_RECHTS))
+	if hoe > 0.0 or not helder.is_empty():
 		for y in q.img.get_height(): for x in q.img.get_width():
-			var c := q.img.get_pixel(x, y)
-			if c.a > 0.0: q.img.set_pixel(x, y, c.lerp(bron.img.get_pixel(x, y), hoe))
-		platen[d.plaat + "@avond"] = q
-		d["avond"] = d.plaat + "@avond"
+			var c := bron.img.get_pixel(x, y)
+			if c.a == 0.0: continue
+			if helder.has(Art.rgb(c)) and y > 30: q.img.set_pixel(x, y, c.lightened(0.18))
+			elif hoe > 0.0: q.img.set_pixel(x, y, q.img.get_pixel(x, y).lerp(c, hoe))
+	platen[naam + "@avond"] = q
+	if naam == d.plaat: d["avond"] = naam + "@avond"
 
 func maak_af() -> Image: return Lente.zuinig(super())
 

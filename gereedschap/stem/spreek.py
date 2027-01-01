@@ -81,6 +81,6 @@ def main():
     if sys.argv[1:2] == ["r"]: werk = [v for n, u in U.items() if n.startswith("nl/") and re.search("[aeiouéj]r(?![aeiouéj])", u["tekst"]) for v in spellingen(u)]
     if sys.argv[1:2] != ["kies"] and werk:
         m = f"{RUW}/{hashlib.sha256(json.dumps(werk).encode()).hexdigest()[:8]}"; os.makedirs(m, exist_ok=True); json.dump(werk, open(m + "/plan.json", "w"), ensure_ascii=False, indent=1); slot = ["flock", os.environ["SLOT"]] if os.environ.get("SLOT") else []
-        subprocess.run([*slot, os.environ["HUMANENESS"] + "/venv/bin/python", os.environ.get("ACTEUR", HIER + "/acteur.py"), m + "/plan.json", m], check=True); subprocess.run([*slot, os.environ["OOR"], HIER + "/naluister.py", m], check=True); subprocess.run([*slot, os.environ.get("KLANKOOR", os.environ["HUMANENESS"] + "/venv/bin/python"), HIER + "/klankoor.py", m], check=True)
+        subprocess.run([*([] if os.environ.get("ACTEUR_ELDERS") else slot), os.environ["HUMANENESS"] + "/venv/bin/python", os.environ.get("ACTEUR", HIER + "/acteur.py"), m + "/plan.json", m], check=True); subprocess.run([*slot, os.environ["OOR"], HIER + "/naluister.py", m], check=True); subprocess.run([*slot, os.environ.get("KLANKOOR", os.environ["HUMANENESS"] + "/venv/bin/python"), HIER + "/klankoor.py", m], check=True)
     kies(U)
 if __name__ == "__main__": main()

@@ -204,7 +204,7 @@ func _bij_naar(naar: Vector2) -> void:
 func _wie_ruikt() -> void:
 	if not r.op_plek(): return
 	r.stap("wie_ruikt")
-	_ga("das", Vector2(62, 300), 0)
+	_ga("das", Vector2(46, 268), 0)
 	r.doe("vos", "sip", 900)
 	await r.zeg("jij_eerst")
 	r.doe("das", "wuif", 900)
@@ -228,7 +228,7 @@ func _wie_ruikt() -> void:
 		PratendPortret.kleed("das", "das@stof")
 		_zet("das", "das@stof", _dier("das").voet(), 0)
 		await r.zeg("alles_is_geel")
-	await _ga(id, _punt("vos_opzij") if wie == 0 else Vector2(62, 300), 0)
+	await _ga(id, _punt("vos_opzij") if wie == 0 else Vector2(46, 268), 0)
 
 # ------------------------------------------------------------------ een muts zo klein als een ei
 

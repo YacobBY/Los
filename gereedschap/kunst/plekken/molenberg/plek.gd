@@ -24,7 +24,7 @@ func gegevens() -> Dictionary:
 	return {
 		"naam": "De molenberg", "gebied": "dorp", "geluid": "wind",
 		"vloer": vv([[14, 282], [44, 300], [84, 306], [150, 292], [176, 262], [214, 250], [262, 262], [262, 346], [14, 346]]),
-		"staan": {"speler": v(68, 328) + [1], "maatje": v(122, 338) + [0], "das": v(186, 332) + [3], "ladder": v(28, 314) + [1], "vosje": [m[0] - 2, m[1] + 1, 0, Mod.TOP + 1], "vosje_wagon": [RAILS, WAGON, 3, 27], "deur": v(150, 300) + [2]},
+		"staan": {"speler": v(66, 314) + [1], "maatje": v(120, 323) + [0], "das": v(184, 318) + [3], "ladder": v(28, 314) + [1], "vosje": [m[0] - 2, m[1] + 1, 0, Mod.TOP + 1], "vosje_wagon": [RAILS, WAGON, 3, 27], "deur": v(150, 300) + [2]},
 		"eigen_zit": ["vosje", "ladder", "vosje_wagon", "deur"],
 		"uitgangen": [
 			{"id": "wei", "naar": "lentewei", "vlak": [0, 296, 34, 50], "loop": v(24, 320), "richting": "links"},
@@ -32,6 +32,7 @@ func gegevens() -> Dictionary:
 		"grapjes": [
 			{"id": "wolk", "ding": "wolk", "vlak": [172, 28, 84, 62], "geluid": "windvlaag", "doet": b_("wolk", [[0, 400], [1, 900], [0, 200]]) + [{"deeltjes": "stof"}],
 				"derde": [{"beeld": "wolk#0", "ms": 300}, {"schud": 1}, {"beeld": "wolk#0", "ms": 300}, {"schud": 1}, {"geluid": "nies"}, {"beeld": "wolk#1", "ms": 500}, {"deeltjes": "druppel"}, {"beeld": "wolk#0", "ms": 100}]},
+			{"id": "bordleeg", "ding": "bordleeg", "vlak": [70, 20, 60, 36], "geluid": "klik", "doet": [{"schud": 1}]},      # telt niet als grapje; zo schuift het toneel op een tablet tot het bord te zien is
 			{"id": "raam", "ding": "raam", "vlak": [60, 160, 38, 38], "geluid": "piep", "doet": b_("raam", [[1, 400], [2, 500], [3, 260], [2, 260], [3, 260], [2, 300]]) + [{"deeltjes": "stof"}] + b_("raam", [[1, 260], [0, 100]])},
 			{"id": "kast", "ding": "kast", "vlak": [154, 174, 64, 84], "geluid": "deur", "doet": b_("kast", [[1, 900], [0, 200], [1, 500], [0, 100]])},
 			{"id": "verfpot", "ding": "verfpot", "vlak": [218, 262, 40, 38], "geluid": "plop", "doet": b_("verfpot", [[1, 300], [2, 420], [3, 200], [0, 300], [1, 300], [2, 420], [3, 200], [0, 100]])},
@@ -107,7 +108,7 @@ func bouw() -> void:
 	for k in ["geel", "groen"]: beeldje("kwast#" + k, "kwast_", {"kleur": k})
 	los("verfpot", "verfpot", Vector2(238, 292), 4, {"lus": false})
 	for k in ["geel", "groen"]: beeldje("verfpot#" + k, "verfpot", {"kleur": k, "beeld": 0})
-	los("sokken", "sokken_", Vector2(228, 326), 2, {"lus": false})
+	los("sokken", "sokken_", Vector2(228, 318), 2, {"lus": false})
 	# --- wat het verhaal er later bij zet
 	beeldje("niets", "niets")
 	_straks("schaduw", "schaduw_", [m[0] - 2, m[1] + 1], {"d": 8}, {"schaduw": {}, "schaduw#blaast": {"beeld": 1}})
@@ -119,7 +120,7 @@ func bouw() -> void:
 	_straks("stootblok", "stootblok", [RAILS, 44], {}, {"stootblok": {}})
 	_straks("wagon", "wagon_", [RAILS, WAGON], {}, {"wagon": {}, "wagon#dicht": {"dicht": true}})
 	for i in 4: beeldje("wagonrijdt#%d" % i, "wagonrijdt_", {"beeld": i})
-	_straks("kist", "kist_", v(208, 328), {}, {"kist": {"groot": true, "beeld": 3}, "kist#dicht": {"groot": true}, "kist#mutsje": {"groot": true, "beeld": 1}})
+	_straks("kist", "kist_", v(206, 322), {}, {"kist": {"groot": true, "beeld": 3}, "kist#dicht": {"groot": true}, "kist#mutsje": {"groot": true, "beeld": 1}})
 	# --- in de lucht
 	los("wolk", "wolk_", WOLK, 2, {"ver": true, "ms": 1100})
 	los("blaadjes", "waait", Vector2(200, 180), 4, {"p": {"sporen": [[90, -60], [96, 0], [60, 60], [100, 110]], "lang": 46}, "d": 200, "ms": 160})
