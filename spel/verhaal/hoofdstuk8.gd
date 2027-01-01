@@ -19,6 +19,7 @@ var _klok := true                       ## het sneeuwt nog klokken
 
 func _zet_klaar() -> void:
 	_plein(["soep", "staart", "vlokken"])
+	r.wereld.kijk_omhoog(true, true, 56.0)                   # op een liggend tablet vallen de klok en het raam anders buiten beeld
 	_zet("das", "das", _punt("das_midden"), 3)
 	Draagt.op(_dier("das"), "bril", "oog", Vector2(0, 1), 2)
 	var k := _plaat("klokje#0", _punt("klokje"), 0, "klokken")

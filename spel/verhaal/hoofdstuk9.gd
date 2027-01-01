@@ -15,6 +15,7 @@ func speel(regie: Regie) -> void:
 
 func _zet_klaar() -> void:
 	Geluid.sfeer("wind")
+	r.wereld.kijk_omhoog(true, true, 62.0)                   # op een liggend tablet valt het hoofd van de vent anders buiten beeld
 	r.wereld.deeltjes().winter = true
 	for d: String in p["weg"]: r.wereld.toon_ding(d, false)
 	_zet("das", "das", _punt("das"), 3)
