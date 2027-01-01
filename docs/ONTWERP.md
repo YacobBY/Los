@@ -20,6 +20,8 @@ Eerst verandert de laatste letter (boom - boot), dan de eerste (tak - zak), en p
 
 In verhaal 2 valt er een letter **tussenuit** (soep - stoep). Het bord breekt open, je kijkt door het gat heen, en de wind fluit erdoor. Het kind luistert wat het erbij hoort, vangt die letter, en schrijft hem in het gat.
 
+In verhaal 3 zit er een **achter** een andere letter verstopt (boem - bloem). Die letter is te dik en wiebelt; een tik, en de ander springt eruit en rent weg.
+
 ## Wat een kind leest: de regels van AVI-1
 
 De oude AVI-1 heet nu AVI-Start, met een beetje M3. De regels staan als code in `spel/kern/klanken.gd` (`Klanken.mis`), en `spel/tests/leestekst.gd` houdt elke leeszin ertegen.
@@ -30,7 +32,7 @@ De oude AVI-1 heet nu AVI-Start, met een beetje M3. De regels staan als code in 
 - Een paar woordjes die je als plaatje kent: *de, een, het, je, we*.
 - Alleen letters die in de meest gebruikte leesmethode tot en met kern 4 aan de beurt zijn geweest.
 
-Dat is verhaal 1. Vanaf hoofdstukje 6 is het M3 (`Klanken.FASEN`): de letters van kern 5 en 6 erbij, hoogstens zes woorden, en twee medeklinkers naast elkaar mag, vooraan of achteraan (*stoep, beest*); vanaf hoofdstukje 8 ook allebei (*staart*). Nog steeds een lettergreep, en geen sch, ng, nk, ch, aai, ooi, oei, eeuw of uw.
+Dat is verhaal 1. Vanaf hoofdstukje 6 is het M3 (`Klanken.FASEN`): de letters van kern 5 en 6 erbij, hoogstens zes woorden, en twee medeklinkers naast elkaar mag, vooraan of achteraan (*stoep, beest*); vanaf hoofdstukje 8 ook allebei (*staart*). Nog steeds een lettergreep, en geen sch, ng, nk, ch, aai, ooi, oei, eeuw of uw. Vanaf hoofdstukje 13 komt er een stukje E3 bij: drie medeklinkers naast elkaar (*streep*), ch, en eer, oor, eur (*deur, spoor*). Een g aan het eind (*dag, weg*) mag: die klinkt daar zoals altijd.
 
 ## Hoe het klinkt
 
@@ -81,4 +83,16 @@ Hoofdstukje 3, 4 en 5 staan in `VERHAAL-3-4-5.md`.
 | 9 | de tuin met de waslijn | vent - vest | **gebouwd.** Het vest past niemand |
 | 10 | het plein, avond | f..st - feest | **gebouwd.** Twee borden naast elkaar: een beest en een feest, allebei |
 
-Hoe het gebouwd is staat in `VERHAAL-6-10.md`. De stemmen van verhaal 2 moeten nog ingesproken worden. Verhaal 3 (lente) en 4 (zomer) staan als plan in de Leesreeks (`verhalen/3-los.md`).
+Hoe het gebouwd is staat in `VERHAAL-6-10.md`.
+
+## Verhaal 3: wie is de wind? (lente)
+
+| | plek | wissel | wat er nog gebeurt |
+|---|---|---|---|
+| 11 | het erf | mest - nest | **gebouwd.** Het kind schrijft zelf een heel woord: ei |
+| 12 | de bloemenwei | boem - bloem | **gebouwd.** Achter een dikke letter zit er nog een |
+| 13 | de molen | kast - kwast | **gebouwd.** Het kind kiest de kleur van de deur, en die blijft |
+| 14 | het spoor | spook - spoor | **gebouwd.** Iemand giechelt op de laatste wagon |
+| 15 | de molen | wind - kind | **gebouwd.** Het vosje kan nog niet lezen, en krijgt zijn eerste eigen bordje |
+
+Hoe het gebouwd is staat in `VERHAAL-11-15.md`. De stemmen van verhaal 2 en 3 moeten nog (voor een deel) ingesproken worden. Verhaal 4 (zomer) staat uitgeschreven in de Leesreeks (`verhalen/uitgeschreven/los-4.md`).

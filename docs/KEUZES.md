@@ -17,6 +17,8 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **Het beginscherm: een plankje per verhaal** | tien knopjes op een rij passen niet, en een kind dat "winter" niet kan lezen ziet het beest. Is verhaal 1 uit, dan is het op het beginscherm ook winter | `schermen/titel/titel.gd`, `VERHALEN` |
 | **Hoofdstukje 9 speelt in de tuin met de waslijn** | in de tekst staat `geitwei`, maar die is groen; `waslijntuin` is voor dit hoofdstukje getekend, in de sneeuw | `verhaal/hoofdstuk9.gd` |
 | **Vos heeft in hoofdstukje 6 geen hoed op** | zo is hij getekend. De wortel zit na drie keer dus achter zijn oor, en niet in zijn hoed | `hoofdstuk6.gd`, `_wortel_duikt` |
+| **De wolk met bolle wangen is weg bij de molen** (hoofdstukje 13 en 15) | hij blies, en dan raadt een kind dat de wolk de wind is. Dat is het vosje | `plekken/molenberg/molenberg.json`, `weg` |
+| **Het kind mag in hoofdstukje 15 ook tikken in plaats van een klank zeggen** | het oor verstaat woorden, geen losse klanken. Hoort het een stem en verstaat het die niet, dan wijst Punt op de kist. Niemand zegt dat het fout was | `kern/regie.gd`, `blaas_letter` |
 | **De plekken worden getekend in de Leesreeks** | daar tekenen we voor alle spellen tegelijk; `gereedschap/kunst/neem.py` haalt een plek hierheen | zelf tekenen kan ook, zoals `plas` en `weg` |
 | **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 

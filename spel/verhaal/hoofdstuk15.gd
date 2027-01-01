@@ -20,7 +20,7 @@ const DAK := 1500                       ## z: op het dak van de wagon, en achter
 var _slag := 0
 
 func _zet_klaar() -> void:
-	_lente(["kwast", "kast", "sokken", "sok", "stapjes", "schaduw", "verfpot", "sjaal"])
+	_lente(["kwast", "kast", "sokken", "sok", "stapjes", "schaduw", "verfpot", "sjaal", "wolk"])
 	r.wereld.kijk_omhoog(true, true, 20.0)
 	var kleur: String = Staat.gegevens.get("deur", "")
 	r.wereld.zet_beeld("deur", "deur#" + (kleur if kleur in ["geel", "groen"] else "geel"))
@@ -28,7 +28,7 @@ func _zet_klaar() -> void:
 	for q: Array in [["wagon", "wagon"], ["meel", "meel"], ["kist", "kist"], ["stootblok", "stootblok"]]:
 		r.wereld.zet_beeld(q[0], q[1])
 		r.wereld.toon_ding(q[0], true)
-	for q: Array in [["speler", "speler"], ["maatje", "maatje"]]: if _dier(q[0]) != null: _dier(q[0]).zet_neer(_voxel(_punt(q[1])))
+	for q: Array in [["speler", "speler15"], ["maatje", "maatje15"]]: if _dier(q[0]) != null: _dier(q[0]).zet_neer(_voxel(_punt(q[1])))
 	_zet_op("vosje", "vosje", _punt("vosje"), 3, DAK, "zitblaastA")      # hij houdt zijn adem in: zijn wangen zijn bol
 	r.hang_bordje("wind", "wind", _punt("bord_wind"))
 	_wieken(300.0)
@@ -127,8 +127,8 @@ func _te_klein() -> void:
 	if not r.op_plek(): return
 	r.stap("te_klein")
 	_zet("vos", "vos@hoed", Vector2(-34, 322), 0)
-	for q: Array in [["speler", "speler"], ["maatje", "maatje"]]: _ga(q[0], _punt(q[1]), 0)
-	await _ga("vos", [Vector2(60, 336), _punt("vos") + Vector2(6, 22)], 0)
+	for q: Array in [["speler", "speler15"], ["maatje", "maatje15"]]: _ga(q[0], _punt(q[1]), 0)
+	await _ga("vos", [Vector2(110, 344), _punt("vos")], 0)
 	r.doe("vos", "sip", 800)
 	await r.zeg("daar_ben_je")
 	if not r.op_plek(): return
@@ -236,7 +236,7 @@ func _kind() -> void:
 	await r.zeg("dat_ben_ik")
 	if not r.op_plek(): return
 	# Vos zegt niets. Hij haalt de kleine muts uit de kist, en zet hem die op.
-	await _ga("vos", Vector2(176, 326), 0)
+	await _ga("vos", Vector2(166, 334), 0)
 	r.wereld.zet_beeld("kist", "kist#mutsje")
 	r.hoor("plop")
 	await r.pauze(0.5)
