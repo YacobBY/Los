@@ -356,7 +356,12 @@ func _slot() -> void:
 	r.stap("tafel")
 	if _dier("vos") != null:
 		r.hoor("snurk", -8.0)
-		_dier("vos").houding = "slaapt"                       # met zijn neus in zijn kom
+		_dier("vos").houding = "slaapt"                       # met zijn neus in zijn kom: hij ligt half op tafel
+		_dier("vos").position = _punt("vos_feest") - Vector2(-6, 7)
+		_dier("vos").z_index = r.wereld.laag(_punt("tafel")) + 1
+		if r.eigen.has("kom2"):
+			r.eigen["kom2"].position = _punt("vos_feest") + Vector2(-16, 4)
+			r.eigen["kom2"].z_index = _dier("vos").z_index + 1
 	r.doe("beest", "blij", 1600)
 	r.hoor("zucht", -6.0)
 	await r.pauze(1.8)
