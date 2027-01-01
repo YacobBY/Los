@@ -24,7 +24,7 @@ func _zet_klaar() -> void:
 	for d: String in p.get("weg", []): r.wereld.toon_ding(d, false)
 	r.wereld.zet_dier({"id": "das", "plaat": "das", "staplek": "das", "houding": "sip"})
 	r.hang_bordje("haan", "haan", _punt("bord_haan"))
-	r.wereld.kijk_omhoog(true, true)
+	r.wereld.kijk_omhoog(true, true, 16.0)                  # op een tablet: de haan in de lucht en wie er op het dak staat, allebei in beeld
 
 func _al_een_maan() -> void:
 	r.wereld.toon_ding("haan", false)
