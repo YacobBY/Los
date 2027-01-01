@@ -14,6 +14,9 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **De eigen letter** (hoofdstukje 3) | met de inkt uit de pan schrijft het kind een hoofdletter die het zelf kiest: de eerste van zijn naam, of een mooie. Die hangt daarna boven het vuur, en blijft op het toestel | alleen `Staat.gegevens["eigen"]`; er wordt geen naam gevraagd of bewaard |
 | **De m zat al in je zak** (hoofdstukje 5) | het kind bewaarde hem in hoofdstukje 1, bij *boom*; nu past hij bij *maan*. Hij wordt dus niet gevangen maar gepakt | `vang(..., zak = true)` in `kern/regie.gd` |
 | **Het slot is een versje dat iedereen in slaap leest** | het past precies bij de klanken die een kind dan kent, en het is stil | de vier regels staan in `verhaal/hoofdstuk5.gd` |
+| **Het beginscherm: een plankje per verhaal** | tien knopjes op een rij passen niet, en een kind dat "winter" niet kan lezen ziet het beest. Is verhaal 1 uit, dan is het op het beginscherm ook winter | `schermen/titel/titel.gd`, `VERHALEN` |
+| **Hoofdstukje 9 speelt in de tuin met de waslijn** | in de tekst staat `geitwei`, maar die is groen; `waslijntuin` is voor dit hoofdstukje getekend, in de sneeuw | `verhaal/hoofdstuk9.gd` |
+| **Vos heeft in hoofdstukje 6 geen hoed op** | zo is hij getekend. De wortel zit na drie keer dus achter zijn oor, en niet in zijn hoed | `hoofdstuk6.gd`, `_wortel_duikt` |
 | **De plekken worden getekend in de Leesreeks** | daar tekenen we voor alle spellen tegelijk; `gereedschap/kunst/neem.py` haalt een plek hierheen | zelf tekenen kan ook, zoals `plas` en `weg` |
 | **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 
