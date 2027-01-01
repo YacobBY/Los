@@ -48,10 +48,12 @@ def even_hard(w, sr, doel=-20.0):
     h = sr // 100; e = np.array([np.sqrt(np.mean(w[i:i + h] ** 2)) for i in range(0, max(1, len(w) - h), h)]); aan = np.flatnonzero(e > e.max() * 10 ** (-40 / 20))
     w = w[max(0, aan[0] * h - 2 * h):(aan[-1] + 9) * h].copy(); f = sr // 120; w[:f] *= np.linspace(0, 1, f); w[-3 * f:] *= np.linspace(1, 0, len(w[-3 * f:]))
     w *= 10 ** (doel / 20) / np.sqrt(np.mean(e[e > e.max() * .1] ** 2)); p = np.abs(w).max(); return w if p < .9 else np.tanh(w / p * 1.2) / np.tanh(1.2) * .9
-def laatste(w, sr, rust=.2):
-    """Het woord na "Daar staat:" ... : wat er na de laatste stilte klinkt. Een woord alleen rekt de stem uit ("daas"), in een zin zegt ze het gewoon."""
-    h = sr // 100; e = np.array([np.sqrt(np.mean(w[i:i + h] ** 2)) for i in range(0, len(w) - h, h)]); aan = np.flatnonzero(e > e.max() * 10 ** (-38 / 20)); g = [b for a, b in zip(aan, aan[1:]) if b - a > rust * 100]
-    return w[max(0, g[-1] - 4) * h:] if g else None
+def laatste(w, sr, rust=.12):
+    """Het woord na "Daar staat:" ... Een woord alleen rekt de stem uit ("daas"), in een zin zegt ze het gewoon. We knippen in de langste stilte die op de aankondiging volgt (die duurt een tel, de stilte een halve).
+    Eerst was het de laatste stilte: bij kop, tak en kat is dat de stilte voor de p, de k of de t, en dan bleef alleen dat tikje over (de eigenaar hoorde "ka", 1 januari 2027)."""
+    h = sr // 100; e = np.array([np.sqrt(np.mean(w[i:i + h] ** 2)) for i in range(0, len(w) - h, h)]); aan = np.flatnonzero(e > e.max() * 10 ** (-38 / 20))
+    g = [(b - a, b) for a, b in zip(aan, aan[1:]) if b - a > rust * 100 and 50 <= a - aan[0] <= 190]      # de stilte begint een halve tot twee tellen na het begin
+    return w[max(0, max(g)[1] - 4) * h:] if g else None
 def ogg(w, sr, pad):
     os.makedirs(os.path.dirname(pad), exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "4", pad], input=np.asarray(w, "<f4").tobytes(), check=True)
