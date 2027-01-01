@@ -3,6 +3,7 @@ extends Node
 ## Wat het spel onthoudt, in een bestand op het toestel zelf (user://los.json; in de browser de opslag van de pagina). Er gaat niets naar buiten.
 ##   Staat.uit(1)   Staat.is_uit(1)      dit hoofdstukje is uit          Staat.pak("letter/m")   Staat.heeft("letter/m")   wat er in de zak zit
 ##   Staat.gegevens["eigen"] = de letter die het kind zelf koos (hoofdstukje 3), ["deur"] = de kleur die het de molendeur gaf (hoofdstukje 13)
+##   Staat.gegevens["van"] = in welk hoofdstukje een letter in de zak kwam ({"letter/k": [8]}); zie Regie.pak_letter
 ##   Staat.las("boot")                   dit woord las het kind zelf: geteld voor "Voor grote mensen"
 ##   Staat.instelling("achtergrond", true)   Staat.stel_in("achtergrond", false)
 
@@ -10,7 +11,7 @@ signal veranderd()
 signal instelling_veranderd(naam: String, waarde: Variant)
 
 const BESTAND := "user://los.json"
-const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "gelezen": {}, "geschreven": {}, "eigen": "", "deur": "", "instellingen": {}}
+const LEEG := {"versie": 1, "hoofdstuk": 1, "uit": [], "tas": [], "van": {}, "gelezen": {}, "geschreven": {}, "eigen": "", "deur": "", "instellingen": {}}
 
 var plek := "plas"
 var gegevens: Dictionary = LEEG.duplicate(true)

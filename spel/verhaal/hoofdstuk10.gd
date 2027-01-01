@@ -6,7 +6,7 @@ extends Winter
 func speel(regie: Regie) -> void:
 	r = regie
 	p = Platen.punten("dorpsplein")
-	Staat.pak("letter/f")                                   # wie hoofdstukje 8 oversloeg heeft hem toch
+	r.pak_letter("f")                                   # wie hoofdstukje 8 oversloeg heeft hem toch
 	var delen: Array[Callable] = [_bang, _letter_wil, _tweede_bord, _feest, _vier_kaartjes, _slot]
 	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=2 begint bij het tweede bord
 	await r.begin("dorpsplein", {"staplek": "speler", "avond": true}, _zet_klaar)
@@ -139,7 +139,7 @@ func _letter_wil() -> void:
 	await _vlieg(f, _dier("speler").voet() - Vector2(0, 18), 0.6, 40.0)
 	r.hoor("tas_in")
 	r.haal_weg("letter_f")
-	Staat.pak("letter/f")
+	r.pak_letter("f")
 	if not r.op_plek(): return
 	if not Hoofd.rust: _dier("beest").create_tween().tween_property(_dier("beest"), "modulate:a", 1.0, 0.7)
 	_dier("beest").modulate.a = 1.0 if Hoofd.rust else _dier("beest").modulate.a

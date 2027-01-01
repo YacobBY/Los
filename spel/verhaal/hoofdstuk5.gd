@@ -9,7 +9,7 @@ var p := {}
 func speel(regie: Regie) -> void:
 	r = regie
 	p = Platen.punten("nachtdak")
-	Staat.pak("letter/m")                                   # wie hoofdstukje 1 oversloeg heeft hem toch
+	r.pak_letter("m")                                   # wie hoofdstukje 1 oversloeg heeft hem toch
 	var delen: Array[Callable] = [_haan_en_maan, _stil, _slapen]
 	var van := int(Brug.uit_adres("vanaf"))                 # voor proeven en foto's: ?vanaf=2 begint bij het versje
 	await r.begin("nachtdak", {"staplek": "speler"}, _zet_klaar)

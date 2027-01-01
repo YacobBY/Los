@@ -30,6 +30,7 @@ var gestopt := false
 var nummer := 1
 var wereld: Scherm
 var paneel: Paneel
+var _letters_nu: Array[String] = []     ## de letters die in dit hoofdstukje in de zak kwamen
 var bord: WoordBord
 var vlak: TekenVlak
 var wind: LetterWind
@@ -157,6 +158,7 @@ func begin(plek: String, gegevens := {}, klaarzet := Callable()) -> void:
 	_boven.name = "boven"
 	_boven.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	paneel = Paneel.new()
+	paneel.toont = _mag_onderin
 	wereld.hang_op(_boven)
 	wereld.hang_op(paneel)
 	_boven.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -803,7 +805,7 @@ func wissel_letter(i: int, goed: String, anderen: Array, zinnen := {}) -> void:
 		borden[zinnen["bordje"]].zet("".join(rest))
 	await _waai_van_het_bord(oud, b.vak(i).get_center())
 	if gestopt: return
-	Staat.pak("letter/" + oud)
+	pak_letter(oud)
 	await zeg("luister_boot")
 	await _maak_af(b, i, goed, anderen, {"vraag": "welke_eind"}.merged(zinnen, true))
 
@@ -1015,10 +1017,23 @@ func _hoor_het_woord(b: WoordBord, moet: String, i: int, traag := false) -> void
 		await pauze(0.1 if not traag else 0.45)
 	if is_instance_valid(b): b.licht_op(-1)
 
+## Deze letter gaat in de zak van het kind. Onderin staan alleen de letters die het in dit hoofdstukje kreeg, of eerder in dit verhaal: wie een oud hoofdstukje nog eens speelt, ziet
+## geen letters die pas later komen.
+func pak_letter(k: String) -> void:
+	var d := "letter/" + k
+	if not d in _letters_nu: _letters_nu.append(d)
+	var van: Array = Staat.gegevens["van"].get(d, [])
+	if not nummer in van: van.append(nummer)
+	Staat.gegevens["van"][d] = van
+	Staat.pak(d)
+
+func _mag_onderin(d: String) -> bool:
+	return d in _letters_nu or Staat.gegevens["van"].get(d, []).any(func(n: Variant) -> bool: return int(n) < nummer and (int(n) - 1) / 5 == (nummer - 1) / 5)
+
 ## Een letter die ergens in zat (een strik): hij zegt zijn klank, en springt in de zak van het kind. `waar` in kunstpixels van de plek.
 func letter_mee(k: String, waar: Vector2) -> void:
 	if not op_plek(): return
-	Staat.pak("letter/" + k)
+	pak_letter(k)
 	var l := LetterDier.maak(k, 62.0)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_boven.add_child(l)
@@ -1226,6 +1241,10 @@ func klaar() -> void:
 	stap("klaar")
 	Staat.uit(nummer)
 	hoor("einde")
-	await pauze(0.8)
+	_boven.add_child(SlotFeest.maak(nummer))                 # dit is uit: dat mag je zien
+	for id: String in ["speler", "maatje"]: doe(id, "juich", 2200)
+	await pauze(0.5)
+	hoor("juich", -5.0)
+	await pauze(2.1)
 	if gestopt: return
 	Hoofd.nu.naar_titel()
