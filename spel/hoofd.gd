@@ -13,6 +13,7 @@ const OVERGANG := 0.16
 const LAATSTE := 5                      ## zoveel hoofdstukjes krijgt verhaal 1
 
 static var nu: Hoofd
+static var net_uit := 0                 ## dit hoofdstukje is net uit: het beginscherm laat dat zien
 static var randen: Array[float] = [0.0, 0.0, 0.0, 0.0]      ## links, boven, rechts, onder: cameragat en veegbalk, in eenheden
 static var vlug := false                ## de stemmen overslaan, met beweging: voor de proefspeler, ?vlug=1
 static var rust := false                ## zonder overgangen en wachttijden: voor proeven en voor ?rust=1

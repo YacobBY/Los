@@ -410,8 +410,7 @@ func _neer(p: Vector2, vinger: int) -> void:
 	_lagen["mist"].modulate.a = 0.0
 	_wenk.clear()
 	Geluid.speel("tik", -14.0)
-	_inkt(p, p)
-	_raken(p, p)
+	_inkt(p, p)                                          # een tik geeft een stip, maar telt niet mee: schrijven is een lijn trekken
 	_zet_potlood(p)
 
 func _sleep(p: Vector2) -> void:

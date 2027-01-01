@@ -832,12 +832,17 @@ func speel_delen(delen: Array[Callable], van: int) -> void:
 		Staat.bewaar()
 		await delen[i].call()
 
-func klaar() -> void:
+## Het hoofdstukje is uit: even feest (`stil`: niet, want iedereen slaapt), en op het beginscherm springt het knopje aan.
+func klaar(stil := false) -> void:
 	if gestopt: return
 	stap("klaar")
 	Staat.gegevens["waar"] = {}
 	Staat.uit(nummer)
 	hoor("einde")
-	await pauze(0.8)
+	if op_plek() and not stil:
+		for w: String in ["speler", "maatje"]: if wereld.dier(w) != null: doe(w, "juich", 1600)
+		for i in 3: wereld.deeltjes().strooi("ster", Vector2(60 + i * 75, 200 + (i % 2) * 34), 14, 60.0)
+	await pauze(0.8 if Hoofd.vlug else 1.9)
 	if gestopt: return
+	Hoofd.net_uit = nummer
 	Hoofd.nu.naar_titel()

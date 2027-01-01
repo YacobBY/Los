@@ -56,6 +56,24 @@ func begin(_g: Dictionary) -> void:
 	resized.connect(_leg)
 	Hoofd.nu.randen_veranderd.connect(_leg)
 	_leg()
+	_vier(Hoofd.net_uit)
+	Hoofd.net_uit = 0
+
+## Komt het kind net uit een hoofdstukje, dan springt dat knopje op, en wenkt het volgende.
+func _vier(nr: int) -> void:
+	if nr == 0 or Hoofd.rust: return
+	await get_tree().create_timer(0.35).timeout
+	if not is_inside_tree(): return
+	Geluid.speel("gelukt")
+	for q: Array in [[nr, 1, 1.45], [nr + 1, 3, 1.16]]:
+		var b: Control = find_child("hoofdstuk%d" % q[0], true, false)
+		if b == null: continue
+		b.pivot_offset = b.size * 0.5
+		var t := b.create_tween().set_loops(q[1])
+		t.tween_property(b, "scale", Vector2.ONE * q[2], 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(b, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_SINE)
+		await t.finished
+		if not is_inside_tree(): return
 
 func _waar() -> int:
 	for nr in range(1, Hoofd.LAATSTE + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr

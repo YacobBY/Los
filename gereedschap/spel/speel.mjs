@@ -23,6 +23,10 @@ await p.evaluate((n) => { window._lees = n; }, +opt('lees', 1));
 let nr = 0, was = '', uit = false, bezigMet = '', speelt = false;
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 6000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 async function schrijf(vak, streken) {            // de streken van de letter, waar het spel zegt dat ze liggen
+  if (vlag('tikt')) {                                 // --tikt: eerst alleen tikjes op de lijn; dat mag niet tellen als schrijven
+    for (const st of streken) for (let n = 0; n < st.length; n += Math.max(1, Math.floor(st.length / 6))) { await p.mouse.click(vak[0] + st[n][0] * vak[2], vak[1] + st[n][1] * vak[3]); await slaap(90); }
+    await slaap(1500); const na = (await stand()).regie?.wacht?.soort; console.log('na alleen tikken wacht het op:', na, na === 'schrijf' ? '(goed)' : '(FOUT: tikken telde als schrijven)'); await maakFoto('tikt');
+  }
   for (const s of streken) {
     const l = s.map(([x, y]) => [vak[0] + x * vak[2], vak[1] + y * vak[3]]);
     await p.mouse.move(...l[0]); await p.mouse.down(); for (const q of l) { await p.mouse.move(...q); await slaap(14); } await p.mouse.up(); await slaap(60);

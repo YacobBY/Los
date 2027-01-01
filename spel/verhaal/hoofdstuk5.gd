@@ -15,7 +15,7 @@ func speel(regie: Regie) -> void:
 	await r.begin("nachtdak", {"staplek": "speler"}, _zet_klaar)
 	if van > 0 and r.op_plek(): _al_een_maan()
 	await r.speel_delen(delen, van)
-	await r.klaar()
+	await r.klaar(true)
 
 func _punt(naam: String) -> Vector2: return Vector2(p[naam][0], p[naam][1])
 
