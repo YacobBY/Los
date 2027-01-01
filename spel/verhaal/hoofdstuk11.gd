@@ -220,10 +220,12 @@ func _zitten() -> void:
 func _pootjes() -> void:
 	if not r.op_plek(): return
 	r.stap("pootjes")
-	await _ga("maatje", Vector2(180, 322), 0)
+	_ga("speler", Vector2(126, 338), 0)                      # Kat maakt plaats: zo zie je Punt snuffelen
+	await _ga("maatje", Vector2(162, 330), 0)
 	r.doe("maatje", "wijs", 900)
 	await r.zeg("hier_loopt_iets")
 	await r.tik("mesthoop", ["hint_naast_het_nest", "tik_op_de_hoop"], "tik_op_de_hoop")
+	_ga("speler", Vector2(126, 338), 0)
 	await r.lees_bord("poot", "wat_staat_er")
 	await r.sluit_bord()
 	await r.zeg("nu_een_zin")
