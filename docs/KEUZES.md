@@ -19,6 +19,11 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 | **Vos heeft in hoofdstukje 6 geen hoed op** | zo is hij getekend. De wortel zit na drie keer dus achter zijn oor, en niet in zijn hoed | `hoofdstuk6.gd`, `_wortel_duikt` |
 | **De wolk met bolle wangen is weg bij de molen** (hoofdstukje 13 en 15) | hij blies, en dan raadt een kind dat de wolk de wind is. Dat is het vosje | `plekken/molenberg/molenberg.json`, `weg` |
 | **Het kind mag in hoofdstukje 15 ook tikken in plaats van een klank zeggen** | het oor verstaat woorden, geen losse klanken. Hoort het een stem en verstaat het die niet, dan wijst Punt op de kist. Niemand zegt dat het fout was | `kern/regie.gd`, `blaas_letter` |
+| **Rechtsonder staat een huisje, en het vraagt eerst** (1 januari 2027) | een proefspeler dacht dat het pijltje "verder" betekende, en was met een tik het hoofdstukje kwijt. Nu komen er twee grote knoppen: het huisje en verder spelen | `ui/paneel.gd`, `_vraag_huis` |
+| **Een tik vult geen letter** | met vijf tikjes was de T bijna af. Nu loopt de gleuf pas vol als de vinger schuift | `ui/tekenvlak.gd`, `VEEG`; de proef is `tests/tikjes.gd` |
+| **Na een verkeerde letter luisteren de letters even mee** | wie overal tikte had de goede ook. Ze hangen nu stil tot het bord het woord nog eens gezegd heeft. Er is nog steeds niets fout | `kern/regie.gd`, `vang` |
+| **Een hoofdstukje eindigt met zijn eigen knopje, groot in beeld** | het was opeens klaar. Het knopje wordt paars, net als daarna op het plankje | `ui/slotfeest.gd` |
+| **Onderin staan alleen letters van dit verhaal, van voor dit hoofdstukje** | wie 6 nog eens speelde zag letters uit 8 en 9 | `kern/regie.gd`, `pak_letter` |
 | **De plekken worden getekend in de Leesreeks** | daar tekenen we voor alle spellen tegelijk; `gereedschap/kunst/neem.py` haalt een plek hierheen | zelf tekenen kan ook, zoals `plas` en `weg` |
 | **De dieren** | Kat, Vos, Das en de haan komen uit Leesspel en Baab, Punt kreeg een eigen sjaal. De plas is nieuw | eigen dieren tekenen met `gereedschap/kunst/` |
 
