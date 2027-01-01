@@ -1,1 +1,7 @@
-{"geluid": "wind"}
+{
+ "uitleg": "Punten die hoofdstukje 14 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van een klein bordje. spook = zijn gezicht (x, y, breed, hoog). schuil = waar een letter zich achter verstopt: de seinpaal, de struik, de slagboom, de koffer, de rook.",
+ "geluid": "wind", "grond": "gras",
+ "weg": ["spoor", "treinrijdt", "sjaaltje"],
+ "spook": [2, 222, 74, 66], "bord_spook": [66, 300], "fluit": [52, 176, 34, 40], "wiel": [88, 224, 60, 40], "speler": [150, 318], "maatje": [196, 334], "bij_wagon": [188, 262], "molen": [140, 36, 54, 62],
+ "schuil": [[236, 62], [27, 306], [126, 244], [244, 200], [112, 146]], "mutsje": [214, 160], "haar": [229, 142]
+}

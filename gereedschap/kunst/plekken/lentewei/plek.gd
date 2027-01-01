@@ -20,7 +20,7 @@ func gegevens() -> Dictionary:
 	return {
 		"naam": "De bloemenwei", "gebied": "dorp", "geluid": "wind",
 		"vloer": vv([[14, 272], [60, 250], [110, 226], [136, 206], [170, 204], [262, 232], [262, 344], [14, 344]]),
-		"staan": {"speler": v(106, 322) + [0], "maatje": v(158, 334) + [0], "gast": v(36, 298) + [0], "ruik": v(152, 284) + [0], "hek": v(128, 222) + [2]},
+		"staan": {"speler": v(106, 314) + [0], "maatje": v(160, 327) + [0], "gast": v(36, 298) + [0], "ruik": v(154, 282) + [0], "hek": v(128, 222) + [2]},
 		"uitgangen": [
 			{"id": "molen", "naar": "molenberg", "vlak": [56, 112, 46, 44], "loop": v(132, 214), "richting": "achter"},
 			{"id": "hof", "naar": "kippenhof", "vlak": [0, 276, 34, 62], "loop": v(24, 304), "richting": "links"}],
@@ -102,6 +102,9 @@ func bouw() -> void:
 	# --- bloemen bij elkaar: klein in de wei, groot vooraan
 	for q in [[252, 214, 26, 17, ["tulp"], 6, 3], [226, 210, 18, 14, ["tulp"], 4, 8], [20, 256, 24, 15, ["druifje", "madelief"], 6, 4], [58, 244, 16, 13, ["narcis"], 4, 6], [256, 292, 24, 17, ["klaproos", "madelief"], 6, 5], [34, 322, 22, 15, ["madelief"], 5, 9]]:
 		vast("bosje", Vector2(q[0], q[1]), {"p": {"breed": q[2], "hoog": q[3], "bloemen": q[4], "n": q[5], "zaad": q[6], "kop": 0.66, "zacht": true}, "blok": false, "los": false})
+	# de bloem staat tussen de tulpen: twee bosjes erachter, een laag bosje voor zijn voet
+	for q in [[172, 270, 24, 20, 5, 12, false], [221, 269, 24, 19, 5, 27, false], [198, 280, 34, 12, 6, 33, true]]:
+		vast("bosje", Vector2(q[0], q[1]), {"p": {"breed": q[2], "hoog": q[3], "bloemen": ["tulp"], "n": q[4], "zaad": q[5], "kop": 0.72, "zacht": true}, "blok": false, "los": q[6]})
 	vooraan("bosje", 18, 364, {"breed": 66, "hoog": 32, "zaad": 5, "bloemen": ["tulp", "narcis", "tulp"], "n": 9})
 	vooraan("bosje", 252, 364, {"breed": 62, "hoog": 30, "zaad": 11, "bloemen": ["madelief", "klaproos", "druifje"], "n": 9})
 

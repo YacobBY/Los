@@ -264,7 +264,7 @@ func _zeg_een(id: String) -> void:
 		var hoe: String = d.houding.trim_suffix("B") + "_praat"
 		d.doe(hoe if d.houding != "" and d.heeft(hoe + "A") else "praat", 600 if d.houding == "" else 900)
 	if d != null and z["wie"] != "punt": d.zet_wolk(true)      # zo zie je wie er praat
-	if d == null and not wereld.ding(z["wie"]).is_empty(): _ding_praat(z["wie"], id)
+	if d == null and not wereld.ding(z["wie"]).is_empty() and z["wie"] != "spook": _ding_praat(z["wie"], id)      # het spook ligt onder een trein: dat doet het hoofdstukje zelf
 	if z.has("kijk"): wijs(z["kijk"])
 	await _klink("nl/" + id, func() -> bool: return b != _beurt)
 	if is_instance_valid(d) and z["wie"] != "punt": d.zet_wolk(_wacht["soort"] == "tik" and _wacht["wat"] == z["wie"])
