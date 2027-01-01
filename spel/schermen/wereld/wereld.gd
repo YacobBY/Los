@@ -465,11 +465,12 @@ func zet_vrij(y: float, ballon := INF) -> void:
 ## Na elk stuk van het verhaal is het vanzelf weer gewoon (kern/regie/wachten.gd), behalve als het `blijft`.
 var _omhoog := false
 var blijft_omhoog := false
-func kijk_omhoog(ja := true, blijft := false, vanaf := 0.0) -> void:      # vanaf: zoveel kunstpixels onder de bovenrand begint wat je ziet
+## `rij`: niet helemaal tot boven, maar zo dat deze rij (kunstpixels) bovenaan staat: dan zie je wat er hangt, en ook nog wie ervoor staat.
+func kijk_omhoog(ja := true, blijft := false, rij := 0.0) -> void:
 	blijft_omhoog = ja and blijft
 	if not ja and not _omhoog: return
 	_omhoog = ja
-	_zak_hand = vanaf if ja else -1.0
+	_zak_hand = rij if ja else -1.0
 
 ## Hoeveel het toneel omhoog moet als het hoger is dan de vrije ruimte: zo weinig dat het hoogste dat te tikken is in beeld blijft, en zo veel dat je
 ## ziet waar je kunt staan. Je eigen dier gaat voor.

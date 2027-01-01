@@ -1,0 +1,14 @@
+{
+ "uitleg": "Punten die hoofdstukje 6, 7, 8 en 10 nodig hebben, in kunstpixels van het beeld van de plek (270 x 360). bord1 en bord2 = het midden van het vel dat daar hangt, bord_ = het midden van een klein bordje, soep_ = de plas: van links naar rechts. Een vak is [x, y, breed, hoog].",
+ "geluid": "sneeuw", "grond": "sneeuw",
+ "bord1": [41, 256], "bord2": [229, 267],
+ "bord_soep": [178, 176], "bord_stoep": [168, 184], "bord_kok": [110, 233],
+ "vos": [212, 215], "soep_van": [142, 184], "soep_tot": [234, 226],
+ "koe": [98, 232], "kar": [140, 290], "kat_soep": [166, 230], "stoep_vos": [168, 196],
+ "das": [214, 226], "das_midden": [236, 328], "das_bord": [128, 262], "vos_stoep": [166, 196],
+ "klokje": [108, 272], "bord_klok": [108, 243], "staart": [126, 103, 52, 86], "bord_staart": [188, 176], "raam": [146, 104], "strik": [152, 141], "trap": [148, 196],
+ "bord_bil": [214, 168], "bord_poot": [66, 300], "kuil": [124, 346], "afdruk_punt": [196, 350], "bij_toren": [128, 222], "kat_toren": [96, 236], "punt_toren": [158, 240], "bril_toren": [126, 222],
+ "kuilen": [[178, 290], [126, 262], [172, 238], [130, 218], [160, 204]],
+ "beest": [136, 262], "vos_avond": [214, 336], "das_avond": [248, 326], "bij_de_b": [38, 228], "tafel": [135, 351], "koe_feest": [50, 326], "pan_feest": [44, 322], "kat_feest": [112, 324], "punt_feest": [156, 322], "vos_feest": [202, 326], "das_feest": [248, 330], "kommen": [[90, 325], [150, 326], [194, 325], [232, 326]], "vlok_stoep": [196, 210], "vlok_soep": [194, 316],
+ "lantaarn": [228, 136, 36, 92], "toren": [84, 20, 78, 160], "plein": [95, 220, 80, 70], "slinger": [4, 96, 262, 70]
+}

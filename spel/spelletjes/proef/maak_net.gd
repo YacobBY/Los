@@ -11,7 +11,7 @@ func _initialize() -> void:
 	for f in DirAccess.get_files_at("res://stem/klank"): if f.get_extension() == "ogg": letters.append(f.get_basename())
 	var niet := ["zo", "pap", "kil", "sop", "sap"]      # kil en zo: geen woord voor een plaatje
 	var goed := {}
-	for w: String in JSON.parse_string(FileAccess.get_file_as_string("res://spelletjes/gemeen/woorden.json"))["woorden"]: if (K.mis(w, letters) as PackedStringArray).is_empty(): goed[w] = true
+	for w: String in JSON.parse_string(FileAccess.get_file_as_string("res://spelletjes/gemeen/woorden.json"))["woorden"]: if (K.mis(w, 6) as PackedStringArray).is_empty() and Array(K.van(w)).all(func(k: String) -> bool: return k in letters): goed[w] = true
 	var kern: Array = Net.kern(goed.keys())
 	kern.sort()
 	var f := FileAccess.open("res://spelletjes/trap/net.json", FileAccess.WRITE)

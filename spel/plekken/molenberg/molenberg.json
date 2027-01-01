@@ -1,0 +1,9 @@
+{
+ "uitleg": "Punten die hoofdstukje 13 en 15 nodig hebben, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van een klein bordje. schuil = waar een letter zich achter verstopt: de verfbak, de kast, de molendeur, de ladder, de sokken. bordje_molen = het bord boven op de molen.",
+ "geluid": "wind", "grond": "gras",
+ "weg": ["kwast", "sjaal", "sokken", "wolk"],
+ "das": [158, 304], "das_muur": [140, 300], "das_deur": [164, 292], "speler": [96, 318], "maatje": [122, 326],
+ "bord_kast": [190, 252], "bordje_molen": [70, 23, 58, 28], "deur": [126, 230, 26, 52], "wieken": [76, 53, 121, 181], "schaduw": [74, 60, 40, 42],
+ "schuil": [[238, 268], [186, 170], [138, 236], [46, 262], [206, 312]], "drop": [86, 90], "achter_de_heuvel": [246, 214],
+ "vosje": [228, 203], "vos": [148, 322], "speler15": [62, 316], "maatje15": [94, 330], "bord_wind": [99, 38], "meel": [167, 292]
+}

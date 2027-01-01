@@ -22,6 +22,7 @@ const SOORT := {
 	"landt": [0.0, 0.0, 0.0, 0.0, 5.0, 1.2],             # woorden die van boven op een punt neerkomen
 }
 const MEEST := 90
+var winter := false                    ## dan waait er sneeuw voorbij, en geen blaadjes
 
 var _lijst: Array[Dictionary] = []
 var _blad := Node2D.new()              ## blaadjes apart: die kunnen in de herfst een gekozen kleur hebben
@@ -67,7 +68,7 @@ func _erbij(soort: String, p: Vector2, v: Vector2, wacht: float) -> void:
 	var herfst: bool = soort in ["blad", "waai"] and jaar == "herfst"
 	var beeld: Array[Platen.Plaat] = []
 	for i in (6 if soort == "glans" else 0 if soort in ["zwerm", "landt"] else 3):
-		var q := Platen.plaat("gemeen", "glans#%d" % i if soort == "glans" else "deeltje/%s#%d" % ["blad" if soort == "waai" else soort, i])
+		var q := Platen.plaat("gemeen", "glans#%d" % i if soort == "glans" else "deeltje/%s#%d" % [("sneeuw" if winter else "blad") if soort == "waai" else soort, i])
 		if herfst: q = Platen.plaat("leven", "herfstblad#%d" % i)
 		if q != null: beeld.append(q)
 	if soort in ["zwerm", "landt"]:                              # elk woord blijft zijn eigen strookje; een op de drie heeft vleugels

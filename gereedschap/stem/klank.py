@@ -15,6 +15,8 @@ import spreek
 LANG = {"m": ("Mmm...", "one long steady hum with closed lips"), "n": ("Nnnnn...", "humming through the nose with the tongue up, no vowel at all, steady"), "s": ("Sss...", "one long steady hissing sound, voiceless, like a snake"),
     "z": ("Zzzzz...", "a loud voiced buzz like a bumblebee, the vocal cords humming all the time, never a hiss"), "r": ("Rrrraam.", "a long rolling Dutch r, the tongue tip rattling like a little motor"), "l": ("Lll...", "one long steady l, the tongue held behind the teeth"),
     "v": ("Vvv...", "one long soft voiced sound, teeth on the lip"), "aa": ("aa...", "one long open vowel, held"), "ee": ("Ee!", "one long bright steady vowel, as in the Dutch word 'zee'"), "oo": ("oo...", "one long round vowel, held, as in the Dutch word 'boot'"),
+    "ie": ("Ie!", "one long bright steady vowel, as in the Dutch word 'wie'"), "au": ("Au!", "one vowel gliding, as in the Dutch word 'blauw', friendly, not in pain"), "ch": ("Ch...", "one long soft scraping sound at the back of the throat, voiceless, as at the end of the Dutch word 'lach'"),
+    "f": ("Fff...", "one long soft voiceless sound, teeth on the lip, like air leaking from a balloon, never a v"), "g": ("Ggg...", "one long soft scraping Dutch g at the back of the throat, voiceless, no vowel"), "ui": ("Ui!", "one long vowel gliding, as in the Dutch word 'huis'"), "eu": ("Eu...", "one long round vowel, held, as in the Dutch word 'neus'"),
     "oe": ("Oeoe...", "one long dark round vowel, held, like an owl"), "ij": ("IJ!", "one long vowel gliding, as in the Dutch word 'ijs'")}
 KORT = {"a": "Ak.", "e": "Ek.", "i": "Ik.", "u": "Uk.", "o": "Ò!", "t": "Ut!", "k": "Uk!", "p": "Up!"}
 UH = {"b": "Buh!", "d": "De.", "j": "Je.", "w": "Wuh.", "h": "Huh!"}

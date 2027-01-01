@@ -1,0 +1,8 @@
+{
+ "uitleg": "Punten die hoofdstukje 12 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van een klein bordje. ruik = waar je staat als je aan de bloem ruikt. schuil = waar een letter zich achter verstopt: de tulpen, de gieter, de bloemen rechts, het hek, de boom.",
+ "geluid": "wind", "grond": "gras",
+ "weg": ["bloem", "mutsje"],
+ "ruik": [150, 286], "vos": [146, 288], "vos_opzij": [98, 276], "das_hek": [122, 214], "das": [40, 264], "punt": [172, 334],
+ "bord_boem": [196, 262], "bord_muts": [226, 296], "bloemhart": [198, 196], "gieter": [66, 316], "sjaal": [34, 212],
+ "schuil": [[42, 330], [72, 296], [236, 330], [112, 196], [22, 190]]
+}

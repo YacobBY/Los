@@ -10,7 +10,7 @@ signal gewisseld(naam: String)
 signal randen_veranderd()
 
 const OVERGANG := 0.16
-const LAATSTE := 5                      ## zoveel hoofdstukjes krijgt verhaal 1
+const LAATSTE := 15                     ## zoveel hoofdstukjes zijn er: vijf per verhaal
 
 static var nu: Hoofd
 static var net_uit := 0                 ## dit hoofdstukje is net uit: het beginscherm laat dat zien
@@ -48,6 +48,7 @@ func _ready() -> void:
 	Brug.bericht.connect(_op_bericht)
 	rust = rust or Brug.uit_adres("rust") == "1"
 	vlug = Brug.uit_adres("vlug") == "1"
+	if OS.is_debug_build(): for nr in int(Brug.uit_adres("uit")): Staat.uit(nr + 1)      # voor foto's: ?uit=5 = verhaal 1 is al uit
 	await ga("titel")
 	print("[proef] spel staat ms=%d" % Time.get_ticks_msec())
 	Brug.stuur("staat")

@@ -134,11 +134,11 @@ func _zinnen() -> void:
 	for q: Array in M.WIE + M.WAT: for w in str(q[0]).split(" "): woorden[w] = true
 	for q: Dictionary in M.WAAR: for w in str(q["t"]).split(" "): woorden[K.kaal(w)] = true
 	for w: String in woorden:
-		var mis: PackedStringArray = K.mis(w, letters)
+		var mis: PackedStringArray = K.mis(w, 6)
 		if not mis.is_empty(): print("  let op  ", w, ": ", mis)
 		for k in K.van(w): eis_stil(k in letters, "geen klank voor " + w)
 	var net: Array = JSON.parse_string(FileAccess.get_file_as_string("res://spelletjes/trap/net.json"))["woorden"]
-	for w: String in net: eis_stil((K.mis(w, letters) as PackedStringArray).is_empty(), "trap: " + w)
+	for w: String in net: eis_stil((K.mis(w, 6) as PackedStringArray).is_empty() and Array(K.van(w)).all(func(k: String) -> bool: return k in letters), "trap: " + w)
 	eis(net.size() > 150, "het net van de trap heeft %d woorden, allemaal langs Klanken.mis" % net.size())
 	var zinnen: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://spelletjes/zinnen.json"))["zinnen"]
 	var genoemd := {}

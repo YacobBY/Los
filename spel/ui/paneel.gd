@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 class_name Paneel
 extends Control
-## Wat er onder de plek staat: wie er praat met een ballon, en op dezelfde plek wat het kind leest. Twee knoppen: terug, en het oor.
+## Wat er onder de plek staat: wie er praat met een ballon, en op dezelfde plek wat het kind leest. Twee knoppen: het huisje (naar het beginscherm), en het oor.
+## Een tik op het huisje stopt niet meteen: er komen twee grote knoppen, naar huis en verder spelen. Wie hem per ongeluk raakt, of denkt dat hij "verder" betekent, is zo niets kwijt.
 ##   p.zeg("punt", "blij", "Hoi! Ik ben Punt.")     p.stil()      p.leg(maat_van_het_scherm)
 ##   p.toon_kaarten(["vos eet kaas.", "kat eet kaas."]) -> [LeesKaart, ...]        p.weg_met_kaarten()
 ##   p.luistert = true                              Punt spitst zijn oren, en golfjes laten zien hoe hard het klinkt (p.sterkte)
@@ -20,12 +21,16 @@ var nacht := false:                     ## de film: alleen een donkere balk
 	set(w):
 		nacht = w
 		for c: Control in [hoofd, _terug, _oor]: c.visible = not w
+		_keus.hide()
 		_ballon.hide()
 		queue_redraw()
 var _ballon := PanelContainer.new()
 var _tekst := Label.new()
 var _terug := Button.new()
 var _oor := Button.new()
+var _keus := PanelContainer.new()       ## naar huis, of verder spelen?
+var _keus_s := 0.0                      ## zo lang blijft die vraag nog staan
+var toont := Callable()                 ## f(ding) -> bool: hoort deze letter nu onderin te staan?
 var _t := 0.0
 
 func _init() -> void:
@@ -46,11 +51,39 @@ func _init() -> void:
 		q[0].theme_type_variation = "Rond"
 		q[0].custom_minimum_size = Vector2(48, 48)
 		q[0].focus_mode = Control.FOCUS_NONE
-		q[0].pressed.connect(func() -> void: getikt.emit(q[1]))
+		q[0].pressed.connect(func() -> void: _vraag_huis() if q[1] == "terug" else getikt.emit(q[1]))
 		q[0].draw.connect(_teken_knop.bind(q[0], q[1]))
 		add_child(q[0])
 	_ballon.hide()
+	var rij := HBoxContainer.new()
+	rij.add_theme_constant_override("separation", 12)
+	for naam: String in ["naar_huis", "verder"]:
+		var b := Button.new()
+		b.name = naam
+		b.theme_type_variation = "Zacht" if naam == "naar_huis" else "Gekozen"
+		b.custom_minimum_size = Vector2(78, 70)
+		b.focus_mode = Control.FOCUS_NONE
+		b.draw.connect(_teken_knop.bind(b, naam))
+		b.pressed.connect(func() -> void:
+			_keus.hide()
+			if naam == "naar_huis": getikt.emit("terug")
+			else: Geluid.speel("kies"))
+		rij.add_child(b)
+	_keus.add_child(rij)
+	_keus.z_index = 20
+	_keus.hide()
+	add_child(_keus)
 	Staat.veranderd.connect(queue_redraw)
+
+func _vraag_huis() -> void:
+	Geluid.speel("klop", -4.0)
+	_keus.visible = not _keus.visible
+	_keus_s = 7.0
+	_leg_keus()
+
+func _leg_keus() -> void:
+	_keus.reset_size()
+	_keus.position = Vector2(size.x - _keus.size.x - 8.0, _terug.position.y - _keus.size.y - 8.0)
 
 ## Onderaan het scherm: HOOG tot LANG hoog. Wat er op een lange telefoon dan nog over is wordt lucht boven de plek: hij geeft hoeveel kunstpixels (hoogstens `lucht`).
 func leg(maat: Vector2, lucht := 0.0) -> float:
@@ -69,6 +102,7 @@ func leg(maat: Vector2, lucht := 0.0) -> float:
 	_oor.size = Vector2(48, 48)
 	_leg_ballon()
 	_leg_kaarten()
+	_leg_keus()
 	queue_redraw()
 	return meer
 
@@ -82,7 +116,7 @@ func _breed() -> float: return size.x - 20.0
 func zeg(wie: String, gevoel: String, tekst: String) -> void:
 	hoofd.zet(wie, gevoel)
 	_tekst.text = tekst
-	_tekst.add_theme_font_size_override("font_size", 21)
+	_tekst.add_theme_font_size_override("font_size", 21 if tekst.length() <= 42 or size.y >= 200.0 else 17)      # op een kort scherm ligt een lange zin anders over de knoppen
 	_tekst.add_theme_color_override("font_color", Color(Stijl.INKT, 0.78))      # dit hoor je; wat je leest is groter en zwarter
 	_ballon.visible = kaarten.is_empty()
 	_leg_ballon()
@@ -119,6 +153,9 @@ func weg_met_kaarten() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _keus.visible:
+		_keus_s -= delta
+		if _keus_s <= 0.0: _keus.hide()
 	if luistert:
 		queue_redraw()
 		_oor.queue_redraw()
@@ -137,25 +174,45 @@ func _draw() -> void:
 			var a := clampf(sterkte * 4.0 - i * 0.6, 0.15, 1.0)
 			draw_arc(c, 10.0 + i * 9.0 + sin(_t * 6.0 + i) * 1.5, -0.8, 0.8, 10, Color(Stijl.GELEZEN, a), 3.0)
 
-## De letters die het kind al bij zich heeft, als kleine blokjes naast Punt.
+## De letters die het kind al bij zich heeft: ze kijken uit een zakje naast Punt.
 func _teken_letters() -> void:
 	if nacht or hoofd.modulate.a < 0.5: return
-	var x := 104.0
-	for d: String in Staat.gegevens["tas"]:
-		if not d.begins_with("letter/") or x > _oor.position.x - 34.0: continue
-		var r := Rect2(x, _oor.position.y + 10.0, 28, 32)
+	var wie: Array = Staat.gegevens["tas"].filter(func(d: String) -> bool: return d.begins_with("letter/") and (not toont.is_valid() or toont.call(d)))
+	wie = wie.slice(0, maxi(0, int((_oor.position.x - 120.0) / 31.0)))
+	if wie.is_empty(): return
+	var y := _oor.position.y + 1.0
+	var x := 110.0
+	for d: String in wie:
+		var r := Rect2(x, y, 27, 32)
 		draw_rect(r.grow(2.0), Color("9a7450"))
 		draw_rect(r, Color("fffaf0"))
 		var b := Stijl.LEES.get_string_size(d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		draw_string(Stijl.LEES, Vector2(r.get_center().x - b * 0.5, r.position.y + 23.0), d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Stijl.INKT)
-		x += 34.0
+		draw_string(Stijl.LEES, Vector2(r.get_center().x - b * 0.5, y + 21.0), d.get_file(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Stijl.INKT)
+		x += 31.0
+	var zak := StyleBoxFlat.new()
+	zak.bg_color = Color("c4915c")
+	zak.border_color = Color("7a5b45")
+	zak.set_border_width_all(2)
+	zak.corner_radius_bottom_left = 12
+	zak.corner_radius_bottom_right = 12
+	zak.corner_radius_top_left = 4
+	zak.corner_radius_top_right = 4
+	var z := Rect2(102, y + 27.0, wie.size() * 31.0 + 12.0, 20)
+	draw_style_box(zak, z)
+	for q in range(int(z.position.x) + 6, int(z.end.x) - 6, 8): draw_rect(Rect2(q, z.position.y + 5.0, 5, 2), Color("f3dfb8"))      # het koord
 
 func _teken_knop(b: Button, wat: String) -> void:
 	var c := b.size * 0.5
-	if wat == "terug":
-		b.draw_polyline(PackedVector2Array([c + Vector2(-9, 0), c + Vector2(-9, 11), c + Vector2(9, 11), c + Vector2(9, 0)]), Stijl.RAND, 4.0)      # een huisje: een pijl leek op "verder" (een proefspeler)
-		b.draw_polyline(PackedVector2Array([c + Vector2(-14, 1), c + Vector2(0, -12), c + Vector2(14, 1)]), Stijl.RAND, 4.0)
-		b.draw_rect(Rect2(c + Vector2(-2.5, 3), Vector2(5, 8)), Stijl.RAND)
+	if wat in ["terug", "naar_huis"]:                            # een huisje
+		var s := 1.0 if wat == "terug" else 1.75
+		b.draw_rect(Rect2(c + Vector2(5, -12) * s, Vector2(4, 8) * s), Stijl.RAND)
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-15, 1) * s, c + Vector2(0, -13) * s, c + Vector2(15, 1) * s]), Stijl.RAND)
+		b.draw_rect(Rect2(c + Vector2(-10, 1) * s, Vector2(20, 12) * s), Stijl.RAND)
+		b.draw_rect(Rect2(c + Vector2(-3, 4) * s, Vector2(6, 9) * s), Stijl.PAPIER)
+		return
+	if wat == "verder":                                          # spelen
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-14, -19), c + Vector2(20, 0), c + Vector2(-14, 19)]), Stijl.RAND)
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-9, -12), c + Vector2(11, 0), c + Vector2(-9, 12)]), Stijl.PAPIER)
 		return
 	var kan := Oor.kan()
 	var kleur := Stijl.GELEZEN if luistert else Stijl.RAND if kan else Color(Stijl.RAND, 0.45)

@@ -7,7 +7,7 @@ extends Control
 signal getikt(l: LetterDier, goed: bool)
 var wil := ""
 var letters: Array[LetterDier] = []
-var stil := false                       ## een letter zegt net iets: dan hangt alles even, en telt een tik niet. Zo helpt wild tikken niet, en luisteren wel
+var stil := false                       ## een letter zegt net iets, of het bord zegt het woord nog eens: dan hangt alles even, en een tik telt niet
 var _baan := {}                         ## letter -> [fase, hoogte, snelheid, kant]
 var _t := 0.0
 var _weg := false

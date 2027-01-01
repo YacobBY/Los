@@ -30,6 +30,12 @@
   "opname": "ee.d120",
   "duur": 0.87
  },
+ "ei": {
+  "gezegd": "IJ!",
+  "opname": "ij.d140",
+  "duur": 0.61,
+  "zelfde_als": "ij"
+ },
  "h": {
   "gezegd": "Huh!",
   "opname": "h.c010",

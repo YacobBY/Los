@@ -1,0 +1,8 @@
+{
+ "uitleg": "Punten die hoofdstukje 9 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). bord_ = het midden van een klein bordje. rok en muts = waar ze aan de lijn hangen. Een vak is [x, y, breed, hoog].",
+ "geluid": "sneeuw", "grond": "sneeuw",
+ "weg": ["vest"],
+ "rok": [72, 124], "muts": [176, 117], "das": [226, 292], "bord_vent": [113, 196], "bord_sok": [52, 178], "bord_muts": [176, 164],
+ "knijper": [76, 114, 20, 24], "lijn": [20, 100, 170, 80], "toren": [56, 52, 30, 70],
+ "mouw": [196, 286], "vest_ligt": [196, 262]
+}

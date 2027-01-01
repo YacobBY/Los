@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Scherm
-## Het beginscherm: de plas in de ochtend, met de naam van het spel op een groot bord, Kat en Punt ervoor, en een bordje per hoofdstukje. De eerste keer vraagt Punt of hij mag luisteren.
+## Het beginscherm: de plas in de ochtend, met de naam van het spel op een groot bord, Kat en Punt ervoor, en een plankje per verhaal met vijf knopjes erop. De eerste keer vraagt Punt of hij mag luisteren.
+## Is verhaal 1 uit, dan is het hier ook winter: het plein in de sneeuw; en na verhaal 2 is het lente.
 var _bord := WoordBord.new()
 var _speel := Button.new()
 var _ouder := Button.new()
-var _rij := HBoxContainer.new()
+var _rijen: Array[Plank] = []
 var _spelletjes := Button.new()
 var _vraag := PanelContainer.new()
 var _oorknop := Button.new()
@@ -26,18 +27,11 @@ func begin(_g: Dictionary) -> void:
 	_speel.add_theme_font_size_override("font_size", 34)
 	_speel.pressed.connect(func() -> void: _begin_met(_waar()))
 	add_child(_speel)
-	_rij.add_theme_constant_override("separation", 8)
-	_rij.alignment = BoxContainer.ALIGNMENT_CENTER
-	for nr in range(1, Hoofd.LAATSTE + 1):
-		var b := Button.new()
-		b.name = "hoofdstuk%d" % nr
-		b.text = str(nr)
-		b.theme_type_variation = "Gekozen" if Staat.is_uit(nr) else "Zacht"
-		b.custom_minimum_size = Vector2(50, 50)
-		b.disabled = not Hoofd.is_er(nr)
-		b.pressed.connect(func() -> void: _begin_met(nr))
-		_rij.add_child(b)
-	add_child(_rij)
+	for i in VERHALEN.size():
+		var q := Plank.new()
+		q.maak(VERHALEN[i], i * 5 + 1, _waar(), _begin_met)
+		_rijen.append(q)
+		add_child(q)
 	_spelletjes.name = "spelletjes"
 	_spelletjes.theme_type_variation = "Zacht"
 	_spelletjes.draw.connect(func() -> void:                  # een vis en een wiek: geen woord, want een kind van zes kiest een plaatje
@@ -75,6 +69,63 @@ func _vier(nr: int) -> void:
 		await t.finished
 		if not is_inside_tree(): return
 
+## Wie er op het plankje van een verhaal staat: een kind dat nog niet kan lezen ziet zo welk verhaal het is. [vel in beeld/dieren, houding, welk stuk ervan (vanaf zijn voetpunt), kleur]
+const VERHALEN := [["haan", "rust", Rect2(-15, -44, 30, 30), Color("ffe9a8")], ["beest", "rust", Rect2(-21, -50, 42, 42), Color("cfe3f5")], ["vosje", "rust", Rect2(-10, -32, 30, 30), Color("cfeab8")]]
+
+## Een plankje met een plaatje en vijf knopjes. Wat uit is, is paars; het knopje dat nu aan de beurt is heeft een gouden rand.
+class Plank extends Control:
+	var _wie: Array
+	var _nu := 0
+	var _eerste := 1
+	var _knop: Array[Button] = []
+	var _t := 0.0
+	func maak(wie: Array, eerste: int, nu: int, f: Callable) -> void:
+		_wie = wie
+		_nu = nu
+		_eerste = eerste
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for i in 5:
+			var nr := eerste + i
+			var b := Button.new()
+			b.name = "hoofdstuk%d" % nr
+			b.text = str(nr)
+			b.theme_type_variation = "Gekozen" if Staat.is_uit(nr) else "Zacht"
+			b.disabled = not Hoofd.is_er(nr)
+			b.pressed.connect(func() -> void: f.call(nr))
+			_knop.append(b)
+			add_child(b)
+	func leg(breed: float, hoog: float) -> void:
+		size = Vector2(breed, hoog)
+		var x := hoog + 6.0
+		var per := (breed - x - 4.0) / 5.0
+		for i in 5:
+			_knop[i].position = Vector2(x + i * per, 5)
+			_knop[i].size = Vector2(per - 6.0, hoog - 10.0)
+		queue_redraw()
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+	func _draw() -> void:
+		var v := StyleBoxFlat.new()
+		v.bg_color = Color("d0a87a")
+		v.border_color = Color("7a5b45")
+		v.set_border_width_all(3)
+		v.set_corner_radius_all(10)
+		draw_style_box(v, Rect2(Vector2.ZERO, size))
+		draw_rect(Rect2(6, 4, size.x - 12, 2), Color("e2c094"))
+		var r := Rect2(5, 5, size.y - 10, size.y - 10)
+		draw_rect(r, _wie[3])
+		var p := Platen.dier(_wie[0], _wie[1], 0)
+		if p != null:
+			var stuk: Rect2 = _wie[2]
+			var uit := Rect2(p.tex.region.position + stuk.position - p.schuif, stuk.size).intersection(p.tex.region)
+			var s := r.size.x / stuk.size.x
+			draw_texture_rect_region(p.tex.atlas, Rect2(r.position + (uit.position - (p.tex.region.position + stuk.position - p.schuif)) * s, uit.size * s), uit)
+		draw_rect(r, Color("7a5b45"), false, 2.0)
+		if _nu >= _eerste and _nu < _eerste + 5:
+			var k := _knop[_nu - _eerste]
+			draw_rect(Rect2(k.position, k.size).grow(2.5 + (sin(_t * 3.0) if not Hoofd.rust else 0.0)), Color("ffd45e"), false, 3.0)
+
 func _waar() -> int:
 	for nr in range(1, Hoofd.LAATSTE + 1): if Hoofd.is_er(nr) and not Staat.is_uit(nr): return nr
 	return 1
@@ -89,17 +140,20 @@ func _leg() -> void:
 	var v := veilig()
 	var b := minf(v.size.x - 70.0, 380.0)
 	_bord.size = Vector2(b, b * 0.48)
-	_bord.position = Vector2((size.x - b) * 0.5, v.position.y + v.size.y * 0.11)
+	_bord.position = Vector2((size.x - b) * 0.5, v.position.y + v.size.y * (0.11 if v.size.y > 700.0 else 0.085))
+	var rij := Vector2(minf(v.size.x - 24.0, 400.0), 54.0 if v.size.y > 700.0 else 46.0)      # op een kort scherm passen er drie als ze wat lager zijn
+	var y := v.end.y - 50.0 - _rijen.size() * (rij.y + 5.0)
+	for i in _rijen.size():
+		_rijen[i].leg(rij.x, rij.y)
+		_rijen[i].position = Vector2((size.x - rij.x) * 0.5, y + i * (rij.y + 5.0))
 	_speel.reset_size()
-	_speel.size = Vector2(170, 66)
-	_speel.position = Vector2((size.x - 170.0) * 0.5, v.end.y - 212.0)
-	_rij.size = Vector2(size.x, 50)
-	_rij.position = Vector2(0, v.end.y - 126.0)
-	_spelletjes.size = Vector2(78, 66)                      # naast "speel": erboven staan Kat en Punt
+	_speel.size = Vector2(170, 62 if v.size.y > 700.0 else 54)
+	_speel.position = Vector2((size.x - 170.0) * 0.5, y - _speel.size.y - 9.0)
+	_spelletjes.size = Vector2(78, _speel.size.y)           # naast "speel": erboven staan Kat en Punt
 	_speel.position.x = (size.x - 170.0 - 10.0 - 78.0) * 0.5
 	_spelletjes.position = Vector2(_speel.position.x + 180.0, _speel.position.y)
 	_ouder.reset_size()
-	_ouder.position = Vector2((size.x - _ouder.size.x) * 0.5, v.end.y - 50.0)
+	_ouder.position = Vector2((size.x - _ouder.size.x) * 0.5, v.end.y - 46.0)
 	var breed := minf(v.size.x - 32.0, 380.0)
 	_uitleg.custom_minimum_size = Vector2(breed - 30.0, Stijl.LEES.get_multiline_string_size(_uitleg.text, HORIZONTAL_ALIGNMENT_LEFT, breed - 30.0, 14).y)      # een Label dat afbreekt weet zijn hoogte anders pas later, en dan is het vak veel te lang
 	_vraag.custom_minimum_size.x = breed
@@ -111,13 +165,17 @@ func _process(delta: float) -> void:
 	_t += delta
 	queue_redraw()
 
+## Kat en Punt staan net boven de knop, op elk scherm.
+func _staan() -> float: return (_speel.position.y - 6.0) / maxf(1.0, size.y)
+
 func _draw() -> void:
-	var a := Platen.beeld("plas")
+	var nu := _waar()
+	var a := Platen.beeld("plas" if nu <= 5 or not Hoofd.is_er(nu) else "dorpsplein" if nu <= 10 else "lentewei")
 	if a == null: return
 	var f := maxf(size.x / a.get_width(), size.y / a.get_height())
 	var waar := Vector2((size.x - a.get_width() * f) * 0.5, minf(0.0, size.y - a.get_height() * f))
 	draw_texture_rect(a, Rect2(waar, a.get_size() * f), false)
-	for q: Array in [["poes@speler", 0, Vector2(0.25, 0.6)], ["egel@punt", 3, Vector2(0.74, 0.61)]]:
+	for q: Array in [["poes@speler", 0, Vector2(0.25, _staan())], ["egel@punt", 3, Vector2(0.74, _staan() + 0.01)]]:
 		var p := Platen.dier(q[0], "knipper" if fmod(_t + q[1], 3.4) < 0.12 and Platen.heeft("dieren", q[0] + "/knipper/0") else "rust", q[1])
 		var m := p.maat() * 2.6
 		var op := absf(sin(_t * 1.8 + q[1])) * 3.0 if not Hoofd.rust else 0.0
