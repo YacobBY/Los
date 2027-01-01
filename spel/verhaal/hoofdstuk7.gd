@@ -144,8 +144,8 @@ func _kuil() -> void:
 	if not r.op_plek(): return
 	r.stap("kuil")
 	await _ga("das", _punt("das_midden"), 3)
-	_ga("maatje", Vector2(66, 330), 1)
-	await _ga("speler", _punt("kuil") - Vector2(0, 14), 0)
+	_ga("maatje", Vector2(188, 336), 3)
+	await _ga("speler", _punt("kuil") - Vector2(0, 16), 0)
 	if not r.op_plek(): return
 	r.doe("das", "sip", 1000)
 	await r.zeg(["waar_sta_jij_in", "in_een_kuil"])
@@ -165,12 +165,12 @@ class Glazen extends Control:
 	func _draw() -> void:
 		if straal < 2.0: return
 		var kleur := Color(0.16, 0.13, 0.22, 0.86 * donker)
-		var ver := straal * 1.06
+		var ver := straal * 0.74                                 # de glazen staan dicht bij elkaar: waar het om gaat zie je door allebei
 		var l := midden - Vector2(ver, 0)
 		var q := midden + Vector2(ver, 0)
-		var stap := 4.0
+		var stap := 3.0
 		var y := 0.0
-		while y < size.y:                                        # per strook: donker, glas, montuur, glas, donker
+		while y < size.y:                                        # per strook: donker, glas, donker
 			var dy := absf(y + stap * 0.5 - midden.y)
 			var h := sqrt(maxf(0.0, straal * straal - dy * dy))
 			if h <= 0.0: draw_rect(Rect2(0, y, size.x, stap), kleur)
@@ -179,12 +179,12 @@ class Glazen extends Control:
 				draw_rect(Rect2(l.x + h, y, maxf(0.0, (q.x - h) - (l.x + h)), stap), kleur)
 				draw_rect(Rect2(q.x + h, y, maxf(0.0, size.x - q.x - h), stap), kleur)
 			y += stap
-		for c: Vector2 in [l, q]:
-			draw_arc(c, straal + 5.0, 0.0, TAU, 64, Color("7c3f49"), 15.0)
-			draw_arc(c, straal + 4.0, 0.0, TAU, 64, Color("be5555"), 10.0)
-			draw_arc(c, straal - 12.0, -2.5, -1.7, 12, Color(1, 1, 1, 0.75), 7.0)
-			draw_circle(c, straal, Color(0.8, 0.93, 1.0, 0.10))
-		draw_line(Vector2(l.x + straal, midden.y - 8.0), Vector2(q.x - straal, midden.y - 8.0), Color("be5555"), 12.0)
+		var knik := acos(clampf(ver / straal, -1.0, 1.0))        # het montuur loopt om de twee glazen samen heen
+		for c: Array in [[l, knik, TAU - knik], [q, PI + knik, PI + TAU - knik]]:
+			draw_circle(c[0], straal, Color(0.8, 0.93, 1.0, 0.07))
+			draw_arc(c[0], straal + 5.0, c[1], c[2], 72, Color("7c3f49"), 15.0)
+			draw_arc(c[0], straal + 4.0, c[1], c[2], 72, Color("be5555"), 10.0)
+			draw_arc(c[0], straal - 13.0, -2.5 if c[0] == l else -1.4, -1.75 if c[0] == l else -0.65, 12, Color(1, 1, 1, 0.7), 6.0)
 
 func _door_de_glazen() -> void:
 	if not r.op_plek(): return
@@ -197,8 +197,8 @@ func _door_de_glazen() -> void:
 	r.wereld.hang_op(g)
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var s: float = r.wereld.maat()
-	var hier: Vector2 = r.wereld.op_scherm(_punt("kuil") - Vector2(0, 30))
-	var daar: Vector2 = r.wereld.op_scherm(Vector2(146, 214))
+	var hier: Vector2 = r.wereld.op_scherm(_punt("kuil") - Vector2(0, 34))
+	var daar: Vector2 = r.wereld.op_scherm(Vector2(144, 226))
 	g.midden = hier
 	var t := g.create_tween()
 	t.tween_property(g, "straal", 62.0 * s, 0.7).from(20.0 * s).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -241,9 +241,9 @@ func _poot() -> void:
 	if not r.op_plek(): return
 	r.borden["poot"].hide()
 	r.hoor("plof")
-	_zet("speler", "poes@speler", _punt("kuil") + Vector2(-22, -14), 0, "lig")      # hij gaat er languit in liggen, en het past
+	_zet("speler", "poes@speler", _punt("kuil") + Vector2(-20, -16), 0, "lig")      # hij gaat er languit in liggen, en het past
 	await r.pauze(0.9)
-	await _ga("vos", [Vector2(176, 250), _punt("kuil") + Vector2(26, -12)], 3)
+	await _ga("vos", [Vector2(176, 250), _punt("kuil") + Vector2(28, -12)], 3)
 	if not r.op_plek(): return
 	r.hoor("plof")
 	_dier("vos").houding = "lig"

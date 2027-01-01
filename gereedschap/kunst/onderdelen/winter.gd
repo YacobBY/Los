@@ -156,10 +156,10 @@ static func kuil(breed: float, hoog: float, tenen: bool) -> Art.Plaat:
 	var mx := b * 0.5
 	var my := h - 4.0 - hoog * 0.5
 	var deuk := func(x: float, y: float, rx: float, ry: float) -> void:
-		t.ov(x, y + 1.5, rx + 1.5, ry + 1.5, Palet.SNEEUW[0], {"glad": true, "lijn": false})
-		t.ov(x, y, rx, ry, Palet.SNEEUW[4], {"glad": true, "lijn": false})
-		t.ov(x - rx * 0.03, y + ry * 0.16, rx * 0.93, ry * 0.84, Palet.SNEEUW[3], {"glad": true, "lijn": false})
-		t.ov(x - rx * 0.05, y + ry * 0.36, rx * 0.74, ry * 0.52, Palet.SNEEUW[2], {"glad": true, "lijn": false})
+		t.ov(x, y + 1.6, rx + 1.6, ry + 1.6, Palet.SNEEUW[0], {"glad": true, "lijn": false})
+		t.ov(x, y, rx, ry, Color("#7F9CC6"), {"glad": true, "lijn": false})
+		t.ov(x - rx * 0.02, y + ry * 0.14, rx * 0.95, ry * 0.86, Palet.SNEEUW[5], {"glad": true, "lijn": false})
+		t.ov(x - rx * 0.04, y + ry * 0.34, rx * 0.8, ry * 0.58, Palet.SNEEUW[4], {"glad": true, "lijn": false})
 	if tenen: for q: Array in [[-0.5, -0.66, 0.15], [-0.18, -1.02, 0.17], [0.18, -1.02, 0.17], [0.5, -0.66, 0.15]]: deuk.call(mx + breed * q[0], my + hoog * q[1], breed * q[2], breed * q[2] * 0.62)
 	deuk.call(mx, my, breed * 0.5, hoog * 0.5)
 	return _voet(t, mx, my, false)
