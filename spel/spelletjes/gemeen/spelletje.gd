@@ -166,7 +166,11 @@ func _leg_wolk() -> void:
 
 func _klink(id: String, breekt := Callable()) -> void:
 	var klaar_ := [false]
-	var af := func(uit: String) -> void: if uit == id: klaar_[0] = true
+	var oud := [1 if Geluid.zegt() == id else 0]             # dezelfde klank klinkt nog: zijn einde komt eerst binnen, en dat is niet het onze (zie Regie._klink)
+	var af := func(uit: String) -> void:
+		if uit != id: return
+		if oud[0] > 0: oud[0] -= 1
+		else: klaar_[0] = true
 	Geluid.stem_klaar.connect(af)
 	Geluid.stem(id)
 	await tot(func() -> bool: return klaar_[0] or breekt.is_valid() and breekt.call(), 9.0)

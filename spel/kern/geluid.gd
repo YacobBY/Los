@@ -313,6 +313,7 @@ func stem(id: String, db := 0.0) -> bool:
 	var pad := stemmap + id + ".ogg"
 	var is_er := ResourceLoader.exists(pad)
 	var rust: bool = load("res://hoofd.gd").rust      # Hoofd.rust, maar niet bij naam: dat laat de allereerste import struikelen, want de letters zijn er dan nog niet
+	if was != "" and _klinkt: _log("afgebroken", was + " door " + id, _eind - _klok)
 	_laat_los()
 	_id = id
 	_eind = _klok
@@ -326,15 +327,27 @@ func stem(id: String, db := 0.0) -> bool:
 		begint.emit("stem/" + id, db)
 		_stem.play()
 		_eind += _stem.stream.get_length() / _stem.pitch_scale
+		_log("begin", id, _eind - _klok)
 		if galm: _galm(pad, db)
 	elif not rust: _eind += _ongeveer(id)
 	if was != "": _klaar(was)
 	return is_er
 
+## Voor de proefspeler (speel.mjs --echt): welke stem begon, en welke werd afgebroken met hoeveel tellen nog te gaan. Alleen in een proefbouw.
+var _stemlog: Array = []
+func _log(wat: String, id: String, rest: float) -> void:
+	if OS.is_debug_build() and _stemlog.size() < 400: _stemlog.append([Time.get_ticks_msec(), wat, id, snappedf(rest, 0.01)])
+func stemlog() -> Array:
+	var uit := _stemlog
+	_stemlog = []
+	return uit
+
 ## Zo lang als het nog duurt, in s; vlak na de start is dat de hele stem.
 func stem_duur() -> float: return maxf(0.0, _eind - _klok) if _id != "" else 0.0
 
 func praat() -> bool: return _id != ""
+## Welke stem er nu klinkt, of "".
+func zegt() -> String: return _id
 
 ## Alle losse geluidjes houden op: het verhaal is gestopt. Rustig: wie ze middenin afzet hoort een tik.
 func stop_geluidjes() -> void:
@@ -345,6 +358,7 @@ func stop_geluidjes() -> void:
 
 func zwijg() -> void:
 	if _id == "": return
+	if _klinkt: _log("gezwegen", _id, _eind - _klok)
 	_laat_los()
 	_stem_af()
 

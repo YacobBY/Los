@@ -48,6 +48,7 @@ var _stap := ""
 var _wacht := {"soort": "", "wat": ""}
 var _spreekt := ""
 var _beurt := 0
+var _letter_tik := 0                    ## zo vaak tikte het kind een losse letter aan (zie zeg)
 var _getikt := ""
 var _stil := 0.0
 var _laatste := ""                      ## de laatste vraag: een tik op de ballon of op Punt zegt hem nog eens
@@ -256,8 +257,9 @@ func dichtbij(waar := Vector2.INF) -> void:
 # ------------------------------------------------------------------ praten
 
 func zeg(ids: Variant) -> void:
+	var tik := _letter_tik
 	for id: String in (ids if ids is Array else [ids]):
-		if gestopt: return
+		if gestopt or tik != _letter_tik: return             # het kind tikte intussen een letter aan: die zegt nu zijn klank, en de rest van dit rijtje komt er niet meer doorheen ("Pak hem er maar uit", als hij al gepakt is)
 		await _zeg_een(id)
 
 func _zeg_een(id: String) -> void:
@@ -327,7 +329,11 @@ func _klink(id: String, weg := Callable()) -> void:
 		await pauze(0.1)
 		return
 	var klaar := [false]
-	var af := func(uit: String) -> void: if uit == id: klaar[0] = true
+	var oud := [1 if Geluid.zegt() == id else 0]             # dezelfde stem klinkt nog (de m die net geschreven is, en nu de m van m-aa-n): zijn einde komt eerst binnen, en dat is niet het onze. Anders was de nieuwe meteen "klaar" en bleef er van de eerste klank een tikje over
+	var af := func(uit: String) -> void:
+		if uit != id: return
+		if oud[0] > 0: oud[0] -= 1
+		else: klaar[0] = true
 	Geluid.stem_klaar.connect(af)
 	Geluid.stem(id)
 	paneel.hoofd.praat = id.begins_with("nl/")
@@ -1262,6 +1268,7 @@ func _zeg_letter(l: LetterDier) -> void:
 	wind.stil = true
 	l.praat = true
 	_beurt += 1                                              # wie net iets zei houdt zijn mond: de letter praat
+	_letter_tik += 1
 	_spreekt = ""
 	await klank(l.klank)
 	if is_instance_valid(l): l.praat = false

@@ -60,4 +60,5 @@ func _veeg(p: Vector2) -> void:
 ## Midden van de punt aan het eind van de zin, op het scherm.
 func punt() -> Vector2:
 	var w: Label = zin.get_child(zin.get_child_count() - 1)
-	return w.global_position + Vector2(w.size.x - 4.0, w.size.y * 0.62)
+	if zin.zin.strip_edges().right(1) in [".", "!", "?"]: return w.global_position + Vector2(w.size.x - 4.0, w.size.y * 0.62)
+	return Vector2(minf(w.global_position.x + w.size.x + 20.0, global_position.x + size.x - 22.0), w.global_position.y + w.size.y * 0.62)      # een los woord heeft geen punt (spoor): dan zit Punt erachter, en niet op de laatste letter
