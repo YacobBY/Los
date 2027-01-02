@@ -1,19 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--uit 5 = verhaal 1 is al uit] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map] [--traag 6 = een trage computer] [--sloom 14 = het kind wacht eerst 14 tellen]
+//   node gereedschap/spel/speel.mjs [--browser webkit|firefox = de browser van een iPad, of Firefox (in een nagedaan scherm)] [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--uit 5 = verhaal 1 is al uit] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map] [--traag 6 = een trage computer] [--sloom 14 = het kind wacht eerst 14 tellen]
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto; met --zinnen ook elke zin. --vind tikt eerst op alle kleine dingen om te vinden. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
 const require = createRequire(import.meta.url), a = process.argv.slice(2), opt = (n, d) => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, vlag = (n) => a.includes('--' + n);
-const { chromium } = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright');
+const pw = require(process.env.PLAYWRIGHT_PAD || process.env.HOME + '/.cache/leesspel/playwright'), soort = opt('browser', 'chromium');      // --browser webkit|firefox: de browser van een iPad, of Firefox
+if (soort === 'firefox' && !process.env.SPEEL_XVFB) { const r = require('child_process').spawnSync('xvfb-run', ['-a', '-s', '-screen 0 1600x1200x24', process.execPath, ...process.argv.slice(1)], { stdio: 'inherit', env: { ...process.env, SPEEL_XVFB: '1' } }); process.exit(r.status ?? 1); }      // Firefox zonder scherm heeft geen WebGL: hij krijgt een nagedaan scherm (Xvfb), nooit het echte
 const { serveer } = require('./serveer.js');
 const [b, h] = opt('maat', '360x780').split('x').map(Number), max = +opt('max', 50) * 1000, foto = opt('foto', ''), oor = opt('oor', 'nep'), video = opt('video', '');
 const { srv, url } = await serveer({ map: opt('map', 'tmp/uit') });
-const br = await chromium.launch({ args: [...(vlag('zacht') ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist']), '--autoplay-policy=no-user-gesture-required'] });
+const br = await pw[soort].launch(soort === 'chromium' ? { args: [...(vlag('zacht') ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist']), '--autoplay-policy=no-user-gesture-required'] } : soort === 'firefox' ? { headless: false, firefoxUserPrefs: { 'webgl.force-enabled': true } } : {});
 const ctx = await br.newContext({ viewport: { width: b, height: h }, deviceScaleFactor: +opt('dpr', 2), hasTouch: true, ...(video && { recordVideo: { dir: video, size: { width: b, height: h } } }) });
 const p = await ctx.newPage(), fouten = [];
 if (opt('traag', '')) await (await ctx.newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +opt('traag', 1) });      // --traag 6: een zes keer zo trage computer
-p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(t); });
+p.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /SCRIPT ERROR|USER ERROR/.test(t)) && !/glBlitFramebuffer: Read and write color/.test(t)) fouten.push(t.slice(0, 300)); if (vlag('praat')) console.log(t); });
 p.on('pageerror', (e) => fouten.push('PAGINA ' + e.message));
 await p.addInitScript((n) => { window._lees = n; }, +opt('lees', 1));      // ook als de pagina zichzelf nog een keer laadt
 await p.goto(`${url}?oor=${oor}&mic=ja&vanaf=${opt('vanaf', '')}&uit=${opt('uit', '')}${vlag('rust') ? '&rust=1' : ''}${vlag('echt') ? '' : '&vlug=1'}`);
