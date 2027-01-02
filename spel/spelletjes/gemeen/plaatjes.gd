@@ -43,7 +43,10 @@ static func dier_van(w: String) -> String:
 	var p := str(DIEREN.get(w, w))
 	return p if Platen.heeft("dieren", p + "/rust/0") and Platen.heeft("dieren", p + "/praatA/0") else ""
 
+## Woorden waar we geen plaatje bij laten zien, ook al staat er een op een vel: geen mest in de spellen (de eigenaar, 1 januari 2027). Op het lege bord is het dan een beestje zoals elk ander.
+const NIET: Array[String] = ["mest", "poep"]
 static func _vel_van(w: String) -> String:
+	if w in NIET: return ""
 	if w in EERST and DINGEN.has(w) and _stuk(DINGEN[w][0], DINGEN[w][1][0]) != null: return ""
 	for m in MAPPEN: for v in VELLEN: if Platen._atlas(m + v).has(w): return m + v
 	return ""
@@ -74,7 +77,7 @@ static func _schaal(p: Node2D, s: float) -> Node2D:
 static func woorden() -> Array:
 	var uit := {}
 	for w: String in DIEREN: if dier_van(w) != "": uit[w] = true
-	for m in MAPPEN: for v in VELLEN: for w: String in Platen._atlas(m + v): uit[w] = true
+	for m in MAPPEN: for v in VELLEN: for w: String in Platen._atlas(m + v): if not w in NIET: uit[w] = true
 	for w: String in DINGEN: if heeft(w): uit[w] = true
 	return uit.keys()
 

@@ -34,7 +34,7 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 ## Uit de antwoorden van de eigenaar (1 januari 2027)
 
 - **Online mag:** hoofdstukje 1 tot en met 5 en de vier spelletjes.
-- **Geen poep.** Het woord is uit de spelletjes: in de gekke molen zit het dier nu *in de soep*. Legt een kind het zelf op het lege bord, dan is het een beestje zoals elk ander, zonder plaatje en zonder stem.
+- **Geen poep.** Het woord is uit de spelletjes: in de gekke molen zit het dier nu *in de soep*. Legt een kind het zelf op het lege bord, dan is het een beestje zoals elk ander, zonder plaatje en zonder stem. Voor *mest* geldt hetzelfde (`Plaatjes.NIET`): er stond nog een plaatje van op een vel, en dan kwam het woord ook bij het letters vissen. De opnamen van beide woorden zijn weg; `woordje.py kies ruw` had ze een keer teruggehaald uit oude opnamen.
 
 ## Stemmen die de eigenaar nog niet hoorde (1 januari 2027)
 - **Koe, de vent, Kip, het spook, het vosje, het beest en de slak** hebben een voorlopige stem, gekozen uit de stemmen die voor Vlot bedacht zijn (`gereedschap/stem/wie.json`, `voorlopig`).

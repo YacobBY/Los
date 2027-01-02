@@ -225,6 +225,7 @@ func _reiger() -> void:
 	if k == null: return
 	r.doe("reiger", "kijk", 1200)
 	await r.pauze(1.2)
+	_punt_komt_erbij()
 	for q: Vector2 in [Vector2(132, 168), _punt("reiger_geeft")]:      # hij zet zijn andere poot neer, en komt door het water naar de steiger
 		r.hoor("plonsje")
 		await _ga("reiger", q, 0)
@@ -242,6 +243,13 @@ func _reiger() -> void:
 	_ga("speler", _punt("briefje") + Vector2(-34, 18), 0)
 	await r.zeg("dat_had_hij_al")
 	await r.lees("voor jou.")
+
+## De reiger komt naar de steiger, precies waar Punt zit. Punt maakt plaats en komt bij de anderen staan, naast waar het briefje straks ligt: hij leest het voor.
+## Deed hij dat niet zelf, dan zette de wereld hem opzij, helemaal onderaan: zijn bordje viel dan achter de balk.
+func _punt_komt_erbij() -> void:
+	if _dier("maatje") == null: return
+	await _ga("maatje", _punt("punt_leest"))
+	if r.op_plek() and _dier("maatje") != null: _dier("maatje").kijk_naar(_punt("briefje"))
 
 func _brief() -> void:
 	if not r.op_plek(): return

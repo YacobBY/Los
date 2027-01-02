@@ -61,7 +61,7 @@ def kies(m, alleen=()):
         with torch.no_grad(): g = M(torch.tensor(b)[None].to(OP)).logits[0].argmax(-1).cpu().numpy()
         return " ".join(V[int(i)] for n, i in enumerate(g) if (n == 0 or i != g[n - 1]) and not V[int(i)].startswith("<") and V[int(i)] != "|")
     P = [(os.path.basename(p).split("-")[1], p) for p in sorted(glob.glob(m + "/w-*.wav"))]
-    if os.path.basename(m.rstrip("/")) == "ruw" or os.environ.get("WOORDJE_RUW"): P += [(q["naam"][6:], q["pad"]) for r in sorted(glob.glob(spreek.RUW + "/*/luister.json")) for q in spreek.lees(r) if q["naam"].startswith("woord-") and os.path.exists(q["pad"])]      # wat spreek.py al insprak ("Daar staat: kat."), opnieuw geknipt
+    if os.path.basename(m.rstrip("/")) == "ruw" or os.environ.get("WOORDJE_RUW"): P += [(q["naam"][6:], q["pad"]) for r in sorted(glob.glob(spreek.RUW + "/*/luister.json")) for q in spreek.lees(r) if q["naam"].startswith("woord-") and os.path.exists(q["pad"]) and "woord/" + q["naam"][6:] in spreek.alles()]      # alleen woorden die er nu nog zijn: mest en poep kwamen zo een keer terug uit de oude opnamen      # wat spreek.py al insprak ("Daar staat: kat."), opnieuw geknipt
     for w, p in P:
         if alleen and w not in alleen: continue
         x, sr = sf.read(p, dtype="float64"); x = x if os.path.basename(p).startswith("w-") and "-heel" in p else spreek.laatste(x, sr)      # -heel in de naam: het woord is al uitgeknipt

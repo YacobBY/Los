@@ -4317,12 +4317,6 @@
 "poging": 3,
 "gehoord": "Daar staat mes."
 },
-"woord/mest": {
-"merk": "",
-"poging": "498de6ea/woord-mest_2",
-"gehoord": "m ɛ s t / Mest.",
-"vast": "woordje.py"
-},
 "woord/met": {
 "merk": "669a4e0c389c",
 "poging": 3,
@@ -4650,12 +4644,6 @@
 "merk": "06a46e33a271",
 "poging": 2,
 "gehoord": "Daar staat plein."
-},
-"woord/poep": {
-"merk": "",
-"poging": "498de6ea/woord-poep_1",
-"gehoord": "p u p / Boop.",
-"vast": "woordje.py"
 },
 "woord/poes": {
 "merk": "327226e7cf67",

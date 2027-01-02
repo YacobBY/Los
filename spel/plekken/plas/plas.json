@@ -1,5 +1,5 @@
 {
  "uitleg": "Punten die hoofdstukje 20 nodig heeft, in kunstpixels van het beeld van de plek (270 x 360). steiger = waar Punt zit. spiegel = waar je in het water ziet wat hij was. reiger = achter de boot, in het water.",
  "punt": [172, 216], "bord": [172, 234], "vos": [104, 306], "das": [204, 318], "speler": [56, 326], "reiger": [36, 164], "reiger_geeft": [132, 214], "spiegel": [160, 122],
- "water": [178, 186], "bocht": [214, 118], "briefje": [120, 268], "bord_boot": [84, 200], "pan": [226, 322], "fles": [132, 312]
+ "water": [178, 186], "bocht": [214, 118], "briefje": [120, 268], "punt_leest": [156, 282], "bord_boot": [84, 200], "pan": [226, 322], "fles": [132, 312]
 }

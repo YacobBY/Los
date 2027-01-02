@@ -11,6 +11,7 @@ func speel(regie: Regie) -> void:
 	var delen: Array[Callable] = [_post, _vos_roept, _soep, _koe_komt, _opeten, _stoep, _das]
 	var van := r.vanaf()                                # voor proeven en foto's: ?vanaf=2 begint bij het bordje soep
 	await r.begin("dorpsplein", {"staplek": "speler"}, _zet_klaar)
+	if van > 2 and van <= 5 and r.op_plek() and r.borden.has("soep"): r.borden["soep"].zet("s  oep")      # wie terugkomt na het gat ziet het gat ook weer op het bordje, net als toen hij wegging (schuif_open)
 	if van > 3 and r.op_plek(): _koe_staat_er()
 	if van > 4 and r.op_plek(): _leeg()
 	if van > 5 and r.op_plek(): _al_een_stoep()
