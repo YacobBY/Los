@@ -49,13 +49,15 @@ func _draw() -> void:
 		breed_.append(x)
 		x += Stijl.LEES_VET.get_string_size(woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT).x
 	var n := woord.length()
-	for i in n:
-		var naar := n - 1 - i
-		var w := Stijl.LEES_VET.get_string_size(woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT).x
-		var q := Vector2(lerpf(breed_[i], breed_[naar], rol) + w * 0.5, sin(rol * PI) * (-15.0 if i < naar else 15.0 if i > naar else 0.0))
-		draw_set_transform(q, rol * TAU * (1.0 if i <= naar else -1.0))
-		if i == spat:
-			for s: Array in [[-1.0, -1.0, 6.5], [4.0, -5.0, 2.6], [-5.5, 4.0, 2.2]]: draw_circle(Vector2(s[0], s[1]), s[2], Color("f0a044"))
-			draw_circle(Vector2(-2.0, -2.5), 2.4, Color("fbd58a"))
-		draw_string(Stijl.LEES_VET, Vector2(-w * 0.5, 5), woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT, Stijl.INKT)
+	for keer in 2:                                               # eerst de spat, dan alle letters: anders valt de spat van de laatste letter over die ervoor heen (dan stond er "kck")
+		for i in n:
+			if keer == 0 and i != spat: continue
+			var naar := n - 1 - i
+			var w := Stijl.LEES_VET.get_string_size(woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT).x
+			var q := Vector2(lerpf(breed_[i], breed_[naar], rol) + w * 0.5, sin(rol * PI) * (-15.0 if i < naar else 15.0 if i > naar else 0.0))
+			draw_set_transform(q, rol * TAU * (1.0 if i <= naar else -1.0))
+			if keer == 0:
+				for s: Array in [[-1.0, -1.0, 6.5], [4.0, -5.0, 2.6], [-5.5, 4.0, 2.2]]: draw_circle(Vector2(s[0], s[1]), s[2], Color("f0a044"))
+				draw_circle(Vector2(-2.0, -2.5), 2.4, Color("fbd58a"))
+			else: draw_string(Stijl.LEES_VET, Vector2(-w * 0.5, 5), woord[i], HORIZONTAL_ALIGNMENT_LEFT, -1, MAAT, Stijl.INKT)
 	draw_set_transform(Vector2.ZERO)

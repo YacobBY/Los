@@ -611,8 +611,15 @@ func _punt_erop(k: LeesKaart, blijft := false) -> void:
 	t.tween_callback(func() -> void: hoor("tik"))
 	if not blijft: t.tween_interval(0.55)
 	await t.finished
-	if blijft: s.reparent(k)                                 # gaat straks met het kaartje mee weg
-	else: s.queue_free()
+	if not blijft: s.queue_free()
+	elif is_instance_valid(k) and is_instance_valid(s):      # gaat straks met het kaartje mee weg. Niet los in het kaartje: dat is een doos, en die rekt hem uit tot hij het hele kaartje vult (een bruine veeg over de zin)
+		var hier := s.global_position
+		var houder := Control.new()
+		houder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		k.add_child(houder)
+		s.reparent(houder)
+		await get_tree().process_frame                       # de doos legt de houder nu pas neer
+		if is_instance_valid(s): s.global_position = hier
 
 func _zeg_bij_lezen(id: String) -> void:
 	var z := Zinnen.van(id)
