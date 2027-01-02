@@ -1146,10 +1146,12 @@ func _maak_af(b: WoordBord, i: int, goed: String, anderen: Array, zinnen: Dictio
 ## Het woord dat er moet komen, eerst heel en dan in klanken; waar het gat is hoor je de klank, en zie je het gat. `traag` = nog eens, heel langzaam.
 func _hoor_het_woord(b: WoordBord, moet: String, i: int, traag := false) -> void:
 	var klinkt := Klanken.van(moet)
+	var tik := _letter_tik                                   # tikt het kind intussen een letter aan, dan houdt het voordoen op: die letter praat nu, en wie de goede ving hoeft niet te wachten tot het woord uit is
 	await woord(moet)
+	if tik != _letter_tik: return
 	await pauze(0.25 if not traag else 0.5)
 	if Klanken.heel(moet):                                   # spoor: eerst heel, en dan alleen het eind
-		if gestopt or not is_instance_valid(b): return
+		if gestopt or not is_instance_valid(b) or tik != _letter_tik: return
 		b.licht_op(i)
 		b.wijs_gat()
 		await klank(klinkt[i] if i < klinkt.size() else "")
@@ -1157,9 +1159,11 @@ func _hoor_het_woord(b: WoordBord, moet: String, i: int, traag := false) -> void
 		return
 	for n in b.klanken.size():
 		if gestopt or not is_instance_valid(b): return
+		if tik != _letter_tik: break
 		b.licht_op(n)
 		if n == i: b.wijs_gat()
 		await klank(klinkt[n] if n < klinkt.size() else b.klanken[n])
+		if tik != _letter_tik: break
 		await pauze(0.1 if not traag else 0.45)
 	if is_instance_valid(b): b.licht_op(-1)
 
@@ -1248,8 +1252,9 @@ func vang(goed: String, anderen: Array, zin: Variant, nog_eens := Callable(), sc
 		ander[0] = ""
 		if gevangen[0] != null: break
 		if nog_eens.is_valid():
+			var tik := _letter_tik
 			await zeg("luister_nog_eens")
-			await nog_eens.call()
+			if tik == _letter_tik: await nog_eens.call()         # tikte het kind al een letter aan, dan praat die, en komt het voordoen er niet doorheen
 		if gestopt or wind == null: return
 		wind.stil = false
 		if keer >= 2: wind.wijs()

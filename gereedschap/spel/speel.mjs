@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speelt het spel in een browser zonder scherm, met een nagedaan kind, en maakt foto's.
-//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--uit 5 = verhaal 1 is al uit] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map] [--traag 6 = een trage computer]
+//   node gereedschap/spel/speel.mjs [--map tmp/uit] [--maat 360x780] [--hoofdstuk 2] [--vanaf 1] [--uit 5 = verhaal 1 is al uit] [--lees 2 = bij een keuze de tweede zin] [--stop vos] [--foto tmp/foto/a] [--oor nep|geen] [--rust] [--echt = met de stemmen op hun eigen tempo] [--max 50] [--video map] [--traag 6 = een trage computer] [--sloom 14 = het kind wacht eerst 14 tellen]
 // Elke nieuwe stap en elk nieuw soort wachten geeft een foto; met --zinnen ook elke zin. --vind tikt eerst op alle kleine dingen om te vinden. Eindigt met UIT, of met waar het bleef hangen.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -21,7 +21,7 @@ const begin = Date.now(), slaap = (ms) => new Promise((ok) => setTimeout(ok, ms)
 const tik = async (v) => { await p.mouse.click(v[0] + v[2] / 2, v[1] + v[3] / 2); };
 if (foto) fs.mkdirSync(foto, { recursive: true });
 if (vlag('stappen')) console.log('kaart:', await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'geen'; }).catch(() => '?'));
-let nr = 0, was = '', uit = false, bezigMet = '', speelt = false; const gevonden = new Set();
+let nr = 0, was = '', uit = false, bezigMet = '', speelt = false, sinds = Date.now(); const gevonden = new Set();
 const stemmen = [], peil = [];      // --echt: welke stem begon en welke werd afgebroken (uit een proefbouw), en waar het spel op elk moment op wachtte
 const maakFoto = async (naam) => { if (foto) await p.screenshot({ timeout: 6000, path: `${foto}/${String(nr++).padStart(2, '0')}-${naam.replace(/[^a-z0-9]+/gi, '_')}.png` }).catch(() => console.log('foto lukt niet:', naam)); };
 async function schrijf(vak, streken) {            // de streken van de letter, waar het spel zegt dat ze liggen
@@ -39,9 +39,10 @@ while (Date.now() - begin < max) {
   const s = await stand(), r = s.regie, w = r?.wacht ?? {}, k = s.knoppen ?? {};
   if (s.stemmen?.length) stemmen.push(...s.stemmen); if (s.ms) peil.push([s.ms, w.soort ?? '', r?.stap ?? s.scherm ?? '']);
   const hier = `${s.scherm}-${r?.stap ?? ''}-${w.soort ?? ''}-${w.wat ?? ''}${vlag('zinnen') ? '-' + (r?.zin ?? '') : ''}`;
-  if (hier !== was && s.scherm) { was = hier; await slaap(vlag('rust') ? 60 : 550); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
+  if (hier !== was && s.scherm) { was = hier; sinds = Date.now(); await slaap(vlag('rust') ? 60 : 550); await maakFoto(hier); if (vlag('stappen')) console.log(((Date.now() - begin) / 1000).toFixed(1), hier); continue; }
   if (s.scherm === 'titel') { if (r === undefined && speelt) { uit = true; break; } if (s.oor === 'luistert' || s.oor === 'opent') await p.evaluate(() => window.nepOor?.lees(1).catch(() => {})); else if (k.mag) await tik(k.mag); else if (k["hoofdstuk" + opt("hoofdstuk", "1")]) { await tik(k["hoofdstuk" + opt("hoofdstuk", "1")]); } await slaap(400); continue; }
   if (r) speelt = true;
+  if (+opt('sloom', 0) && w.soort && Date.now() - sinds < +opt('sloom', 0) * 1000) { await slaap(200); continue; }      // --sloom 14: een kind dat eerst een hele tijd niets doet, zodat de hulp komt
   if (r?.stap === opt('stop', '-')) break;
   const vondst = vlag('vind') && ['tik', 'lees', 'kies'].includes(w.soort) && !r.vindt && !r.zin && Object.keys(k).find((n) => n.startsWith('vondst:') && !gevonden.has(n + w.wat));
   if (vondst) { gevonden.add(vondst + w.wat); await tik(k[vondst]); await slaap(500); await maakFoto(vondst); }
