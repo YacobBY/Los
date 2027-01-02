@@ -6,7 +6,7 @@ Lees eerst `docs/ONTWERP.md` (wat een kind leert, en alle regels) en `docs/KEUZE
 - Voor kinderen van groep 3 (6 en 7 jaar), op AVI-1. Een kind kan nog geen uitleg lezen: die wordt gezegd of getoond.
 - **Kijk vanuit het kind** (de eigenaar, 31 december 2026): een dier zegt alleen iets over wat er op dat moment echt te zien of duidelijk te horen is, en wijst het aan (`docs/ONTWERP.md`, "Vanuit het kind").
 - Alles wat een kind leest past door `Klanken.mis` (`spel/kern/klanken.gd`). Klanken, nooit letternamen.
-- **Schrijven gaat alleen in hoofdletters, in blokschrift** (de eigenaar, 31 december 2026). Lezen in kleine letters.
+- **Lezen en schrijven gaan in kleine letters, zoals op school in groep 3** (de eigenaar, 2 januari 2027; eerst schreef het kind hoofdletters). Hoofdletters komen pas in hoofdstukje 16 tot en met 20, op de plek waar ze echt staan: aan het begin van een zin, in een naam (Vos, Das, Kat, Punt), en een heel woord in hoofdletters alleen op een bord (SPOOR, KERMIS). `Klanken.mis` bewaakt dat. Alleen de eigen letter in hoofdstukje 3 is een hoofdletter: de eerste van je naam.
 - Verder komen door te lezen, te vangen en te schrijven, nooit door het goede antwoord aan te tikken. Niets is fout, en niemand zit vast.
 - Geen varkens, geen kerstmutsen, geen verjaardagen (de eigenaar, bij Leesspel en Baab).
 - Leesspel en Baab zijn eigen projecten: daar alleen lezen. Neem over wat je nodig hebt, met de licentieregel erboven.

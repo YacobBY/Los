@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Zomer
 ## Hoofdstukje 18, de kermis. Punt staat als kegel in een rij van negen, en Vos gooit. En Vos eet een tafel, want de eerste letters van tafel en wafel zijn geruild.
-## Wat het kind leest: kegel · egel · regel · vlegel · zegel · vogel · tafel · wafel · wafel · tafel · vos eet de wafel op. / kat eet de wafel op.
+## Wat het kind leest: kegel · egel · regel · vlegel · zegel · vogel · tafel · wafel · wafel · tafel · Vos eet de wafel op. / Kat eet de wafel op.
 ## Het schrijft de W en de T. De punten van de plek staan in plekken/dorpskermis/dorpskermis.json.
 func speel(regie: Regie) -> void:
 	r = regie
@@ -23,6 +23,8 @@ func _zet_klaar(van: int) -> void:
 	r.aanwijs["kraam"] = Rect2(174, 142, 92, 40)
 	r.aanwijs["letters"] = _vak("letters")
 	r.vondst("draaimolen", _vak("molen"), _rondje_molen)
+	r.hang_bordje("kermis", "KERMIS", Vector2(135, 111))                 # aan de vlaggetjes hangt een echt bord, en dat is in hoofdletters
+	r.vondst("kermis", Rect2(103, 98, 64, 24), _bord_kermis, true)
 	_zet("das", "das" if van > 0 else "das@kegel", _punt("das"), 3)
 	if van < 2:
 		_punt_is("kegel")
@@ -44,6 +46,10 @@ func _zijn_bordje() -> void:
 # ------------------------------------------------------------------ kleine dingen om te vinden
 
 ## De draaimolen draait een rondje, met muziek. Er zit een slak in. Hij is nog niet halverwege.
+## Het bord van de kermis. Een tik op het woord en het staat er in kleine letters, klank voor klank.
+func _bord_kermis() -> void:
+	await r.lees("KERMIS")
+
 func _rondje_molen() -> void:
 	r.hoor("orgel", 2.0)
 	var d: Dictionary = r.wereld.ding("draaimolen")
@@ -341,7 +347,7 @@ func _wie_eet() -> void:
 	r.stap("wie_eet")
 	r.aanwijs["wafel"] = Rect2(95, 306, 51, 29)
 	await r.zeg("wie_eet_hem_op")
-	var wat := await r.kies(["vos eet de wafel op.", "kat eet de wafel op."])
+	var wat := await r.kies(["Vos eet de wafel op.", "Kat eet de wafel op."])
 	if not r.op_plek(): return
 	if wat == 0:
 		for i in 3:

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 class_name LetterRek
 extends Control
-## Alle hoofdletters op een rek: het kind kiest er zelf een, de eerste van zijn naam of een die het mooi vindt. Een tik en de letter gloeit en zegt zijn klank; nog eens tikken op een ander mag.
+## Alle letters op een rek: het kind kiest er zelf een. Hoofdletters voor de eerste van zijn naam (hoofdstukje 3), en met `klein` kleine letters, voor een woord dat het zelf schrijft. Een tik en de letter gloeit en zegt zijn klank; nog eens tikken op een ander mag.
 ## Pas met het potlood is het gekozen. Niets is hier fout.
 ##   var q := LetterRek.new(); add_child(q); q.size = ...      q.geraakt.connect(func(k): ...)      q.gekozen.connect(func(k): ...)
 signal geraakt(letter: String)          ## klein geschreven: "m"
@@ -10,6 +10,7 @@ signal af()                             ## het woord is klaar: het vinkje (allee
 const ALLE := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 const PER_RIJ := 6
 var letter := ""
+var klein := false                       ## kleine letters: zo schrijft het kind ze ook
 var mag_klaar := false                   ## er staat al wat op het bordje: naast het potlood ligt dan een vinkje
 var _t := 0.0
 
@@ -66,8 +67,9 @@ func _draw() -> void:
 		draw_rect(v.grow(1.5), Color("9a7450"))
 		draw_rect(v, Color("fffaf0"))
 		draw_rect(Rect2(v.position + Vector2(0, v.size.y - 3.0), Vector2(v.size.x, 3.0)), Color("d9b985"))
-		var b := Stijl.LEES.get_string_size(ALLE[i], HORIZONTAL_ALIGNMENT_LEFT, -1, m).x
-		draw_string(Stijl.LEES, Vector2(v.get_center().x - b * 0.5, v.get_center().y + m * 0.35), ALLE[i], HORIZONTAL_ALIGNMENT_LEFT, -1, m, Stijl.INKT)
+		var teken := ALLE[i].to_lower() if klein else ALLE[i]
+		var b := Stijl.LEES.get_string_size(teken, HORIZONTAL_ALIGNMENT_LEFT, -1, m).x
+		draw_string(Stijl.LEES, Vector2(v.get_center().x - b * 0.5, v.get_center().y + m * (0.28 if klein else 0.35)), teken, HORIZONTAL_ALIGNMENT_LEFT, -1, m, Stijl.INKT)
 	if mag_klaar:
 		var w := _vinkje()
 		var groen := StyleBoxFlat.new()

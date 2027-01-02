@@ -4,11 +4,11 @@ De tekst staat zin voor zin in de Leesreeks (`verhalen/uitgeschreven/los-2.md`).
 
 | | plek | wissel | leest | schrijft |
 |---|---|---|---|---|
-| 6 | `dorpsplein` | soep - s**t**oep | **een beest op het plein.** · **soep** · **kok** · **vos eet met een pen.** / **vos eet uit een pan.** · **ik eet soep.** · **de soep is op.** · **stoep** | T |
-| 7 | `dorpsplein` | bil - b**r**il | **bil** · **bril** · **ik zet de bril op.** · **poot** · **de poot is groot.** · **kat wil mee.** / **kat wil weg.** | R |
-| 8 | `dorpsplein` | klok - **v**lok | **klok** · **de klok tikt.** · **vlok** · **een vlok op mijn neus.** · **staart** · **ik trek aan de staart.** / **ik klim op de staart.** | V |
-| 9 | `waslijntuin` | vent - ve**s**t | **vent** · **vest** · **ik pak het vest.** · **het vest is van kat.** / **het vest is van das.** (om te vinden: **sok**, **muts**) | S |
-| 10 | `dorpsplein`, avond | f..st - f**ee**st | **dag beest.** · **een beest op het plein.** · **een feest op het plein.** · **een vlok op de stoep.** · **een vlok in de soep.** · **een beest in een vest.** / **een beest in een nest.** · **dat feest was het best.** | F, en dan E E |
+| 6 | `dorpsplein` | soep - s**t**oep | **een beest op het plein.** · **soep** · **kok** · **vos eet met een pen.** / **vos eet uit een pan.** · **ik eet soep.** · **de soep is op.** · **stoep** | t |
+| 7 | `dorpsplein` | bil - b**r**il | **bil** · **bril** · **ik zet de bril op.** · **poot** · **de poot is groot.** · **kat wil mee.** / **kat wil weg.** | r |
+| 8 | `dorpsplein` | klok - **v**lok | **klok** · **de klok tikt.** · **vlok** · **een vlok op mijn neus.** · **staart** · **ik trek aan de staart.** / **ik klim op de staart.** | v |
+| 9 | `waslijntuin` | vent - ve**s**t | **vent** · **vest** · **ik pak het vest.** · **het vest is van kat.** / **het vest is van das.** (om te vinden: **sok**, **muts**) | s |
+| 10 | `dorpsplein`, avond | f..st - f**ee**st | **dag beest.** · **een beest op het plein.** · **een feest op het plein.** · **een vlok op de stoep.** · **een vlok in de soep.** · **een beest in een vest.** / **een beest in een nest.** · **dat feest was het best.**  | f, en dan e e |
 
 ## Wat er nieuw is
 - **De letter die ertussenuit viel.** Het bord breekt open, de blokjes schuiven uit elkaar, je kijkt door het gat heen en de wind fluit erdoor: `r.schuif_open(1)`. Dan `r.vul_letter(1, "t", ["k", "m", "r", "f"], {"moet": "stoep"})`: het bord zegt het woord, het kind vangt de klank die erbij kwam, schrijft hem in het gat, en leest het nieuwe woord. Alles wat bij `wissel_letter` geldt geldt hier ook: niets is fout, blijft het stil dan klinkt het woord nog eens (nu heel langzaam), en daarna gloeit de goede.

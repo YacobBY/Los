@@ -67,11 +67,34 @@ static func kaal(woord: String) -> String:
 	for t in woord.to_lower(): if t.to_upper() != t.to_lower(): uit += t
 	return uit
 
+## Hoofdletters, zoals school ze brengt: eerst een half jaar geen een, en dan op de plek waar ze echt staan (de eigenaar, 2 januari 2027). Tot en met hoofdstukje 15 staat er
+## nergens een. Vanaf 16 begint een zin met een hoofdletter en een naam ook (Vos, niet: de vos), en een los woord dat helemaal groot is staat op een bord (SPOOR).
+const NAMEN := ["vos", "das", "kat", "punt"]
+const LIDWOORD := ["de", "het", "een"]
+const GROOT_VANAF := 16
+static func _hoofdletters(zin: String, woorden: PackedStringArray, hoofdstuk: int) -> PackedStringArray:
+	var uit := PackedStringArray()
+	if hoofdstuk < GROOT_VANAF:
+		if zin != zin.to_lower(): uit.append("er staat een hoofdletter in '%s'" % zin)
+		return uit
+	if woorden.size() == 1 and zin == zin.to_upper() and not zin.right(1) in [".", "?", "!"]: return uit      # een bord
+	var is_zin := zin.right(1) in [".", "?", "!"]
+	var begin := true
+	for i in woorden.size():
+		var w := woorden[i]
+		var naam := kaal(w) in NAMEN and not (i > 0 and kaal(woorden[i - 1]) in LIDWOORD)
+		var groot := w.left(1) != w.left(1).to_lower()
+		if w.substr(1) != w.substr(1).to_lower(): uit.append("'%s' in '%s' heeft een hoofdletter die niet vooraan staat" % [w, zin])
+		if is_zin and (begin or naam) and not groot: uit.append("'%s' in '%s' begint zonder hoofdletter" % [w, zin])
+		if groot and not (is_zin and begin) and not naam: uit.append("'%s' in '%s' heeft een hoofdletter, en het is geen naam en niet het begin van een zin" % [w, zin])
+		begin = w.right(1) in [".", "?", "!"]
+	return uit
+
 static func mis(zin: String, hoofdstuk := 1) -> PackedStringArray:
 	var uit := PackedStringArray()
 	var f := fase(hoofdstuk)
-	if zin != zin.to_lower(): uit.append("er staat een hoofdletter in '%s'" % zin)
 	var woorden := zin.split(" ", false)
+	uit.append_array(_hoofdletters(zin, woorden, hoofdstuk))
 	if woorden.size() > f["woorden"]: uit.append("'%s' heeft %d woorden" % [zin, woorden.size()])
 	if woorden.size() > 1 and not zin.right(1) in [".", "?", "!"]: uit.append("'%s' heeft geen punt" % zin)
 	for w in woorden:

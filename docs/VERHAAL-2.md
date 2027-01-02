@@ -9,7 +9,7 @@ Wat er gebeurt, zin voor zin. Wat het kind leest staat **vet**; al het andere ho
 | Wissels | bos - bus (de klinker in het midden, voor het eerst), tas - jas (de eerste letter) |
 | Nieuw | letters die zich **verstoppen** in plaats van waaien; en een keuze waar maar een klein woordje verschilt: *in* of *op* |
 | Leest | **das**, **bos**, **bus**, **tas**, **jas**, **de jas is van das.**, **kat zit in de bus.** of **kat zit op de bus.**, **mat** |
-| Schrijft | U en J, als hoofdletter |
+| Schrijft | u en j |
 
 1. Punt: «Hoi, Kat! Lekker geslapen?» «Kijk, een weg. Daar komt vast een bus.» «Hé. Daar staat iemand.» Een tik op Das. **das**. Punt: «Dag, Das!»
 2. Das: «Ik wacht op de bus. Al heel lang.» «Maar er staat een bos op de weg.» Een tik op het bos. **bos**. Punt: «Er staat bos. Dus is het een bos.» Das: «Een bos kan niet rijden.»

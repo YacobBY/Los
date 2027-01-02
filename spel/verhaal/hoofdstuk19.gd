@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Zomer
 ## Hoofdstukje 19. Das slaat een spijker in de muur met een kamer. En tegen het dak ligt geen ladder, maar een adder. Op het dak komen alle letters tegelijk, en dan breekt het bordje van Punt.
-## Wat het kind leest: kamer · das slaat met een kamer. · hamer · das slaat met de hamer. · adder · ik klim op de adder. / ik aai de adder. · ladder · ik klim op de ladder. · ik zet de vlag op het dak.
+## Wat het kind leest: kamer · Das slaat met een kamer. · hamer · Das slaat met de hamer. · adder · Ik klim op de adder. / Ik aai de adder. · ladder · Ik klim op de ladder. · Ik zet de vlag op het dak.
 ## Het schrijft de H en de L. De punten staan in plekken/dashuis/dashuis.json (zomer) en plekken/nachtdak/nachtdak.json (zomer).
 func speel(regie: Regie) -> void:
 	r = regie
@@ -114,7 +114,7 @@ func _kamer() -> void:
 	r.haal_weg("dichtbij")
 	await r.zeg("nu_een_zin")
 	r.stap("slaat")
-	await r.lees("das slaat met een kamer.")
+	await r.lees("Das slaat met een kamer.")
 	if not r.op_plek(): return
 	await _slaat("bonk", 3.0)
 	var b := _spul("bedje#0", _punt("bedje"), 3200, "bedje")      # uit het raampje vliegt een bedje
@@ -147,7 +147,7 @@ func _een_tik() -> void:
 	r.stap("tik")
 	_beeld(r.eigen.get("spijker"), "spijker#0")
 	await r.zeg("lees_wat_je_doet")
-	await r.lees("das slaat met de hamer.")
+	await r.lees("Das slaat met de hamer.")
 	if not r.op_plek(): return
 	await _slaat("klop", 4.0)                                 # tik. De spijker zit erin, in een keer
 	_beeld(r.eigen.get("spijker"), "spijker#2")
@@ -213,7 +213,7 @@ func _adder() -> void:
 	r.hoor("sis")
 	await r.pauze(0.8)
 	await r.zeg("wat_doet_kat")
-	var wat := await r.kies(["ik klim op de adder.", "ik aai de adder."])
+	var wat := await r.kies(["Ik klim op de adder.", "Ik aai de adder."])
 	if not r.op_plek(): return
 	_slang("adder_slaapt")
 	var onder := _punt("onder_aan")
@@ -278,7 +278,7 @@ func _ladder() -> void:
 	r.wereld.toon_ding("ladder", true)
 	await r.pauze(0.6)
 	await r.zeg("lees_wat_je_doet")
-	await r.lees("ik klim op de ladder.")
+	await r.lees("Ik klim op de ladder.")
 	if not r.op_plek(): return
 	var onder := _punt("onder_aan")
 	await _ga("speler", onder + Vector2(-20, 2), 0)
@@ -313,7 +313,7 @@ func _vlag_staat() -> void:
 func _vlag() -> void:
 	if not r.op_plek(): return
 	r.stap("vlag")
-	await r.lees("ik zet de vlag op het dak.")
+	await r.lees("Ik zet de vlag op het dak.")
 	if not r.op_plek(): return
 	await _ga("speler", _punt("bij_schoorsteen"), 3)
 	r.hoor("klop")

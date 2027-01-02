@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Zomer
 ## Hoofdstukje 20, het slot van Los. Er is geen letter meer over, en geen bordje. Het kind schrijft het hele woord egel, en daarna een woord dat het zelf kiest. Dat gaat in een fles, de beek af.
-## Wat het kind leest: egel · ik was een tegel en een zegel. · ik was een kegel in een rij. · nu ben ik weer een echte egel. · ik ben weer ik. en jij bent jij. · de fles gaat in de beek. · dag fles. · voor jou.
+## Wat het kind leest: egel · Ik was een tegel en een zegel. · Ik was een kegel in een rij. · Nu ben ik weer een echte egel. · Ik ben weer ik. En jij bent jij. · De fles gaat in de beek. · Dag fles. · Voor jou.
 ## De punten van de plek staan in plekken/plas/plas.json.
-const RIJM := [["rijm_1", "ik was een tegel en een zegel."], ["rijm_2", "ik was een kegel in een rij."], ["rijm_3", "nu ben ik weer een echte egel."], ["rijm_4", "ik ben weer ik. en jij bent jij."]]
+const RIJM := [["rijm_1", "Ik was een tegel en een zegel."], ["rijm_2", "Ik was een kegel in een rij."], ["rijm_3", "Nu ben ik weer een echte egel."], ["rijm_4", "Ik ben weer ik. En jij bent jij."]]
 
 func speel(regie: Regie) -> void:
 	r = regie
@@ -143,10 +143,10 @@ func _rijm() -> void:
 		_in_het_water(["spiegel_tegel", "spiegel_kegels", "spiegel_punt", "spiegel_samen"][i])
 		await r.zeg(RIJM[i][0])
 		match i:
-			0: await r.lees("ik was een tegel en een zegel.")
-			1: await r.lees("ik was een kegel in een rij.")
-			2: await r.lees("nu ben ik weer een echte egel.")
-			3: await r.lees("ik ben weer ik. en jij bent jij.")
+			0: await r.lees("Ik was een tegel en een zegel.")
+			1: await r.lees("Ik was een kegel in een rij.")
+			2: await r.lees("Nu ben ik weer een echte egel.")
+			3: await r.lees("Ik ben weer ik. En jij bent jij.")
 		if i == 0:
 			_in_het_water("spiegel_zegel")
 			await r.pauze(1.2)
@@ -189,7 +189,7 @@ func _fles() -> void:
 	r.hoor("plop")
 	await r.pauze(0.6)
 	await r.zeg("lees_wat_je_doet")
-	await r.lees("de fles gaat in de beek.")
+	await r.lees("De fles gaat in de beek.")
 	if not r.op_plek(): return
 	r.hoor("zwiep")
 	if f != null and is_instance_valid(f): f.z_index = 3200
@@ -201,7 +201,7 @@ func _fles() -> void:
 	var d := _spul("fles#0", _punt("water"), 4, "fles")
 	_lus(d, "fles", 3, 420)
 	r.stap("dag_fles")
-	await r.lees("dag fles.")
+	await r.lees("Dag fles.")
 	if not r.op_plek(): return
 	for id: String in ["speler", "vos", "maatje"]: r.doe(id, "wuif", 1500)
 	if d != null and is_instance_valid(d) and not Hoofd.rust:      # hij draait een keer om, en drijft weg, de bocht om
@@ -242,7 +242,7 @@ func _reiger() -> void:
 	_spul("briefje_dicht", _punt("briefje"), 3000, "briefje")
 	_ga("speler", _punt("briefje") + Vector2(-34, 18), 0)
 	await r.zeg("dat_had_hij_al")
-	await r.lees("voor jou.")
+	await r.lees("Voor jou.")
 
 ## De reiger komt naar de steiger, precies waar Punt zit. Punt maakt plaats en komt bij de anderen staan, naast waar het briefje straks ligt: hij leest het voor.
 ## Deed hij dat niet zelf, dan zette de wereld hem opzij, helemaal onderaan: zijn bordje viel dan achter de balk.

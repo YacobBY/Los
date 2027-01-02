@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Zomer
 ## Hoofdstukje 17. Punt is een zegel, en zit op een brief. De slak brengt hem naar Das. Het is niet ver, het is alleen lang: elk duwtje van Kat is een stuk weg, en onderweg wordt het nacht.
-## Wat het kind leest: aan das. · in het huis bij de beek. · de slak is niet vlug. · wij gaan langs de put. / wij gaan langs de beek. · dag das. · kom je ook naar de kermis? · vos. · egel · kegel
+## Wat het kind leest: Aan Das. · In het huis bij de beek. · De slak is niet vlug. · Wij gaan langs de put. / Wij gaan langs de beek. · Dag Das. · Kom je ook naar de kermis? · Vos. · egel · kegel
 ## Het schrijft hier niets: de letters springen zelf. De punten staan in plekken/beekweg/beekweg.json en plekken/dashal/dashal.json.
 const LETTERS := ["k", "m", "p", "n"]
 
@@ -89,9 +89,9 @@ func _rook() -> void:
 	r.haal_weg("rookslak")
 	if r.op_plek(): r.wereld.toon_ding("damp", true)
 
-## Als het nacht is staat er een bordje naast het spoor. Punt legt zijn oor erop.
+## Als het nacht is staat er een bordje naast het spoor, in hoofdletters zoals een echt bord: SPOOR. Een tik op het woord en het staat er in kleine letters. Punt legt zijn oor erop.
 func _bij_het_spoor() -> void:
-	await r.lees("spoor", "", true)
+	await r.lees("SPOOR", "", true)
 	await r.zeg("dit_spoor_zegt_geen_au")
 	r.paneel.weg_met_kaarten()
 
@@ -160,8 +160,8 @@ func _brief() -> void:
 	await r.zeg(["niet_ver_alleen_lang", "lees_waar_ik_heen_ga"])
 	if not r.op_plek(): return
 	_grote_brief()                                           # de brief komt groot in beeld, met Punt rechtsboven
-	await r.lees("aan das.")
-	await r.lees("in het huis bij de beek.")
+	await r.lees("Aan Das.")
+	await r.lees("In het huis bij de beek.")
 	r.haal_weg("grote_brief")
 	r.wijs("huis")
 	await r.zeg(["dat_kleine_daar", "jaaa"])
@@ -169,7 +169,7 @@ func _brief() -> void:
 func _grote_brief() -> void:
 	var s := _van_plek("zomerstoep", "briefpunt#0", Vector2(135, 226), 3300, "grote_brief")
 	if s == null: return
-	for q: Array in [["aan das.", Vector2(-44, -46)], ["in het huis", Vector2(-44, -30)], ["bij de beek.", Vector2(-44, -17)]]:      # wat het leest staat er ook echt op
+	for q: Array in [["Aan Das.", Vector2(-44, -46)], ["In het huis", Vector2(-44, -30)], ["bij de beek.", Vector2(-44, -17)]]:      # wat het leest staat er ook echt op
 		var l := Label.new()
 		l.text = q[0]
 		l.position = q[1] - Vector2(0, 8)
@@ -189,7 +189,7 @@ func _vlug() -> void:
 	r.stap("vlug")
 	_glijdt([_punt("start") + Vector2(7, 1)], 3.0)           # de zon schuift, en het huis wordt niet groter
 	await r.zeg(["lopen_we_al", "nu_een_zin"])
-	await r.lees("de slak is niet vlug.")
+	await r.lees("De slak is niet vlug.")
 	if slak != null and is_instance_valid(slak): slak.doe("kijk", 1400)
 	await r.zeg("dat_hoorde_ik")
 	r.stap("duwtje")
@@ -218,7 +218,7 @@ func _splitsing() -> void:
 	await r.zeg("ze_komen_achter_ons_aan")
 	r.stap("splitsing")
 	await r.zeg(["ik_heb_de_tijd", "en_kat_lees_maar"])
-	var wat := await r.kies(["wij gaan langs de put.", "wij gaan langs de beek."])
+	var wat := await r.kies(["Wij gaan langs de put.", "Wij gaan langs de beek."])
 	if not r.op_plek(): return
 	if wat == 0:
 		await _glijdt(p["bij_put"], 2.0)
@@ -278,7 +278,7 @@ func _nacht() -> void:
 			else: spoor.licht = 1.0
 			r.hoor("glinster")
 			await _glijdt(p["heuvel"], 2.0, 0.5)
-			r.hang_bordje("spoor", "spoor", Vector2(172, 176)).scale = Vector2(0.6, 0.6)
+			r.hang_bordje("spoor", "SPOOR", Vector2(172, 176)).scale = Vector2(0.6, 0.6)
 			r.vondst("spoor", Rect2(150, 160, 44, 30), _bij_het_spoor, true)
 			_kijk_mee(1.6)
 		else:
@@ -349,9 +349,9 @@ func _das() -> void:
 	await r.pauze(1.0)
 	r.hoor("papier", -4.0)
 	await r.zeg("lees_jij_kat")
-	await r.lees("dag das.")
-	await r.lees("kom je ook naar de kermis?")
-	await r.lees("vos.")
+	await r.lees("Dag Das.")
+	await r.lees("Kom je ook naar de kermis?")
+	await r.lees("Vos.")
 	r.doe("das", "blij", 1000)
 	await r.zeg("de_kermis_ik_kom")
 

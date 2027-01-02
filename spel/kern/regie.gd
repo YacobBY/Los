@@ -1279,9 +1279,10 @@ func _zeg_letter(l: LetterDier) -> void:
 	if is_instance_valid(l): l.praat = false
 	if wind != null and is_instance_valid(wind): wind.stil = false
 
-## Het kind schrijft de letter met zijn vinger, en dan springt hij in het bord. Schrijven gaat alleen in hoofdletters, als blokletter (de eigenaar, 31 december 2026); lezen blijft in
-## kleine letters. Daarom kijkt de kleine letter vanaf de rand van het vlak toe, en wordt de grote op het bord vanzelf weer de kleine: zo ziet een kind dat het dezelfde is.
-func schrijf(k: String, i: int, zinnen: Array) -> void:
+## Het kind schrijft de letter met zijn vinger, en dan springt hij in het bord. Schrijven gaat in kleine letters, net als lezen: zo doet school het in groep 3 (de eigenaar,
+## 2 januari 2027; eerst waren het hoofdletters). De letter kijkt vanaf de rand van het vlak toe: een tik, en hij zegt zijn klank.
+## `groot`: alleen de eigen letter van het kind (hoofdstukje 3) is een hoofdletter, want dat is de eerste van zijn naam.
+func schrijf(k: String, i: int, zinnen: Array, groot := false) -> void:
 	if gestopt: return
 	for n in k.length():                                     # een tweetekenklank (oo) is twee letters schrijven
 		var t := k[n]
@@ -1290,18 +1291,19 @@ func schrijf(k: String, i: int, zinnen: Array) -> void:
 		_boven.add_child(vlak)
 		_leg_bord()
 		_leg_vlak()
-		vlak.vraag(t.to_upper(), "over")
+		var teken := t.to_upper() if groot else t
+		vlak.vraag(teken, "over")
 		var kleintje := LetterDier.maak(t, 40.0)
 		kleintje.name = "kleintje"
 		kleintje.position = Vector2(vlak.size.x - kleintje.size.x - 8.0, 6.0)
 		kleintje.kijkt = Vector2(-1, 1)
 		kleintje.getikt.connect(func(_l: LetterDier) -> void: if _spreekt == "" and not _helpt: klank(k))
 		vlak.add_child(kleintje)
-		_wacht = {"soort": "schrijf", "wat": t.to_upper()}
+		_wacht = {"soort": "schrijf", "wat": teken}
 		_laatste = "begin_groene_stip"
 		if n == 0:
 			var v := vlak
-			if not zinnen.is_empty(): _dan(func() -> void: for z: String in zinnen + ["schrijf_hem_groot", "begin_groene_stip"]: if is_instance_valid(v) and v.stil() > 0.0 or z == zinnen[0]: await zeg(z))
+			if not zinnen.is_empty(): _dan(func() -> void: for z: String in zinnen + (["schrijf_hem_groot"] if groot else []) + ["begin_groene_stip"]: if is_instance_valid(v) and v.stil() > 0.0 or z == zinnen[0]: await zeg(z))
 			else: _dan(func() -> void:                          # niemand zegt iets; blijft het stil, dan wijst Punt de groene stip aan
 				if not await tot(func() -> bool: return not is_instance_valid(v) or v.stil() <= 0.0 and v._fase == "schrijft", HINT_S) and not gestopt and is_instance_valid(v): await zeg("begin_groene_stip"))
 		var uit: Array = []
@@ -1320,7 +1322,7 @@ func schrijf(k: String, i: int, zinnen: Array) -> void:
 			bord.zet_half(i, t)
 			hoor("bord_neer")
 	if bord != null:
-		bord.zet_vast(i, k, true)
+		bord.zet_vast(i, k, groot)
 		hoor("bord_neer")
 	_leg_bord()
 	await pauze(0.3)
@@ -1363,6 +1365,7 @@ func schrijf_eigen_woord(hints: Array, meest := 9) -> String:
 	var w := ""
 	while not gestopt and bord != null and w.length() < meest:
 		rek = LetterRek.new()
+		rek.klein = true
 		rek.mag_klaar = w != ""
 		_boven.add_child(rek)
 		_leg_bord()

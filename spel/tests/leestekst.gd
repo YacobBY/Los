@@ -58,6 +58,13 @@ func _initialize() -> void:
 			if not lijst["geluiden"].has(n) or not FileAccess.file_exists("res://geluid/%s.ogg" % (n if int(lijst["geluiden"][n][1]) == 1 else n + "_1")):
 				print("  GEEN GELUID '%s' op %s" % [n, plek])
 				fout += 1
+	# hoofdletters: tot en met hoofdstukje 15 geen een, vanaf 16 aan het begin van een zin en in een naam, en een heel woord in hoofdletters is een bord
+	for q: Array in [["vos eet kaas.", 2, true], ["Vos eet kaas.", 2, false], ["De zegel plakt op Vos.", 16, true], ["de zegel plakt op Vos.", 16, false], ["De zegel plakt op vos.", 16, false],
+			["De Slak is niet vlug.", 17, false], ["De vos is niet vlug.", 17, true], ["Ik ben weer ik. En jij bent jij.", 20, true], ["Ik ben weer ik. en jij bent jij.", 20, false],
+			["SPOOR", 17, true], ["SPOOR", 15, false], ["spoor", 17, true], ["De sPoor.", 17, false]]:
+		if (K.mis(q[0], q[1]) as PackedStringArray).is_empty() != q[2]:
+			print("  MIS  de hoofdletterregel: '%s' in hoofdstukje %d hoort %s te zijn" % [q[0], q[1], "goed" if q[2] else "fout"])
+			fout += 1
 	if mist > 0: print("  er zijn nog %d opnames te maken" % mist)
 	if not "zonder-stem" in OS.get_cmdline_user_args(): fout += mist
 	print("LEESTEKST GOED" if fout == 0 else "LEESTEKST: %d dingen kloppen niet" % fout)

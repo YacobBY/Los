@@ -13,7 +13,7 @@ Zo is lezen nooit een oefening die naast het spel staat: een letter anders is ee
 1. **Lezen wat er staat:** *boom*. Dus is het een boom.
 2. **Horen wat er moet staan:** b - oo - t. Een letter zit los en waait weg.
 3. **Vangen:** de letters waaien rond, of ze hebben zich verstopt en je ziet alleen hun ogen. Welke klank hoorde je? Tik je een andere aan, dan zegt die zijn eigen klank.
-4. **Vastschrijven:** met je vinger, als hoofdletter in blokschrift. De kleine letter kijkt toe.
+4. **Vastschrijven:** met je vinger, in dezelfde kleine letter die je leest. De letter kijkt vanaf de rand toe: een tik, en hij zegt zijn klank.
 5. **Lezen wat er nu staat:** *boot*. En dan wordt de boom een boot.
 
 Eerst verandert de laatste letter (boom - boot), dan de eerste (tak - zak), en pas daarna de klinker in het midden (vis - vos): dat is de moeilijkste.
@@ -28,7 +28,7 @@ De oude AVI-1 heet nu AVI-Start, met een beetje M3. De regels staan als code in 
 
 - Korte, klankzuivere woorden: mk, km of mkm (*zee, ik, boom*). Je leest precies wat er staat.
 - Niet: *hond* (klinkt als hont), *beer* (de ee klinkt anders), *ja* (de a klinkt lang), en woorden als *stoel* en *kast*.
-- Hoogstens vijf woorden in een zin, een zin per kaartje, geen hoofdletters, en altijd een punt aan het eind. Daar zit Punt.
+- Hoogstens vijf woorden in een zin, een zin per kaartje, en altijd een punt aan het eind. Tot en met hoofdstukje 15 staat er geen enkele hoofdletter; vanaf 16 begint een zin ermee, en een naam ook (zie `KEUZES.md`). Daar zit Punt.
 - Een paar woordjes die je als plaatje kent: *de, een, het, je, we*.
 - Alleen letters die in de meest gebruikte leesmethode tot en met kern 4 aan de beurt zijn geweest.
 

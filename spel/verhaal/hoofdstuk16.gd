@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 extends Zomer
 ## Hoofdstukje 16, het begin van verhaal 4 (zomer). Er sprong een letter voor "egel", en nu is Punt een tegel op de stoep. Vos staat op hem. Au.
-## Wat het kind leest: tegel · de tegel zegt au. · egel · zegel · de zegel plakt op vos. / de zegel plakt op kat.
+## Wat het kind leest: tegel · De tegel zegt au. · egel · zegel · De zegel plakt op Vos. / De zegel plakt op Kat.
 ## Het tikt de t eraf; schrijven doet het hier niet: de letters zijn te vlug. De punten van de plek staan in plekken/zomerstoep/zomerstoep.json.
 func speel(regie: Regie) -> void:
 	r = regie
@@ -86,8 +86,8 @@ func _mier() -> void:
 
 ## De twee bladen van de winter hangen er nog.
 func _bladen() -> void:
-	await r.lees("een beest op het plein.")
-	await r.lees("een feest op het plein.")
+	await r.lees("Een beest op het plein.")
+	await r.lees("Een feest op het plein.")
 	r.hoor("lichtjes")
 
 # ------------------------------------------------------------------ wie zei daar au?
@@ -144,7 +144,7 @@ func _wat_ben_ik() -> void:
 	r.doe("vos", "schrik", 900)
 	await r.zeg(["ik_stond_op_je", "ik_ben_van_steen", "nu_een_zin"])
 	r.stap("zegt_au")
-	await r.lees("de tegel zegt au.")
+	await r.lees("De tegel zegt au.")
 	if not r.op_plek(): return
 	await _hop("vos", _punt("vos") + Vector2(-20, -2), 0, 8.0, 0.25)
 	r.hoor("klop")
@@ -203,7 +203,7 @@ func _plakt() -> void:
 	var vos: Vector2 = _dier("vos").voet() if _dier("vos") != null else _punt("vos")
 	_vlieg(z, vos + Vector2(-34, -44), 1.5, 46.0)
 	await r.zeg(["help_ik_plak", "maar_waar"])
-	var wat := await r.kies(["de zegel plakt op vos.", "de zegel plakt op kat."])
+	var wat := await r.kies(["De zegel plakt op Vos.", "De zegel plakt op Kat."])
 	if not r.op_plek(): return
 	var wie := "vos" if wat == 0 else "speler"
 	await _vlieg(z, Draagt.waar(_dier(wie), "bek" if wat == 0 else "kop") + Vector2(0, 2), 1.0, 40.0)

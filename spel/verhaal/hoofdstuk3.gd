@@ -150,7 +150,7 @@ func _eigen_letter() -> void:
 	if r.gestopt: return
 	Staat.gegevens["eigen"] = k
 	Staat.bewaar()
-	await r.schrijf(k, 0, ["schrijf_je_letter"])
+	await r.schrijf(k, 0, ["schrijf_je_letter"], true)
 	if not r.op_plek(): return
 	r.hang_bordje("eigen", k.to_upper(), _punt("bord_eigen"))
 	r.hoor("bord_neer")

@@ -443,6 +443,7 @@ func _op() -> void:
 		_teken_inkt(_lijnen)
 		return
 	if l.size() > 1: _inkt(l[-2].lerp(l[-1], 0.5), l[-1])
+	elif hoe == "over": _raken(l[0], l[0])                   # een vinger die tikt zonder te schuiven: zo zet je de stip op de i
 	if _hokjes == 0 and _vol(): _gelukt()
 
 func _is_stip(p: Vector2) -> bool:
