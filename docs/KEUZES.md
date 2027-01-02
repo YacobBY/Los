@@ -45,6 +45,16 @@ Alles hier is om te zetten. Achter elke keuze staat wat het andere was.
 - Vegen over de letters leest ze voor; er verschuift niets meer. Een letter eraf: trek hem van het bord.
 - Is een woord gelezen, dan komt het wolkje naar het bord toe: zo zie je dat je opnieuw kunt beginnen. Leest het kind steeds hetzelfde woord, dan wijst de hand het wolkje aan.
 
+## Na het proefspelen op echt tempo (2 januari 2027)
+
+Gevonden met `speel.mjs --echt` (het spel houdt in een proefbouw bij welke stem begon en welke werd afgebroken) en `--sloom 14` (een kind dat eerst lang niets doet).
+
+- **Een letter die het kind aantikt gaat voor.** Tikt het een letter aan terwijl het woord wordt voorgedaan (b, l, oe, m), dan houdt het voordoen op: anders praatten de letter en het voordoen door elkaar, en telde de goede pas als het woord uit was. Ook de tweede hint ("Pak hem er maar uit") komt er niet meer achteraan als de letter al gepakt is.
+- **Dezelfde klank twee keer achter elkaar.** De m die net geschreven is klonk nog als het bord m-aa-n ging zeggen; de nieuwe m was dan meteen "klaar" en er bleef een tikje van over. Nu klinkt hij helemaal.
+- **Een zin die het kind zelf afbreekt** door vlug te tikken (de hint "Vang hem maar" als de letter al gevangen is) laten we zo: het kind is verder dan de hint.
+- **Vijf tot acht tellen zonder stem** komt voor waar iets te zien is: de letters springen een voor een op het bordje (19), Das loopt naar de toren (7), de fles drijft weg (20). Zo gelaten.
+- **Zonder microfoon ligt in hoofdstukje 10 het blad boven het kaartje.** Vegen moet over het kaartje (daar wijst de hand); over het blad vegen doet niets. De proefspeler deed dat, en bleef daar hangen: een kind krijgt na negen tellen de hand weer te zien.
+
 ## Wat er nog niet zeker is
 
 - **De losse klanken.** De eigenaar vond "mmm, aa, nnn" goed (31 december 2026). De andere koos de bouwer met twee luisterprogramma's, niet met oren. De v (soms een f) en de p (een heel klein plofje) zijn het minst zeker. Een andere: `gereedschap/stem/klank.py zet`.
